@@ -73,13 +73,23 @@ window.tsListo = () => turnstile.render('#captcha', {
 const desdeB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 const aB64 = b => btoa(String.fromCharCode(...b));
 
-async function derivar(pw) {
+// Varias contraseñas: cada una «envuelve» la misma clave de contenido (CARGA.claves).
+async function derivar(pw, salt) {
   const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
-  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: desdeB64(CARGA.salt), iterations: CARGA.it }, base, 256);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: desdeB64(salt), iterations: CARGA.it }, base, 256);
   return new Uint8Array(bits);
 }
-async function descifrar(raw) {
+async function desenvolver(raw, entrada) {          // clave de la contraseña -> clave de contenido
   const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+  return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: desdeB64(entrada.iv) }, k, desdeB64(entrada.k)));
+}
+async function abrirCon(raw, salt) {                // devuelve el HTML o lanza error
+  const entrada = CARGA.claves.find(c => c.salt === salt);
+  if (!entrada) throw new Error('clave');
+  return descifrar(await desenvolver(raw, entrada));
+}
+async function descifrar(contenido) {
+  const k = await crypto.subtle.importKey('raw', contenido, 'AES-GCM', false, ['decrypt']);
   const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: desdeB64(CARGA.iv) }, k, desdeB64(CARGA.ct));
   const flujo = new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'));
   return await new Response(flujo).text();
@@ -97,7 +107,7 @@ async function conGuardada() {
   for (const almacen of [sessionStorage, localStorage]) {
     try {
       const g = JSON.parse(almacen.getItem(CLAVE_LOCAL) || 'null');
-      if (g && g.salt === CARGA.salt) { mostrar(await descifrar(desdeB64(g.key))); return true; }
+      if (g && CARGA.claves.some(c => c.salt === g.salt)) { mostrar(await abrirCon(desdeB64(g.key), g.salt)); return true; }
     } catch (e) { almacen.removeItem(CLAVE_LOCAL); }
   }
   return false;
@@ -108,9 +118,13 @@ document.getElementById('f').addEventListener('submit', async e => {
   if (!CARGA) { err.textContent = 'Completa primero la verificación.'; return; }
   btn.disabled = true; btn.textContent = 'Comprobando…'; err.textContent = '';
   try {
-    const raw = await derivar(document.getElementById('clave').value);
-    const html = await descifrar(raw);
-    const guardar = JSON.stringify({ salt: CARGA.salt, key: aB64(raw) });
+    const pw = document.getElementById('clave').value;
+    let html = null, raw = null, salt = null;
+    for (const c of CARGA.claves) {               // prueba la contraseña con cada entrada
+      try { raw = await derivar(pw, c.salt); html = await abrirCon(raw, c.salt); salt = c.salt; break; } catch (e) {}
+    }
+    if (html === null) throw new Error('clave');
+    const guardar = JSON.stringify({ salt, key: aB64(raw) });
     (document.getElementById('recordar').checked ? localStorage : sessionStorage).setItem(CLAVE_LOCAL, guardar);
     mostrar(html);
   } catch (e) {
