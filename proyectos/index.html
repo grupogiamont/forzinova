@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Proyectos · acceso privado</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -14,9 +18,10 @@
     font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   form { width: 100%; max-width: 360px; background: rgba(13,17,28,.92); border: 1px solid rgba(148,163,184,.16);
     border-radius: 16px; padding: 28px 26px; text-align: center; }
-  .neurona { width: 46px; height: 46px; margin: 0 auto 14px; border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, #fff, #93c5fd 30%, #2563eb 70%, transparent 72%);
-    box-shadow: 0 0 28px rgba(96,165,250,.55); }
+  .marca { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 18px; }
+  .marca svg { width: 58px; height: 58px; filter: drop-shadow(0 0 14px rgba(201,162,39,.35)); }
+  .marca span { font-family: 'Orbitron', system-ui, sans-serif; font-weight: 700; font-style: italic; font-size: 15px;
+    letter-spacing: .12em; color: #c9a227; }
   h1 { font-size: 19px; margin: 0 0 4px; }
   p { margin: 0 0 18px; color: #94a3b8; font-size: 13px; }
   input[type=password] { width: 100%; padding: 13px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25);
@@ -33,7 +38,13 @@
 </head>
 <body>
 <form id="f" autocomplete="on">
-  <div class="neurona" aria-hidden="true"></div>
+  <div class="marca">
+    <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forzinova">
+      <polygon points="40,4 76,22 76,58 40,76 4,58 4,22" fill="none" stroke="#c9a227" stroke-width="3"/>
+      <polygon points="40,14 66,28 66,52 40,66 14,52 14,28" fill="none" stroke="#c9a227" stroke-width="1.5" opacity="0.5"/>
+    </svg>
+    <span>FORZINOVA</span>
+  </div>
   <h1>Mapa de proyectos</h1>
   <p>Acceso privado</p>
   <input type="text" name="username" value="mapa-proyectos" autocomplete="username" hidden>
