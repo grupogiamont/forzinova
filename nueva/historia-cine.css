@@ -1,0 +1,97 @@
+/* =====================================================================
+   NUESTRA HISTORIA · cinemática a pantalla completa (ver historia-cine.js).
+   Usa los tokens de cristal de la página (--vidrio, --filo, --desenfoque).
+   ===================================================================== */
+
+/* ---------- Disparador: el título de la sección es un botón ---------- */
+.hc-abrir { all: unset; box-sizing: border-box; cursor: pointer; display: inline; border-radius: 12px; -webkit-tap-highlight-color: transparent; }
+.hc-abrir:focus-visible { outline: 2px solid var(--oro-claro, #e8c44a); outline-offset: 8px; }
+.hc-ver { display: inline-flex; align-items: center; gap: 10px; vertical-align: middle; margin-left: .32em; padding: 10px 20px 10px 12px; border-radius: 999px; white-space: nowrap;
+  font-family: 'Sora', system-ui, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: .01em; line-height: 1; color: #f1d77a;
+  background: var(--vidrio, rgba(255, 255, 255, .055)); box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
+  -webkit-backdrop-filter: var(--desenfoque, blur(18px)); backdrop-filter: var(--desenfoque, blur(18px));
+  transition: background .25s, box-shadow .25s, transform .25s cubic-bezier(.2, .7, .2, 1); }
+.hc-ver svg { width: 30px; height: 30px; flex: none; padding: 9px 8px 9px 10px; border-radius: 50%; background: linear-gradient(160deg, #fbe9a8, #c9a227); color: #050a14; }
+.hc-abrir:hover .hc-ver { background: rgba(232, 196, 74, .14); box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .8), 0 0 34px rgba(232, 196, 74, .28); transform: translateY(-2px); }
+.hc-abrir:active .hc-ver { transform: scale(.97); }
+/* en móvil la píldora cuelga debajo del título sin sumar a su altura (el ajuste a dos líneas mide el h2) */
+@media (max-width: 760px) {
+  #tHistoria { position: relative; margin-bottom: 80px; }
+  .hc-ver { position: absolute; left: 0; top: calc(100% + 16px); margin: 0; font-size: 14px; }
+}
+
+/* ---------- La superposición ---------- */
+html.con-cine, html.con-cine body { overflow: hidden; }
+html.cine-tapa body > :not(.hc) { visibility: hidden !important; animation-play-state: paused !important; }
+.hc { position: fixed; inset: 0; z-index: 2000; background: #050a14; overflow: hidden; opacity: 0; transition: opacity .4s ease; touch-action: none; overscroll-behavior: contain; -webkit-user-select: none; user-select: none; }
+.hc[hidden] { display: none; }
+.hc.on { opacity: 1; }
+.hc-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: opacity .65s ease; }
+.hc-velo { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease;
+  background: radial-gradient(60% 55% at 50% 48%, rgba(5, 10, 20, .93), rgba(5, 10, 20, .8) 70%, rgba(5, 10, 20, .68)); }
+.hc-fin .hc-velo { opacity: 1; }
+
+/* ---------- Subtítulos: panel pequeño de cristal ---------- */
+.hc-sub { position: absolute; left: 50%; bottom: calc(46px + env(safe-area-inset-bottom, 0px)); margin: 0; max-width: calc(100% - 32px); padding: 13px 26px 14px; border-radius: 999px; text-align: center;
+  font-family: 'Sora', system-ui, sans-serif; font-weight: 600; font-size: clamp(17px, 2.3vw, 28px); line-height: 1.2; letter-spacing: -.01em; color: #fff6e0; text-wrap: balance;
+  background: rgba(8, 14, 28, .42); box-shadow: inset 0 0 0 1px var(--filo, rgba(255, 255, 255, .16)), inset 0 1px 0 rgba(255, 255, 255, .22), 0 18px 50px rgba(0, 0, 0, .4);
+  -webkit-backdrop-filter: var(--desenfoque, blur(18px)); backdrop-filter: var(--desenfoque, blur(18px));
+  opacity: 0; transform: translate(-50%, 10px); transition: opacity .45s ease, transform .6s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
+.hc-sub.on { opacity: 1; transform: translate(-50%, 0); }
+.hc-sub::after { content: ''; position: absolute; left: 14%; right: 14%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); }
+
+/* ---------- Botones de cristal ---------- */
+.hc-btn { position: absolute; top: calc(16px + env(safe-area-inset-top, 0px)); display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; min-width: 48px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; cursor: pointer;
+  font-family: 'Sora', system-ui, sans-serif; font-weight: 600; font-size: 14px; color: #eef2f8; -webkit-tap-highlight-color: transparent;
+  background: rgba(8, 14, 28, .38); box-shadow: inset 0 0 0 1px var(--filo, rgba(255, 255, 255, .16)), inset 0 1px 0 rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: var(--desenfoque, blur(18px)); backdrop-filter: var(--desenfoque, blur(18px)); transition: background .2s, color .2s, box-shadow .2s; }
+.hc-btn svg { width: 22px; height: 22px; flex: none; }
+.hc-btn:hover { background: rgba(255, 255, 255, .14); }
+.hc-btn:focus-visible, .hc-acciones button:focus-visible { outline: 2px solid #e8c44a; outline-offset: 3px; }
+.hc-sonido { left: calc(var(--margen, 16px) + env(safe-area-inset-left, 0px)); }
+.hc-sonido.on { color: #f1d77a; box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .6), 0 0 26px rgba(232, 196, 74, .2); }
+.hc-sonido .hc-onda { display: none; }
+.hc-sonido.on .hc-onda { display: block; }
+.hc-sonido.on .hc-tacha { display: none; }
+.hc-cerrar { right: calc(var(--margen, 16px) + env(safe-area-inset-right, 0px)); padding: 0; }
+
+/* ---------- Barra de progreso ---------- */
+.hc-progreso { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, .08); }
+.hc-progreso i { display: block; height: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #c9a227, #e8c44a 70%, #fbe9a8); box-shadow: 0 0 12px rgba(232, 196, 74, .7); }
+
+/* ---------- Pantalla final ---------- */
+.hc-final { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0; padding: 80px 20px; text-align: center; opacity: 0; transition: opacity 1s ease .2s; }
+.hc-final[hidden] { display: none; }
+.hc-final.on { opacity: 1; }
+.hc-logo { width: clamp(84px, 13vmin, 140px); color: #e8c44a; filter: drop-shadow(0 0 26px rgba(232, 196, 74, .6)); transform: scale(.6) rotate(-60deg); transition: transform 1.3s cubic-bezier(.2, .7, .2, 1) .2s; }
+.hc-final.on .hc-logo { transform: none; }
+.hc-marca { margin: 26px 0 0; font-family: 'Orbitron', system-ui, sans-serif; font-weight: 900; font-style: italic; font-size: clamp(34px, 9vw, 104px); line-height: 1; letter-spacing: .04em;
+  background: linear-gradient(170deg, #fbe9a8 8%, #e8c44a 42%, #c9a227 70%, #8f6f12); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 30px rgba(201, 162, 39, .35)); }
+.hc-lema { margin: 18px 0 0; font-family: 'Rajdhani', system-ui, sans-serif; font-weight: 600; font-size: clamp(17px, 2vw, 24px); color: #d6deeb; letter-spacing: .04em; }
+.hc-lema i { font-style: normal; color: #e8c44a; margin: 0 .4em; }
+.hc-acciones { margin-top: 38px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.hc-acciones button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 999px; cursor: pointer; font-family: 'Sora', system-ui, sans-serif; font-weight: 700; font-size: 15px; transition: transform .2s cubic-bezier(.2, .7, .2, 1), background .2s; }
+.hc-acciones button:active { transform: scale(.97); }
+.hc-volver { background: linear-gradient(160deg, #fbe9a8, #e8c44a 45%, #c9a227); color: #050a14; box-shadow: 0 14px 40px rgba(201, 162, 39, .35), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.hc-volver:hover { transform: translateY(-2px); }
+.hc-otra { color: #eef2f8; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px var(--filo, rgba(255, 255, 255, .16)), inset 0 1px 0 rgba(255, 255, 255, .2);
+  -webkit-backdrop-filter: var(--desenfoque, blur(18px)); backdrop-filter: var(--desenfoque, blur(18px)); }
+.hc-otra:hover { background: rgba(255, 255, 255, .15); }
+
+@media (max-width: 700px) {
+  .hc-btn { min-height: 46px; font-size: 13px; }
+  .hc-sub { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); padding: 11px 20px 12px; border-radius: 22px; }
+  .hc-acciones { flex-direction: column; width: min(280px, 100%); }
+}
+@media (max-height: 460px) {
+  .hc-sub { bottom: 18px; font-size: 17px; padding: 9px 20px 10px; }
+  .hc-final { padding: 56px 20px 20px; }
+  .hc-logo { width: 62px; } .hc-marca { margin-top: 12px; font-size: clamp(30px, 11vh, 56px); } .hc-lema { margin-top: 8px; } .hc-acciones { margin-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hc-sub, .hc-logo, .hc-ver { transition: opacity .45s ease; transform: translate(-50%, 0); }
+  .hc-logo, .hc-ver { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hc-sub, .hc-btn, .hc-otra, .hc-ver { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0c1526; }
+}

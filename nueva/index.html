@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="historia-cine.css">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
   :root { --hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
@@ -643,7 +644,7 @@
 
 <header class="cab" id="cab">
   <a class="marca" href="#colmena" aria-label="Forzinova, inicio"><span class="logo-hex"></span><span>FORZINOVA</span></a>
-  <nav aria-label="Principal"><a href="#colmena">Proyectos</a><a href="#capacidades">Capacidades</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a class="btn" href="mailto:contacto@forzinova.com">Hablemos</a></nav>
+  <nav aria-label="Principal"><a href="#colmena">Proyectos</a><a href="#capacidades">Capacidades</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a href="#historia-cine" data-cine>Historia</a><a class="btn" href="mailto:contacto@forzinova.com">Hablemos</a></nav>
 </header>
 
 <main id="principal">
@@ -709,7 +710,7 @@
   </section>
 
   <section class="historia" id="historia" aria-labelledby="tHistoria">
-    <div class="nos-cab" data-entra><h2 id="tHistoria" data-dos>Nuestra <em>historia</em>.</h2><p class="pend-nota">De OSGE Computer, en 2011, a Forzinova, en 2017. Sección en desarrollo: el resto de hitos se añade más adelante.</p></div>
+    <div class="nos-cab" data-entra><h2 id="tHistoria" data-dos><button type="button" class="hc-abrir" data-cine aria-haspopup="dialog">Nuestra <em>historia</em>.<span class="hc-ver"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 0l10 6-10 6z" fill="currentColor"/></svg>Ver la historia</span></button></h2><p class="pend-nota">De OSGE Computer, en 2011, a Forzinova, en 2017. Sección en desarrollo: el resto de hitos se añade más adelante.</p></div>
     <ol class="linea" data-entra>
       <li class="hito"><span class="nodo-hex" aria-hidden="true"></span><div class="hueco-cristal hecho"><span class="pend">Texto pendiente</span><p class="anio">2011</p><h3>OSGE Computer</h3><p>El proyecto del que nace todo. Espacio para contar cómo empezó.</p></div></li>
       <li class="hito"><span class="nodo-hex" aria-hidden="true"></span><div class="hueco-cristal hecho"><span class="pend">Texto pendiente</span><p class="anio">2017</p><h3>Nace Forzinova</h3><p>Espacio para contar el paso de OSGE Computer a Forzinova.</p></div></li>
@@ -742,6 +743,7 @@
 </div>
 
 <script src="comun.js"></script>
+<script src="historia-cine.js"></script>
 <script>
 document.documentElement.classList.remove('sin-js');
 document.querySelectorAll('.logo-hex').forEach(e => e.outerHTML = LOGO);
