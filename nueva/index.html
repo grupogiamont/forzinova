@@ -637,6 +637,24 @@
     .muelle { margin: 0 8px 8px; border-radius: 18px; }
   }
 
+
+  /* Con el clip de fondo, el texto va abajo y el centro queda libre para la animación */
+  .in-escena[data-e="logo"], .in-escena[data-e="idea"], .in-escena[data-e="caps"], .in-escena[data-e="final"] {
+    place-content: end center; padding-bottom: max(88px, 11vh); }
+  .in-escena[data-e="logo"] { gap: 18px; }
+  .in-escena[data-e="final"] { gap: 22px; }
+  /* el anillo hexagonal del clip hace de logo: aquí no se repite el logo dibujado (sí cuando no hay vídeo) */
+  @media (prefers-reduced-motion: no-preference) { #intro:has(> video.fondo-vid) .in-escena[data-e="logo"] .in-logo { display: none; } }
+  @media (prefers-reduced-motion: no-preference) { #intro:has(> video.fondo-vid) .in-escena[data-e="final"] .in-logo { display: none; } }
+  .in-escena[data-e="logo"]::before, .in-escena[data-e="idea"]::before, .in-escena[data-e="caps"]::before, .in-escena[data-e="final"]::before {
+    content: ''; position: absolute; inset: auto 0 0; height: 55%; z-index: -1; pointer-events: none;
+    background: linear-gradient(to top, rgba(3, 6, 13, .92) 0%, rgba(3, 6, 13, .6) 45%, rgba(3, 6, 13, 0) 100%); }
+  #intro:has(> video.fondo-vid) canvas.in-fondo { opacity: .4; transition: opacity .8s; }
+  #intro:has(> video.fondo-vid):has(.in-escena[data-e="logo"].activa) canvas.in-fondo { opacity: .12; }
+  @media (max-width: 760px) {
+    .in-escena[data-e="logo"], .in-escena[data-e="idea"], .in-escena[data-e="caps"], .in-escena[data-e="final"] { padding-bottom: 96px; }
+  }
+
   /* ---------- Clips de Runway como fondo (portada e intro); la imagen queda de póster y de respaldo ---------- */
   .fondo-vid { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; z-index: 0; pointer-events: none;
     filter: blur(2px) brightness(.5) saturate(.8); }
