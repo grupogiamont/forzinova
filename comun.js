@@ -165,7 +165,7 @@ const LOGO = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,
 const ESCENAS = [
   { id: 'logo',  ms: 3200 },
   { id: 'idea',  ms: 3400 },
-  { id: 'reel',  ms: 9000 },
+  { id: 'reel',  ms: 16800 },
   { id: 'caps',  ms: 3600 },
   { id: 'final', ms: 0 },
 ];

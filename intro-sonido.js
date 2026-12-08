@@ -9,7 +9,7 @@
   const VOL = { ensamblaje: .75, idea: 2, proyecto: 4, capacidad: 2.4, final: .75, fondo: .28 };
   // la capacidad reutiliza el tic de proyecto, más agudo
   const FUENTE = { capacidad: ['proyecto', 1.5] };
-  const REEL_MS = 9000, REEL_N = 6, CAPS_PASO = 260;
+  const REEL_MS = 16800, REEL_N = 6, CAPS_PASO = 260;
 
   let ctx = null, maestro = null, buf = {}, cargando = null, activo = false;
   let timers = [], fondo = null, fondoGan = null, escenaActual = null, boton = null;
