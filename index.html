@@ -488,6 +488,57 @@
   }
   @media (prefers-reduced-motion: reduce) { .hueco-cristal::after, .linea::before { animation: none; } }
 
+  /* ---------- El equipo: Ozain y seis agentes de IA ---------- */
+  .equipo-lista { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1.3fr repeat(3, minmax(0, 1fr)); gap: 14px; position: relative; z-index: 1; }
+  .eq-lider { grid-row: span 2; }
+  .eq-lider .eq-btn { align-content: center; }
+  .eq-btn { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; align-content: start; gap: 6px; width: 100%; height: 100%; padding: 22px 14px 20px; text-align: center; border-radius: 22px;
+    background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); transition: background .3s, transform .4s var(--suave), box-shadow .3s; }
+  .eq-btn:hover { background: color-mix(in srgb, var(--c) 10%, rgba(255, 255, 255, .04)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 45%, transparent); transform: translateY(-4px); }
+  .eq-btn:focus-visible { outline: 2px solid var(--c); outline-offset: 3px; }
+  .eq-hex { position: relative; width: 104px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); display: grid; place-items: center; margin-bottom: 8px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 35%, #050a14)); }
+  .eq-hex::before { content: ''; position: absolute; inset: 3px; clip-path: var(--hex); background: radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--c) 30%, #0b1424), #050a14); }
+  .eq-hex b { position: relative; font-family: 'Orbitron', var(--display), sans-serif; font-weight: 700; font-size: 30px; color: color-mix(in srgb, var(--c) 75%, #fff); letter-spacing: .04em; }
+  .eq-hex.ia::after { content: ''; position: absolute; inset: 16%; clip-path: var(--hex); box-shadow: none; background: conic-gradient(from 0deg, transparent, color-mix(in srgb, var(--c) 55%, transparent), transparent 40%); opacity: .55; animation: eq-gira 9s linear infinite; }
+  .eq-hex.ia b { z-index: 1; }
+  .eq-hex img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; object-position: 50% 30%; clip-path: var(--hex); }
+  .eq-hex:has(img)::after { display: none; }
+  .eq-hex video { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: cover; object-position: 50% 30%; clip-path: var(--hex); }
+  /* saludo hablado del agente en su ficha */
+  .habla { display: grid; justify-items: center; gap: 12px; max-width: 34ch; }
+  .habla-sub { font-size: 18px !important; color: var(--tinta) !important; line-height: 1.4; min-height: 3em; }
+  .habla-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; cursor: pointer; font: 700 14px var(--display);
+    color: var(--tinta); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
+  .habla-btn:hover { background: color-mix(in srgb, var(--c) 18%, transparent); }
+  .habla-ondas { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
+  .habla-ondas i { width: 3px; height: 30%; border-radius: 2px; background: var(--c); }
+  .habla.sonando .habla-ondas i { animation: onda .9s ease-in-out infinite; }
+  .habla.sonando .habla-ondas i:nth-child(2) { animation-delay: .15s; } .habla.sonando .habla-ondas i:nth-child(3) { animation-delay: .3s; } .habla.sonando .habla-ondas i:nth-child(4) { animation-delay: .45s; }
+  @keyframes onda { 50% { height: 100%; } }
+  @media (prefers-reduced-motion: reduce) { .habla.sonando .habla-ondas i { animation: none; height: 70%; } }
+  @keyframes eq-gira { to { transform: rotate(360deg); } }
+  .eq-nombre { font-family: var(--display); font-weight: 600; font-size: 22px; color: var(--tinta); }
+  .eq-cargo { font-size: 16px; color: var(--tinta-2); line-height: 1.3; }
+  .eq-tag { margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--c) 70%, #fff); background: color-mix(in srgb, var(--c) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 40%, transparent); }
+  .eq-lider .eq-hex { width: 136px; }
+  .eq-lider .eq-hex b { font-size: 40px; }
+  .eq-lider .eq-nombre { font-size: 26px; }
+  .eq-nota { margin-top: 18px !important; font-size: 16px !important; max-width: none !important; position: relative; z-index: 1; }
+  /* ficha de una persona o un agente */
+  .ficha-retrato { position: relative; display: grid; justify-items: center; gap: 18px; text-align: center; }
+  .ficha-retrato .eq-hex { width: min(300px, 46vw); margin: 0; }
+  .ficha-retrato .eq-hex b { font-size: clamp(56px, 7vw, 96px); }
+  .ficha-retrato p { font-size: 18px; color: var(--tinta-2); }
+  @media (max-width: 1100px) { .equipo-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); } .eq-lider { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 760px) {
+    .eq-btn { padding: 18px 10px 16px; }
+    .eq-hex { width: 84px; } .eq-hex b { font-size: 24px; }
+    .eq-nombre { font-size: 20px; } .eq-cargo { font-size: 15px; }
+    .ficha-retrato .eq-hex { width: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .eq-hex.ia::after { animation: none; } .eq-btn { transition: none; } }
+
 
   /* ---------- Ficha de proyecto en cristal ---------- */
   .ficha { isolation: isolate; background: #050a14; }
@@ -777,8 +828,10 @@
     <div class="nos-cab" data-entra><h2 id="tNosotros" data-dos>Quiénes <em>somos</em>.</h2><p class="pend-nota">Sección en desarrollo: los textos y las fotos se añaden más adelante.</p></div>
     <div class="nos-grid" data-entra>
       <article class="hueco-cristal ancho"><span class="pend">Pendiente</span><h3>El estudio</h3><p>Espacio para presentar Forzinova: qué es, a qué se dedica y cómo trabaja.</p><div class="lineas-fantasma" aria-hidden="true"><i></i><i></i><i></i><i class="corta"></i></div></article>
-      <article class="hueco-cristal"><span class="pend">Pendiente</span><h3>El equipo</h3><p>Espacio para las personas detrás de Forzinova.</p><div class="retratos" aria-hidden="true"><i></i><i></i><i></i></div></article>
-      <article class="hueco-cristal"><span class="pend">Pendiente</span><h3>Lo que nos mueve</h3><p>Espacio para la misión y los valores del estudio.</p><div class="lineas-fantasma" aria-hidden="true"><i></i><i class="corta"></i></div></article>
+      <article class="hueco-cristal ancho equipo" aria-labelledby="tEquipo"><h3 id="tEquipo">El equipo</h3><p>Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura.</p>
+        <ul class="equipo-lista" id="equipoLista"></ul>
+        <p class="eq-nota">Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA.</p></article>
+      <article class="hueco-cristal ancho"><span class="pend">Pendiente</span><h3>Lo que nos mueve</h3><p>Espacio para la misión y los valores del estudio.</p><div class="lineas-fantasma" aria-hidden="true"><i></i><i class="corta"></i></div></article>
     </div>
   </section>
 
@@ -971,6 +1024,8 @@ function pintarFicha(p) {
   fichaActual = p;
   ficha.style.setProperty('--c', p.color);
   ficha.style.setProperty('--amb', ['gmbar', 'gmit', 'novalearn', 'trismosim'].includes(p.id) ? `url(medios/${p.id}.jpg)` : 'url(medios/portada.jpg)');
+  if (p.equipo) return pintarMiembro(p);
+  fichaCerrar.setAttribute('aria-label', 'Cerrar el proyecto y volver al panal');
   const asunto = enlaceCorreo(`Quiero algo como ${p.nombre} (${p.tipo}).`, p.caps);
   fichaCuerpo.innerHTML = `
     <div class="ficha-cab">
@@ -1014,6 +1069,7 @@ function abrirFicha(p, origen) {
 }
 function cerrarFicha() {
   if (ficha.hidden) return;
+  ficha.querySelectorAll('video').forEach(v => { v.muted = true; v.pause(); });  // la voz se corta al cerrar
   const fin = () => {
     ficha.hidden = true; fichaCuerpo.innerHTML = '';
     document.body.classList.remove('con-ficha');
@@ -1031,6 +1087,117 @@ function cerrarFicha() {
   a.onfinish = fin; a.oncancel = fin;
 }
 fichaCerrar.onclick = cerrarFicha;
+
+/* ---------- El equipo: Ozain y los seis agentes de IA (en preparación en el homelab) ---------- */
+const EQUIPO = [
+  { id: 'ozain', ini: 'OG', nombre: 'Ozain Giannelli', tipo: 'Arquitecto de software y ciberseguridad', estado: 'Al frente de Forzinova', tag: 'Arquitecto', color: '#e8c44a',
+    frase: 'Más de 27 años en tecnología, entre la visión estratégica y la precisión técnica. Diseña y dirige cada proyecto de Forzinova.',
+    puntos: ['Dirección y estrategia tecnológica, y gestión de proyectos de infraestructura crítica.',
+      'Ciberseguridad ofensiva y defensiva, y gobierno de la seguridad de la información.',
+      'Redes, servidores, bases de datos, nube y DevSecOps.',
+      'Desarrollo web full-stack y diseño de interfaces y experiencias interactivas.',
+      'Decenas de infraestructuras de seguridad para empresas y entornos de alta exigencia.',
+      'Docente voluntario de ciberseguridad.'],
+    piezas: 'Su filosofía: <b>cuestionar paradigmas, innovar constantemente y aplicar tecnología de vanguardia</b>.',
+    acciones: '<a class="btn" href="https://profile.forzinova.com/" target="_blank" rel="noopener">Ver currículum completo</a>' },
+  { id: 'sofia', ia: true, ini: 'S', nombre: 'Sofía', tipo: 'Agente de recepción de clientes', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#5fd4c4',
+    frase: 'La primera en responder: atenderá a quien llegue a Forzinova, a cualquier hora, y le pondrá en contacto con el equipo.',
+    puntos: ['Responderá en el chat de la web las preguntas sobre servicios y proyectos.',
+      'Entenderá qué necesita cada cliente y recogerá sus datos con su permiso.',
+      'Propondrá una cita con Ozain y la dejará en la agenda.',
+      'Se presentará siempre como agente de IA y pasará la conversación a una persona cuando haga falta.'] },
+  { id: 'marco', ia: true, ini: 'M', nombre: 'Marco', tipo: 'Agente comercial', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#6ea8ff',
+    frase: 'Convertirá una idea en una propuesta: estudiará lo que pide el cliente y preparará el presupuesto.',
+    puntos: ['Ordenará cada solicitud por prioridad y encaje.',
+      'Preparará borradores de presupuesto a partir de los proyectos que ya hemos construido.',
+      'Hará el seguimiento de cada propuesta enviada.',
+      'Nada saldrá sin la aprobación de Ozain.'] },
+  { id: 'clara', ia: true, ini: 'C', nombre: 'Clara', tipo: 'Agente administrativo', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#b48cff',
+    frase: 'Llevará el orden del estudio para que el equipo se dedique a construir.',
+    puntos: ['Preparará facturas y controlará los cobros.',
+      'Gestionará la agenda, las citas y los recordatorios.',
+      'Archivará contratos y documentos de cada proyecto.',
+      'Avisará de vencimientos y tareas pendientes.'] },
+  { id: 'leo', ia: true, ini: 'L', nombre: 'Leo', tipo: 'Agente creativo', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#ff8a5c',
+    frase: 'Pondrá ideas sobre la mesa: textos, conceptos visuales y publicaciones.',
+    puntos: ['Propondrá textos para la web y las redes.',
+      'Planteará ideas visuales y guiones para vídeos.',
+      'Preparará el calendario de publicaciones.',
+      'Todo como borrador: lo revisa y lo aprueba Ozain.'] },
+  { id: 'daniel', ia: true, ini: 'D', nombre: 'Daniel', tipo: 'Agente de soporte técnico', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#7bd88f',
+    frase: 'Cuidará de quien ya es cliente: atenderá sus incidencias y se asegurará de que su producto siga funcionando.',
+    puntos: ['Abrirá un ticket por cada incidencia y la seguirá hasta cerrarla.',
+      'Resolverá las dudas y los problemas más habituales.',
+      'Pasará a Ozain lo que necesite a una persona, con todo el contexto.',
+      'Avisará al cliente de cada avance.'] },
+  { id: 'vera', ia: true, ini: 'V', nombre: 'Vera', tipo: 'Agente de operaciones y seguridad', estado: 'Agente de IA · En preparación', tag: 'Agente de IA', color: '#ff6f91',
+    frase: 'Vigilará nuestra infraestructura para avisar antes de que algo falle.',
+    puntos: ['Comprobará las copias de seguridad y los despliegues.',
+      'Vigilará las alertas, los certificados y los registros de seguridad.',
+      'Detectará comportamientos extraños y los comunicará al momento.',
+      'No cambiará nada sin la aprobación de Ozain.'] },
+].map(m => ({ ...m, equipo: true }));
+const FOTOS = ['ozain', 'sofia', 'marco', 'clara', 'leo', 'daniel', 'vera'];  // retratos en medios/equipo; sin foto se ven las iniciales
+const retrato = (m) => `<span class="eq-hex${m.ia ? ' ia' : ''}" aria-hidden="true">${FOTOS.includes(m.id) ? `<img src="medios/equipo/${m.id}-640.jpg" alt="" loading="lazy" decoding="async">` : `<b>${m.ini}</b>`}</span>`;
+const equipoLista = $('#equipoLista');
+equipoLista.innerHTML = EQUIPO.map(m => `<li class="${m.ia ? '' : 'eq-lider'}" style="--c:${m.color}"><button class="eq-btn" type="button" data-m="${m.id}" aria-haspopup="dialog">${retrato(m)}<span class="eq-nombre">${m.nombre}</span><span class="eq-cargo">${m.tipo}</span><span class="eq-tag">${m.tag}</span></button></li>`).join('');
+const botonMiembro = (m) => equipoLista.querySelector(`[data-m="${m.id}"]`);
+equipoLista.addEventListener('click', (e) => {
+  const b = e.target.closest('.eq-btn'); if (!b) return;
+  abrirFicha(EQUIPO.find(m => m.id === b.dataset.m), b);
+});
+function pintarMiembro(m) {
+  fichaCerrar.setAttribute('aria-label', 'Cerrar la ficha y volver al equipo');
+  const acciones = m.acciones || `<a class="btn" href="mailto:contacto@forzinova.com">Escríbenos</a>`;
+  fichaCuerpo.innerHTML = `
+    <div class="ficha-cab">
+      <p class="ficha-estado" style="--o:0"><i aria-hidden="true"></i>${m.estado}</p>
+      <h2 id="fichaNombre" style="--o:1">${m.nombre}</h2>
+      <p class="ficha-tipo" style="--o:2">${m.tipo}</p>
+      <p class="ficha-frase" style="--o:3">${m.frase}</p>
+    </div>
+    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div><div class="ficha-retrato">${HABLA[m.id] ? retratoHabla(m) : `${retrato(m)}<p>${m.ia ? 'Agente de IA de Forzinova' : 'Forzinova · Madrid'}</p>`}</div></div>
+    <div class="ficha-resto">
+      <ul class="ficha-puntos" style="--o:4">${m.puntos.map(x => `<li>${x}</li>`).join('')}</ul>
+      ${m.piezas ? `<p class="ficha-piezas" style="--o:5">${m.piezas}</p>` : `<p class="ficha-piezas" style="--o:5">Vivirá en: <b>el homelab de Forzinova</b>, nuestra propia infraestructura.</p>`}
+      <div class="ficha-acciones" style="--o:6">${acciones}<button class="btn hueco" type="button" id="fichaSig">Siguiente del equipo</button></div>
+    </div>`;
+  $('#fichaSig').onclick = () => {
+    const sig = EQUIPO[(EQUIPO.indexOf(m) + 1) % EQUIPO.length];
+    ficha.querySelectorAll('video').forEach(v => v.pause());
+    fichaOrigen = botonMiembro(sig);
+    pintarFicha(sig); ficha.scrollTop = 0; $('#fichaSig').focus();
+  };
+  dosLineas($('#fichaNombre'));
+  if (HABLA[m.id]) montaHabla(m);
+}
+/* Saludo hablado (vídeo con labios sincronizados, hecho con Runway). Arranca mudo con subtítulo;
+   «Escuchar» lo reinicia con voz. Con movimiento reducido no arranca solo. */
+const HABLA = {
+  sofia: { video: 'medios/equipo/sofia-habla.mp4', texto: 'Hola, soy Sofía, la agente de inteligencia artificial de Forzinova. Muy pronto te atenderé aquí, a cualquier hora, y te pondré en contacto con el equipo.' },
+  marco: { video: 'medios/equipo/marco-habla.mp4', texto: 'Hola, soy Marco, el agente comercial de inteligencia artificial de Forzinova. Muy pronto te ayudaré a encontrar la solución que tu proyecto necesita.' },
+  clara: { video: 'medios/equipo/clara-habla.mp4', texto: 'Hola, soy Clara, la agente administrativa de inteligencia artificial de Forzinova. Muy pronto me ocuparé de presupuestos, facturas y citas, para que todo esté en orden.' },
+  leo: { video: 'medios/equipo/leo-habla.mp4', texto: '¡Hola! Soy Leo, el agente creativo de inteligencia artificial de Forzinova. Muy pronto convertiré tus ideas en imágenes, vídeos y campañas.' },
+  daniel: { video: 'medios/equipo/daniel-habla.mp4', texto: 'Hola, soy Daniel, el agente de soporte técnico de inteligencia artificial de Forzinova. Muy pronto resolveré tus dudas y avisaré al equipo cuando haga falta.' },
+  vera: { video: 'medios/equipo/vera-habla.mp4', texto: 'Hola, soy Vera, la agente de operaciones y seguridad de inteligencia artificial de Forzinova. Muy pronto vigilaré nuestros sistemas para que todo funcione seguro.' },
+};
+const retratoHabla = (m) => `<div class="habla" id="habla">
+    <span class="eq-hex ia" aria-hidden="true"><video src="${HABLA[m.id].video}" poster="medios/equipo/${m.id}-640.jpg" muted playsinline preload="metadata"></video></span>
+    <p class="habla-sub" id="hablaSub">${HABLA[m.id].texto}</p>
+    <button class="habla-btn" type="button" id="hablaBtn"><span class="habla-ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Escuchar a ${m.nombre}</span></button>
+  </div>`;
+function montaHabla(m) {
+  const caja = $('#habla'), v = caja.querySelector('video'), b = $('#hablaBtn');
+  const pinta = () => { caja.classList.toggle('sonando', !v.paused && !v.muted); b.lastElementChild.textContent = !v.paused && !v.muted ? 'Silenciar' : `Escuchar a ${m.nombre}`; };
+  b.onclick = () => {
+    if (!v.paused && !v.muted) { v.muted = true; }
+    else { v.muted = false; v.currentTime = 0; v.play().catch(() => {}); }
+    pinta();
+  };
+  v.onplay = v.onpause = v.onvolumechange = pinta;
+  v.onended = () => { v.muted = true; pinta(); };
+  if (!reducido) v.play().catch(() => {});
+}
 ficha.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { e.stopPropagation(); cerrarFicha(); return; }
   if (e.key !== 'Tab') return;
