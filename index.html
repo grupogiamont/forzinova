@@ -284,11 +284,29 @@
   .celda.tu .dentro { background: rgba(8, 13, 26, .55); }
 
   /* Botones: vidrio y oro pulido */
-  .btn { border-radius: 999px; padding: 15px 26px; font-weight: 600; letter-spacing: 0;
-    background: linear-gradient(180deg, #f3d873, var(--oro)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 8px 24px rgba(201, 162, 39, .18); }
-  .btn:hover { background: linear-gradient(180deg, #f8e397, #d8b23a); }
-  .btn.hueco { background: var(--vidrio); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .18); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
-  .btn.hueco:hover { background: var(--vidrio-2); color: var(--tinta); }
+  /* Botones de oro macizo y de cristal con canto dorado */
+  .btn { position: relative; overflow: hidden; isolation: isolate; border-radius: 999px; padding: 15px 28px; font-weight: 700; letter-spacing: .01em; color: #1a1405; text-shadow: 0 1px 0 rgba(255, 250, 220, .45);
+    background: linear-gradient(180deg, #fff1b8 0%, #f3d36b 28%, #d1a830 58%, #e8c44a 78%, #fbe59a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 0 rgba(120, 85, 10, .55), 0 0 0 1px rgba(120, 85, 10, .65), 0 10px 26px rgba(0, 0, 0, .45), 0 0 26px rgba(232, 196, 74, .22);
+    transition: transform .25s var(--suave), box-shadow .25s, background .25s, color .25s; }
+  .btn::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: -1; pointer-events: none; transform: skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); transition: left .7s var(--suave); }
+  .btn:hover { transform: translateY(-2px); background: linear-gradient(180deg, #fff6cf 0%, #f6dc80 28%, #ddb53a 58%, #f0cf5c 78%, #fff0b5 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -2px 0 rgba(120, 85, 10, .5), 0 0 0 1px rgba(120, 85, 10, .6), 0 16px 34px rgba(0, 0, 0, .5), 0 0 40px rgba(232, 196, 74, .4); }
+  .btn:hover::before { left: 120%; }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn.hueco { color: var(--tinta); text-shadow: none; border: 1px solid transparent;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(14, 17, 30, .6) 45%, rgba(14, 17, 30, .72)) padding-box,
+      linear-gradient(135deg, rgba(255, 240, 190, .8), rgba(232, 196, 74, .12) 42%, rgba(232, 196, 74, .12) 58%, rgba(232, 196, 74, .7)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(0, 0, 0, .35); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .btn.hueco::before { background: linear-gradient(90deg, transparent, rgba(255, 240, 190, .22), transparent); }
+  .btn.hueco:hover { color: #fbe9a8;
+    background: linear-gradient(160deg, rgba(232, 196, 74, .16), rgba(14, 17, 30, .5) 45%, rgba(14, 17, 30, .65)) padding-box,
+      linear-gradient(135deg, #fff3c4, rgba(232, 196, 74, .35) 42%, rgba(232, 196, 74, .35) 58%, #e8c44a) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 30px rgba(0, 0, 0, .45), 0 0 28px rgba(232, 196, 74, .25); }
+  .ficha-acciones .btn::after { content: '→'; display: inline-block; margin-left: 2px; transition: transform .25s var(--suave); }
+  .ficha-acciones .btn:hover::after { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .btn::before { display: none; } .btn:hover { transform: none; } }
   .cab .btn { padding: 11px 20px; }
   .cab nav { padding: 4px; border-radius: 999px; background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
   .cab nav a:not(.btn) { font-size: 16px; padding: 9px 14px; border-radius: 999px; }
@@ -315,7 +333,7 @@
   .ficha-estado, .ficha-tipo { color: color-mix(in srgb, var(--c) 70%, #fff); }
 
   /* Capacidades: el campo de oro pasa a franjas de vidrio sobre un resplandor cálido */
-  .capacidades { background: radial-gradient(80% 60% at 20% 0%, rgba(201, 162, 39, .22), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(201, 162, 39, .12), transparent 60%), #070c18; color: var(--tinta); }
+  .capacidades { background: radial-gradient(80% 60% at 20% 0%, rgba(201, 162, 39, .22), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(201, 162, 39, .12), transparent 60%), rgba(7, 12, 24, .35); color: var(--tinta); }
   .capacidades :focus-visible { outline-color: var(--oro-claro); }
   .cap-cab p { color: var(--tinta-2); font-weight: 500; }
   .franja-in { background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
@@ -358,15 +376,14 @@
 
   /* El hexágono se vuelve un prisma de vidrio que se va llenando */
   .prisma { position: relative; display: grid; place-items: center; }
-  .prisma::before { content: ''; position: absolute; inset: 0; clip-path: var(--hex); background: linear-gradient(150deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .03) 50%, rgba(232, 196, 74, .14)); }
-  .prisma svg { position: relative; color: #f1d77a; filter: drop-shadow(0 0 10px rgba(232, 196, 74, .45)); }
+  .prisma svg { position: relative; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 18px rgba(232, 196, 74, .28)); }
   .salto:nth-child(1) .prisma { width: clamp(90px, 8vw, 120px); }
   .salto:nth-child(2) .prisma { width: clamp(130px, 13vw, 200px); }
   .salto:nth-child(3) .prisma { width: clamp(170px, 19vw, 300px); }
   .prisma svg { width: 100% !important; }
   .prisma [stroke-dasharray] { animation: hormiga 3s linear infinite; }
-  .salto:nth-child(2) .prisma polygon + polygon { transform-origin: 50% 50%; transform-box: view-box; animation: hormiga 3s linear infinite, prisma-gira 14s linear infinite reverse; }
-  .salto:nth-child(3) .prisma polygon[fill="currentColor"] { transform-origin: 50% 50%; transform-box: view-box; animation: late 2.8s ease-in-out infinite; }
+  .salto:nth-child(2) .prisma .gira { transform-origin: 50% 50%; transform-box: view-box; animation: prisma-gira 14s linear infinite reverse; }
+  .salto:nth-child(3) .prisma .gema { transform-origin: 50% 50%; transform-box: view-box; animation: late 2.8s ease-in-out infinite; }
   @keyframes hormiga { to { stroke-dashoffset: -26; } }
   @keyframes prisma-gira { to { transform: rotate(360deg); } }
   @keyframes late { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 18px #f1d77a); } }
@@ -423,15 +440,9 @@
   .franja:hover .franja-in { background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 45%, rgba(232, 196, 74, .08));
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .35), 0 30px 80px rgba(0, 0, 0, .4), 0 0 50px rgba(232, 196, 74, .08); }
   .franja h3 { display: flex; align-items: center; gap: 16px; }
-  .cap-hex { position: relative; flex: none; display: grid; place-items: center; width: 52px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); overflow: hidden;
-    font-size: 16px; font-weight: 700; isolation: isolate; color: #fbe9a8; text-shadow: 0 0 12px rgba(232, 196, 74, .7);
-    background: linear-gradient(160deg, #fff3c4, rgba(232, 196, 74, .55) 40%, rgba(232, 196, 74, .2) 60%, #e8c44a); }
-  .cap-hex::before { content: ''; position: absolute; inset: 2px; z-index: -2; clip-path: var(--hex);
-    background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .04) 46%, transparent 47%),
-      radial-gradient(90% 70% at 50% 105%, rgba(232, 196, 74, .38), transparent 70%),
-      linear-gradient(160deg, rgba(232, 196, 74, .16), rgba(232, 196, 74, .04)), rgba(14, 17, 30, .86);
-    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
-  .cap-hex .brillo { z-index: -1; }
+  .cap-hex { position: relative; flex: none; display: grid; place-items: center; width: 54px; aspect-ratio: 1 / 1.1547; isolation: isolate;
+    font-size: 16px; font-weight: 700; color: #fff3c4; text-shadow: 0 1px 0 rgba(0, 0, 0, .7), 0 0 10px rgba(232, 196, 74, .8); }
+  .cap-hex .brillo { inset: 5px; z-index: 0; }
   .cap-hex .brillo { animation-delay: calc(var(--k) * .7s); }
   .usan button { border-radius: 999px; padding: 6px 14px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); margin: 3px 2px; transition: background .2s, box-shadow .2s; }
   .usan button:hover { background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); color: var(--tinta); }
@@ -471,14 +482,8 @@
   .mueve .mueve-mision em { font-style: normal; color: #f1d77a; }
   .valores { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .valor { position: relative; padding: 22px 20px 24px; border-radius: 20px; background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-  .valor-hex { position: relative; isolation: isolate; display: grid; place-items: center; width: 48px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); font-family: var(--display); font-weight: 700; font-size: 19px; color: #fbe9a8; text-shadow: 0 0 12px rgba(232, 196, 74, .7);
-    background: linear-gradient(160deg, #fff3c4, rgba(232, 196, 74, .55) 40%, rgba(232, 196, 74, .2) 60%, #e8c44a); }
-  .valor-hex::before { content: ''; position: absolute; inset: 2px; z-index: -2; clip-path: var(--hex);
-    background: linear-gradient(180deg, rgba(255, 255, 255, .26), rgba(255, 255, 255, .04) 46%, transparent 47%),
-      radial-gradient(90% 70% at 50% 105%, rgba(232, 196, 74, .38), transparent 70%),
-      linear-gradient(160deg, rgba(232, 196, 74, .16), rgba(232, 196, 74, .04)), rgba(14, 17, 30, .86);
-    -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
-  .valor-hex::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  .valor-hex { position: relative; isolation: isolate; display: grid; place-items: center; width: 50px; aspect-ratio: 1 / 1.1547; font-family: var(--display); font-weight: 700; font-size: 19px; color: #fff3c4; text-shadow: 0 1px 0 rgba(0, 0, 0, .7), 0 0 10px rgba(232, 196, 74, .8); }
+  .valor-hex::after { content: ''; position: absolute; inset: 5px; z-index: 0; pointer-events: none; clip-path: var(--hex);
     background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .28) 44%, transparent 56%) no-repeat; background-size: 250% 100%; background-position: 120% 0; animation: hex-brillo 6s ease-in-out infinite; }
   @keyframes hex-brillo { 0%, 60% { background-position: 120% 0; } 85%, 100% { background-position: -20% 0; } }
   .valor:nth-child(2) .valor-hex::after { animation-delay: .5s; } .valor:nth-child(3) .valor-hex::after { animation-delay: 1s; } .valor:nth-child(4) .valor-hex::after { animation-delay: 1.5s; }
@@ -781,9 +786,98 @@
   #intro > video.fondo-vid { inset: 0; width: 100%; height: 100%; filter: brightness(.55) saturate(.9); z-index: 0; }
   @media (prefers-reduced-motion: reduce) { .fondo-vid { display: none; } }
   @media (prefers-reduced-data: reduce) { .fondo-vid { display: none; } }
+  /* ---------- Hexágonos de oro y cristal (logo, números, valores, volver) ---------- */
+  .hexm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; pointer-events: none;
+    filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(232, 196, 74, .22)); }
+  .marca .logo-oro { position: relative; width: 34px; aspect-ratio: 1; display: block; }
+  .marca .logo-oro .hexm { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) drop-shadow(0 0 8px rgba(232, 196, 74, .35)); }
+  .volver .hexm { position: static; display: block; }
+  /* ---------- Fondo: panal vivo detrás de toda la web ---------- */
+  #fondoPanal { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
+
+  /* =====================================================================
+     TEMA CLARO · porcelana y oro. Se activa con html[data-tema="claro"].
+     ===================================================================== */
+  .tema-btn { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 66px; height: 34px; padding: 0 8px; margin: 0 4px 0 6px; border: 0; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(180deg, rgba(14, 17, 30, .75), rgba(30, 34, 50, .75)); box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .45), inset 0 2px 4px rgba(0, 0, 0, .5); color: #f1d77a; }
+  .tema-btn svg { position: relative; z-index: 1; width: 17px; height: 17px; transition: color .3s, opacity .3s; }
+  .tema-btn .sol { opacity: .45; }
+  .tema-btn::before { content: ''; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; transition: transform .45s var(--suave), background .3s;
+    background: radial-gradient(circle at 35% 30%, #fff6cf, #e8c44a 55%, #9c7412); box-shadow: 0 2px 6px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .8); }
+  .tema-btn .luna { color: #1a1405; }
+  html[data-tema="claro"] .tema-btn { background: linear-gradient(180deg, #fffaf0, #efe6d2); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .45), inset 0 2px 4px rgba(120, 90, 20, .18); color: #9c7412; }
+  html[data-tema="claro"] .tema-btn::before { transform: translateX(32px); }
+  html[data-tema="claro"] .tema-btn .luna { color: #9c7412; opacity: .55; }
+  html[data-tema="claro"] .tema-btn .sol { color: #fff; opacity: 1; }
+  @media (max-width: 760px) { .tema-btn { width: 58px; height: 30px; padding: 0 6px; } .tema-btn::before { width: 24px; height: 24px; } html[data-tema="claro"] .tema-btn::before { transform: translateX(28px); } .tema-btn svg { width: 15px; height: 15px; } }
+
+  html[data-tema="claro"] { color-scheme: light;
+    --fondo: #f6f1e6; --fondo-2: #efe7d6; --fondo-3: #e7dcc6; --tinta: #121a2b; --tinta-2: #4a5468; --oro: #b8901c; --oro-claro: #d1a830;
+    --vidrio: rgba(255, 255, 255, .62); --vidrio-2: rgba(255, 255, 255, .82); --filo: rgba(160, 120, 20, .22); --filo-luz: rgba(255, 255, 255, .95); }
+  html[data-tema="claro"] body { background: var(--fondo); color: var(--tinta); }
+  /* Portada: marfil con el panal, sin el vídeo oscuro */
+  html[data-tema="claro"] .colmena > .fondo-vid, html[data-tema="claro"] .colmena::before { display: none; }
+  html[data-tema="claro"] .colmena::after { background: radial-gradient(55% 60% at 66% 45%, rgba(232, 196, 74, .22), transparent 70%), linear-gradient(90deg, rgba(246, 241, 230, .7), rgba(246, 241, 230, 0) 55%); }
+  html[data-tema="claro"] .portada h1, html[data-tema="claro"] .portada .sub { text-shadow: none; }
+  html[data-tema="claro"] .portada h1 em, html[data-tema="claro"] .nos-cab h2 em, html[data-tema="claro"] .mueve .mueve-mision em, html[data-tema="claro"] .franja h3, html[data-tema="claro"] .pend, html[data-tema="claro"] .hueco-cristal.hecho .anio, html[data-tema="claro"] .paso { color: #9c7412 !important; }
+  html[data-tema="claro"] .anio { color: rgba(156, 116, 18, .5) !important; }
+  /* Cristal blanco esmerilado con canto dorado */
+  html[data-tema="claro"] .portada, html[data-tema="claro"] .hueco-cristal, html[data-tema="claro"] .salto, html[data-tema="claro"] .franja-in, html[data-tema="claro"] .pie-llamada, html[data-tema="claro"] .cab nav, html[data-tema="claro"] .muelle, html[data-tema="claro"] .ficha-cab, html[data-tema="claro"] .ficha-resto {
+    background: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .62) 55%, rgba(255, 250, 235, .75)) !important;
+    box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .2), inset 0 1px 0 #fff, 0 18px 44px rgba(70, 50, 10, .10) !important; }
+  html[data-tema="claro"] .franja:hover .franja-in { background: linear-gradient(160deg, #fff, rgba(255, 248, 225, .85)) !important; box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .35), 0 24px 60px rgba(70, 50, 10, .14), 0 0 40px rgba(232, 196, 74, .18) !important; }
+  html[data-tema="claro"] .hueco-cristal::after, html[data-tema="claro"] .salto::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent); }
+  html[data-tema="claro"] .valor, html[data-tema="claro"] .eq-btn, html[data-tema="claro"] .ficha-puntos li { background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .16), 0 8px 22px rgba(70, 50, 10, .06); }
+  html[data-tema="claro"] .valor::before { background: radial-gradient(circle, rgba(232, 196, 74, .22), transparent 65%); }
+  html[data-tema="claro"] .usan button { background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .18); }
+  html[data-tema="claro"] .pend, html[data-tema="claro"] .paso { background: rgba(232, 196, 74, .14); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .35); }
+  html[data-tema="claro"] .lineas-fantasma i { background: rgba(160, 120, 20, .1); }
+  html[data-tema="claro"] .capacidades { background: radial-gradient(80% 60% at 20% 0%, rgba(232, 196, 74, .18), transparent 60%), rgba(246, 241, 230, .35); }
+  html[data-tema="claro"] .pie { background: linear-gradient(to bottom, rgba(239, 231, 214, .6), #efe7d6); }
+  html[data-tema="claro"] .pieza-btn { background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .2); }
+  html[data-tema="claro"] .orbes i { opacity: .35; }
+  html[data-tema="claro"] .orbes b { background: linear-gradient(150deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .35)); }
+  html[data-tema="claro"] .linea::before { background: linear-gradient(90deg, transparent, rgba(184, 144, 28, .8), transparent); background-size: 200% 100%; }
+  /* Hexágonos de oro: cristal claro y números en oro oscuro */
+  html[data-tema="claro"] #fzVid stop:nth-child(1) { stop-color: #ffffff; } html[data-tema="claro"] #fzVid stop:nth-child(2) { stop-color: #fbf5e6; } html[data-tema="claro"] #fzVid stop:nth-child(3) { stop-color: #f1dfa6; }
+  html[data-tema="claro"] .hexm { filter: drop-shadow(0 5px 7px rgba(90, 65, 10, .28)) drop-shadow(0 0 8px rgba(232, 196, 74, .25)); }
+  html[data-tema="claro"] .cap-hex, html[data-tema="claro"] .valor-hex { color: #7a5a0c; text-shadow: 0 1px 0 rgba(255, 255, 255, .9); }
+  html[data-tema="claro"] .prisma svg { filter: drop-shadow(0 10px 14px rgba(90, 65, 10, .3)) drop-shadow(0 0 16px rgba(232, 196, 74, .3)); }
+  /* Botones */
+  html[data-tema="claro"] .btn.hueco { color: var(--tinta); background: linear-gradient(160deg, #fff, rgba(255, 250, 235, .8)) padding-box, linear-gradient(135deg, #e8c44a, rgba(184, 144, 28, .25) 45%, rgba(184, 144, 28, .25) 55%, #b8901c) border-box; box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(70, 50, 10, .12); }
+  html[data-tema="claro"] .btn.hueco:hover { color: #7a5a0c; }
+  html[data-tema="claro"] .btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 0 rgba(120, 85, 10, .45), 0 0 0 1px rgba(120, 85, 10, .5), 0 10px 22px rgba(120, 85, 10, .25); }
+  /* Ficha a pantalla completa */
+  html[data-tema="claro"] .ficha { background: var(--fondo); }
+  html[data-tema="claro"] .ficha::before { filter: blur(14px) brightness(1.6) saturate(.5); opacity: .35; }
+  html[data-tema="claro"] .ficha::after { background: radial-gradient(60% 60% at 75% 50%, color-mix(in srgb, var(--c) 18%, transparent), transparent 70%), linear-gradient(90deg, rgba(246, 241, 230, .9), rgba(246, 241, 230, .6) 60%, rgba(246, 241, 230, .75)); }
+  html[data-tema="claro"] .ficha-cerrar { background: var(--tinta); color: #fff; }
+  html[data-tema="claro"] .ficha-estado { background: color-mix(in srgb, var(--c) 14%, #fff); }
+  html[data-tema="claro"] .eq-hex::before { background: radial-gradient(70% 60% at 50% 30%, color-mix(in srgb, var(--c) 25%, #fff), #f3ead6); }
+  html[data-tema="claro"] .eq-hex b { color: color-mix(in srgb, var(--c) 70%, #000); }
+  html[data-tema="claro"] ::selection { background: #e8c44a; color: #121a2b; }
+  html[data-tema="claro"] .eq-tag, html[data-tema="claro"] .ficha-estado { color: color-mix(in srgb, var(--c) 55%, #1a1405); background: color-mix(in srgb, var(--c) 16%, #fff); }
+  /* Panal 3D de la portada en porcelana; las celdas de proyecto siguen oscuras y opacas para leerse */
+  html[data-tema="claro"] .celda .dentro { background: color-mix(in srgb, var(--c) 12%, #0e1628); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-tema="claro"] .celda:hover .dentro { background: color-mix(in srgb, var(--c) 24%, #0e1628); }
+  html[data-tema="claro"] .celda { color: #fff; filter: drop-shadow(0 10px 16px rgba(60, 45, 10, .25)); }
+  html[data-tema="claro"] .hueca { background: rgba(184, 144, 28, .35); }
+  html[data-tema="claro"] .hueca::before { background: linear-gradient(160deg, #fffdf6, #f1e8d4); }
+  html[data-tema="claro"] .hueca:hover { background: var(--oro); }
+  /* Cabecera compacta en pantallas medianas, para que la navegación no pise el logo */
+  @media (max-width: 1100px) and (min-width: 761px) { .cab nav a:not(.btn) { font-size: 14px; padding: 8px 9px; } .cab .btn { padding: 10px 16px; } .marca span:last-child { font-size: 16px; } }
+  @media (max-width: 960px) and (min-width: 761px) { .cab nav a[href="#colmena"] { display: none; } }
 </style>
 </head>
 <body>
+<script>try { if (localStorage.getItem('fz-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}</script>
+<canvas id="fondoPanal" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="fzOro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".22" stop-color="#f3d36b"/><stop offset=".5" stop-color="#9c7412"/><stop offset=".72" stop-color="#f6dc80"/><stop offset="1" stop-color="#7a5a0c"/></linearGradient>
+<linearGradient id="fzVid" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#2a2f40" stop-opacity=".9"/><stop offset=".5" stop-color="#0e1220" stop-opacity=".88"/><stop offset="1" stop-color="#3a2c08" stop-opacity=".9"/></linearGradient>
+<linearGradient id="fzRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="fzFondoLuz" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#e8c44a" stop-opacity=".45"/><stop offset="1" stop-color="#e8c44a" stop-opacity="0"/></radialGradient>
+</defs></svg>
 
 <div id="intro" hidden><video class="in-fondo fondo-vid" autoplay muted loop playsinline preload="metadata" poster="medios/intro.jpg" aria-hidden="true" tabindex="-1">
   <source src="medios/intro-movil.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
@@ -792,7 +886,7 @@
 
 <header class="cab" id="cab">
   <a class="marca" href="#colmena" aria-label="Forzinova, inicio"><span class="logo-hex"></span><span>FORZINOVA</span></a>
-  <nav aria-label="Principal"><a href="#colmena">Proyectos</a><a href="#capacidades">Capacidades</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a href="#historia-cine" data-cine>Historia</a><a class="btn" href="mailto:contacto@forzinova.com">Hablemos</a></nav>
+  <nav aria-label="Principal"><a href="#colmena">Proyectos</a><a href="#capacidades">Capacidades</a><a href="#metodo">Método</a><a href="#nosotros">Nosotros</a><a href="#historia-cine" data-cine>Historia</a><button class="tema-btn" id="temaBtn" type="button" aria-label="Cambiar a tema claro" aria-pressed="false"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg></button><a class="btn" href="mailto:contacto@forzinova.com">Hablemos</a></nav>
 </header>
 
 <main id="principal">
@@ -832,19 +926,31 @@
     <ol class="saltos" data-entra>
       <li class="salto">
         <span class="paso" aria-hidden="true">01</span>
-        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="7 6"/></svg><span class="brillo"></span></div>
+        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+<linearGradient id="oro1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".22" stop-color="#f3d36b"/><stop offset=".5" stop-color="#9c7412"/><stop offset=".72" stop-color="#f6dc80"/><stop offset="1" stop-color="#7a5a0c"/></linearGradient>
+<linearGradient id="vid1" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
+<linearGradient id="refl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid1)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl1)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="4" transform="translate(0 1.4)" stroke-dasharray="6 6" stroke-linecap="round"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro1)" stroke-width="4" stroke-linejoin="round" stroke-dasharray="6 6" stroke-linecap="round"/><polygon points="50.00,7.28 87.00,28.64 87.00,71.36 50.00,92.72 13.00,71.36 13.00,28.64" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="6 6" stroke-linecap="round"/></svg><span class="brillo"></span></div>
         <h3>Taller de una hora</h3>
         <p>Nos cuentas la idea y la desmontamos en piezas: qué hace falta, qué sobra y por dónde se empieza.</p>
       </li>
       <li class="salto">
         <span class="paso" aria-hidden="true">02</span>
-        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="5"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 4"/></svg><span class="brillo"></span></div>
+        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+<linearGradient id="oro2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".22" stop-color="#f3d36b"/><stop offset=".5" stop-color="#9c7412"/><stop offset=".72" stop-color="#f6dc80"/><stop offset="1" stop-color="#7a5a0c"/></linearGradient>
+<linearGradient id="vid2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
+<linearGradient id="refl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid2)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl2)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="5.5" transform="translate(0 1.4)"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro2)" stroke-width="5.5" stroke-linejoin="round"/><polygon points="50.00,7.76 86.58,28.88 86.58,71.12 50.00,92.24 13.42,71.12 13.42,28.88" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7"/><g class="gira"><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="3" transform="translate(0 1.4)" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="url(#oro2)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="50.00,25.96 70.82,37.98 70.82,62.02 50.00,74.04 29.18,62.02 29.18,37.98" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="5 4" stroke-linecap="round"/></g></svg><span class="brillo"></span></div>
         <h3>Prototipo navegable</h3>
         <p>Antes de construirlo entero te damos algo que se puede tocar, en el móvil y en el ordenador, para decidir sobre lo que se ve.</p>
       </li>
       <li class="salto">
         <span class="paso" aria-hidden="true">03</span>
-        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="6"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="currentColor"/></svg><span class="brillo"></span></div>
+        <div class="prisma" aria-hidden="true"><svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+<linearGradient id="oro3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".22" stop-color="#f3d36b"/><stop offset=".5" stop-color="#9c7412"/><stop offset=".72" stop-color="#f6dc80"/><stop offset="1" stop-color="#7a5a0c"/></linearGradient>
+<linearGradient id="vid3" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
+<linearGradient id="refl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid3)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl3)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="7" transform="translate(0 1.4)"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro3)" stroke-width="7" stroke-linejoin="round"/><polygon points="50.00,8.24 86.17,29.12 86.17,70.88 50.00,91.76 13.83,70.88 13.83,29.12" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7"/><g class="gema"><polygon points="50,50 50.00,25.00 71.65,37.50" fill="#fff1b8"/><polygon points="50,50 71.65,37.50 71.65,62.50" fill="#f6d86e"/><polygon points="50,50 71.65,62.50 50.00,75.00" fill="#c99a22"/><polygon points="50,50 50.00,75.00 28.35,62.50" fill="#8f6a10"/><polygon points="50,50 28.35,62.50 28.35,37.50" fill="#b8891c"/><polygon points="50,50 28.35,37.50 50.00,25.00" fill="#f0cf5c"/><polygon points="50.00,39.50 59.09,44.75 59.09,55.25 50.00,60.50 40.91,55.25 40.91,44.75" fill="#f7dc7c" stroke="#fff6cf" stroke-opacity=".7" stroke-width=".6"/><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="#fff6cf" stroke-opacity=".6" stroke-width=".6"/></g></svg><span class="brillo"></span></div>
         <h3>Producto en nuestra nube</h3>
         <p>Lo desplegamos en infraestructura propia, con copias verificadas y despliegue continuo, y lo seguimos cuidando.</p>
       </li>
@@ -1357,6 +1463,114 @@ entradas();
 const opcionesIntro = { clave: 'fz-c', onEscena: (id) => { introPanal.escena(id); window.introSonido && introSonido.escena(id); }, onFin: () => { introPanal.parar(); window.introSonido && introSonido.parar(); } };
 introSiToca(opcionesIntro);
 $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem('fz-c'); montarIntro(opcionesIntro); };
+</script>
+<script>
+/* Hexágonos de oro y cristal: mismo acabado en logo, números de capacidades, valores y botón de volver */
+(() => {
+  const NUM = `<svg class="hexm" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzVid)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzFondoLuz)"/><polygon points="50.0,6.0 11.9,28.0 11.9,72.0 26,52 50,34" fill="url(#fzRefl)" opacity=".5"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="6.5" transform="translate(0 1.6)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="url(#fzOro)" stroke-width="6.5" stroke-linejoin="round"/><polygon points="50.0,8.7 85.7,29.4 85.7,70.6 50.0,91.3 14.3,70.6 14.3,29.4" fill="none" stroke="#fff8dc" stroke-opacity=".6" stroke-width=".8"/><polygon points="50.0,3.1 90.6,26.5 90.6,73.5 50.0,96.9 9.4,73.5 9.4,26.5" fill="none" stroke="#3a2a05" stroke-opacity=".6" stroke-width=".8"/></svg>`, LOGO_ORO = `<svg class="hexm" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzVid)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzFondoLuz)"/><polygon points="50.0,6.0 11.9,28.0 11.9,72.0 26,52 50,34" fill="url(#fzRefl)" opacity=".5"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="8" transform="translate(0 1.6)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="url(#fzOro)" stroke-width="8" stroke-linejoin="round"/><polygon points="50.0,9.4 85.2,29.7 85.2,70.3 50.0,90.6 14.8,70.3 14.8,29.7" fill="none" stroke="#fff8dc" stroke-opacity=".6" stroke-width=".8"/><polygon points="50.0,2.4 91.2,26.2 91.2,73.8 50.0,97.6 8.8,73.8 8.8,26.2" fill="none" stroke="#3a2a05" stroke-opacity=".6" stroke-width=".8"/><polygon points="50,50 50.0,26.0 70.8,38.0" fill="#fff1b8"/><polygon points="50,50 70.8,38.0 70.8,62.0" fill="#f6d86e"/><polygon points="50,50 70.8,62.0 50.0,74.0" fill="#c99a22"/><polygon points="50,50 50.0,74.0 29.2,62.0" fill="#8f6a10"/><polygon points="50,50 29.2,62.0 29.2,38.0" fill="#b8891c"/><polygon points="50,50 29.2,38.0 50.0,26.0" fill="#f0cf5c"/><polygon points="50.0,39.9 58.7,45.0 58.7,55.0 50.0,60.1 41.3,55.0 41.3,45.0" fill="#f7dc7c" stroke="#fff6cf" stroke-opacity=".7" stroke-width=".6"/></svg>`;
+  document.querySelectorAll('.cap-hex, .valor-hex').forEach(e => e.insertAdjacentHTML('afterbegin', NUM));
+  document.querySelectorAll('.marca svg').forEach(e => e.outerHTML = `<span class="logo-oro">${LOGO_ORO}</span>`);
+  const v = document.querySelector('#volver svg'); if (v) v.outerHTML = LOGO_ORO;
+})();
+</script>
+<script>
+/* Selector de tema: luna (oscuro) y sol (claro). Se recuerda en este navegador. */
+(() => {
+  const b = document.getElementById('temaBtn'); if (!b) return;
+  const pinta = () => { const claro = document.documentElement.dataset.tema === 'claro';
+    b.setAttribute('aria-pressed', claro); b.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = claro ? '#f6f1e6' : '#050a14'; };
+  b.onclick = () => { const claro = document.documentElement.dataset.tema !== 'claro';
+    if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
+    try { localStorage.setItem('fz-tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
+    pinta(); window.panalTema && window.panalTema(); };
+  pinta();
+})();
+</script>
+<script>
+/* Panal vivo: rejilla de hexágonos dorados finos. Las celdas cercanas al ratón se encienden y unas pocas laten despacio.
+   Fija detrás de la página, con un leve desplazamiento al bajar. Sin animación si se pide menos movimiento. */
+(() => {
+  const cv = document.getElementById('fondoPanal'); if (!cv) return;
+  const cx = cv.getContext('2d');
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tactil = matchMedia('(hover: none)').matches;
+  const R = 38, W = Math.sqrt(3) * R, H = 1.5 * R;          // hexágono con punta arriba
+  let ancho = 0, alto = 0, dpr = 1, raton = { x: -9999, y: -9999, f: 0 }, objetivo = 0, latidos = [], ult = 0, visible = true;
+  const ajusta = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2); ancho = innerWidth; alto = innerHeight;
+    cv.width = ancho * dpr; cv.height = alto * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); base = null; rejilla = null; pinta(performance.now());
+  };
+  const nuevoLatido = (t) => ({ c: Math.floor(Math.random() * 40), f: Math.floor(Math.random() * 30), t0: t, d: 3200 + Math.random() * 2600 });
+  // Celdas prerenderizadas: relieve (luz arriba, sombra abajo) y versión encendida con resplandor
+  const sprite = (encendida) => {
+    const m = 24, w = Math.ceil(W + m * 2), h = Math.ceil(R * 2 + m * 2), c = document.createElement('canvas');
+    c.width = w * dpr; c.height = h * dpr; const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const x = w / 2, y = h / 2, r = R - 2.5, forma = () => { g.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 180 * (60 * k - 90); g.lineTo(x + r * Math.cos(a), y + r * Math.sin(a)); } g.closePath(); };
+    forma();
+    const f = g.createLinearGradient(0, y - r, 0, y + r);
+    const claro = document.documentElement.dataset.tema === 'claro';
+    if (encendida) { g.shadowColor = claro ? 'rgba(220, 175, 50, .8)' : 'rgba(232, 196, 74, .9)'; g.shadowBlur = 22; f.addColorStop(0, 'rgba(255, 236, 170, .30)'); f.addColorStop(.5, 'rgba(232, 196, 74, .14)'); f.addColorStop(1, 'rgba(120, 85, 10, .22)'); }
+    else if (claro) { f.addColorStop(0, 'rgba(255, 255, 255, .35)'); f.addColorStop(.55, 'rgba(255, 255, 255, .1)'); f.addColorStop(1, 'rgba(160, 120, 20, .035)'); }
+    else { f.addColorStop(0, 'rgba(255, 255, 255, .035)'); f.addColorStop(.55, 'rgba(255, 255, 255, .008)'); f.addColorStop(1, 'rgba(0, 0, 0, .28)'); }
+    g.fillStyle = f; g.fill(); g.shadowBlur = 0;
+    const b = g.createLinearGradient(x - r, y - r, x + r, y + r);
+    if (claro && !encendida) { b.addColorStop(0, 'rgba(255, 255, 255, .7)'); b.addColorStop(.5, 'rgba(184, 144, 28, .07)'); b.addColorStop(1, 'rgba(150, 110, 20, .16)'); }
+    else { b.addColorStop(0, encendida ? 'rgba(255, 240, 190, .95)' : 'rgba(255, 230, 160, .16)'); b.addColorStop(.5, encendida ? 'rgba(232, 196, 74, .55)' : 'rgba(232, 196, 74, .05)'); b.addColorStop(1, encendida ? 'rgba(150, 110, 20, .8)' : 'rgba(0, 0, 0, .35)'); }
+    g.lineWidth = encendida ? 1.4 : 1; g.strokeStyle = b; g.stroke();
+    return { c, w, h };
+  };
+  let base, luzC, rejilla, desp = scrollY;
+  addEventListener('scroll', () => { desp = scrollY; }, { passive: true });
+  const sprites = () => { base = sprite(false); luzC = sprite(true); };
+  function pinta(t) {
+    if (!base) sprites();
+    cx.clearRect(0, 0, ancho, alto);
+    const off = (desp * 0.25) % (H * 2);
+    const filas = Math.ceil(alto / H) + 3, cols = Math.ceil(ancho / W) + 2;
+    raton.f += (objetivo - raton.f) * 0.08;
+    if (!reducido) { while (latidos.length < Math.max(6, Math.round(ancho * alto / 90000))) latidos.push(nuevoLatido(t)); latidos = latidos.filter(l => t - l.t0 < l.d); }
+    const brillo = new Map();
+    for (const l of latidos) { const p = (t - l.t0) / l.d; brillo.set((l.f % filas) + ',' + (l.c % cols), Math.sin(Math.PI * p) * 0.75); }
+    if (!rejilla) {                                            // rejilla base: se pinta una vez por tamaño
+      rejilla = document.createElement('canvas'); rejilla.width = ancho * dpr; rejilla.height = (alto + H * 4) * dpr;
+      const g = rejilla.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (let f = -1; f < filas + 3; f++) for (let c = -1; c < cols; c++) { const x = c * W + (f & 1 ? W / 2 : 0), y = f * H; g.drawImage(base.c, x - base.w / 2, y - base.h / 2, base.w, base.h); }
+    }
+    cx.drawImage(rejilla, 0, -off, ancho, alto + H * 4);
+    for (let f = -1; f < filas; f++) {
+      const y = f * H - off;
+      for (let c = -1; c < cols; c++) {
+        const x = c * W + (f & 1 ? W / 2 : 0);
+        const d = Math.hypot(x - raton.x, y - raton.y);
+        const luz = Math.pow(Math.max(0, 1 - d / 240), 1.6) * raton.f;
+        const lat = brillo.get(((f + filas) % filas) + ',' + ((c + cols) % cols)) || 0;
+        const e = Math.max(luz, lat);
+        if (e > 0.02) { cx.globalAlpha = e; cx.drawImage(luzC.c, x - luzC.w / 2, y - luzC.h / 2, luzC.w, luzC.h); }
+      }
+    }
+    cx.globalAlpha = 1;
+    if (raton.f > 0.02) {                                       // luz cálida del ratón sobre el panal
+      const l = cx.createRadialGradient(raton.x, raton.y, 0, raton.x, raton.y, 320);
+      l.addColorStop(0, `rgba(232, 196, 74, ${0.10 * raton.f})`); l.addColorStop(1, 'rgba(232, 196, 74, 0)');
+      cx.fillStyle = l; cx.fillRect(0, 0, ancho, alto);
+    }
+    const g = cx.createRadialGradient(ancho / 2, alto / 2, Math.min(ancho, alto) * 0.25, ancho / 2, alto / 2, Math.max(ancho, alto) * 0.75);
+    const vc = document.documentElement.dataset.tema === 'claro' ? '246, 241, 230' : '5, 10, 20';
+    g.addColorStop(0, `rgba(${vc}, 0)`); g.addColorStop(1, `rgba(${vc}, .7)`); cx.fillStyle = g; cx.fillRect(0, 0, ancho, alto);
+  }
+  function bucle(t) { if (visible && t - ult > 33) { ult = t; pinta(t); } requestAnimationFrame(bucle); }
+  addEventListener('resize', ajusta);
+  window.panalTema = () => { base = null; rejilla = null; pinta(performance.now()); };
+  if (reducido) addEventListener('scroll', () => pinta(0), { passive: true });
+  if (!tactil) {
+    addEventListener('pointermove', (e) => { raton.x = e.clientX; raton.y = e.clientY; objetivo = 1; }, { passive: true });
+    document.addEventListener('pointerleave', () => { objetivo = 0; });
+  }
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; });
+  ajusta();
+  if (!reducido) requestAnimationFrame(bucle);
+})();
 </script>
 </body>
 </html>
