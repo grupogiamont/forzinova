@@ -460,6 +460,16 @@
   .lineas-fantasma { margin-top: 24px; display: grid; gap: 10px; }
   .lineas-fantasma i { display: block; height: 12px; border-radius: 6px; background: rgba(255, 255, 255, .07); }
   .lineas-fantasma i.corta { width: 55%; }
+  .mueve .mueve-mision { margin-top: 18px; max-width: 30ch; font-family: var(--display); font-size: clamp(24px, 2.6vw, 40px); line-height: 1.22; letter-spacing: -0.015em; color: var(--tinta, #fff); }
+  .mueve .mueve-mision em { font-style: normal; color: #f1d77a; }
+  .valores { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .valor { position: relative; padding: 22px 20px 24px; border-radius: 20px; background: rgba(255, 255, 255, .035); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+  .valor-hex { display: grid; place-items: center; width: 44px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); font-family: var(--display); font-weight: 700; font-size: 18px; color: #1a1405;
+    background: linear-gradient(160deg, #fbe9a8, var(--oro) 55%, #8f6f12); }
+  .valor h4 { margin-top: 16px; font-family: var(--display); font-size: 21px; line-height: 1.2; }
+  .hueco-cristal .valor p { margin-top: 8px; font-size: 17px; color: var(--tinta-2); }
+  @media (max-width: 1100px) { .valores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .valores { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; } .valor { padding-left: 80px; } .valor-hex { position: absolute; left: 20px; top: 22px; } .valor h4 { margin-top: 0; } }
   .retratos { margin-top: 24px; display: flex; gap: 14px; }
   .retratos i { width: 74px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); background: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03)); }
 
@@ -831,7 +841,14 @@
       <article class="hueco-cristal ancho equipo" aria-labelledby="tEquipo"><h3 id="tEquipo">El equipo</h3><p>Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura.</p>
         <ul class="equipo-lista" id="equipoLista"></ul>
         <p class="eq-nota">Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA.</p></article>
-      <article class="hueco-cristal ancho"><span class="pend">Pendiente</span><h3>Lo que nos mueve</h3><p>Espacio para la misión y los valores del estudio.</p><div class="lineas-fantasma" aria-hidden="true"><i></i><i class="corta"></i></div></article>
+      <article class="hueco-cristal ancho mueve" aria-labelledby="tMueve"><h3 id="tMueve">Lo que nos mueve</h3>
+        <p class="mueve-mision">Hacer el software y las automatizaciones que tu negocio necesita, y <em>mantenerlos en marcha</em> en una infraestructura que conocemos pieza a pieza.</p>
+        <ul class="valores">
+          <li class="valor"><span class="valor-hex" aria-hidden="true">1</span><h4>Lo tuyo, en casa</h4><p>Desplegamos en servidores que administramos nosotros. Sabemos dónde están tus datos y quién puede tocarlos.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">2</span><h4>Seguridad desde el primer día</h4><p>No se añade al final: accesos mínimos, copias verificadas y actualizaciones desde el primer despliegue.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">3</span><h4>IA que da la cara</h4><p>Usamos inteligencia artificial donde ayuda y siempre lo decimos. Nuestros agentes se presentan como lo que son.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">4</span><h4>Ver antes de decidir</h4><p>Un prototipo que se puede tocar antes de construirlo entero. Decides sobre lo que ves, no sobre una promesa.</p></li>
+        </ul></article>
     </div>
   </section>
 
