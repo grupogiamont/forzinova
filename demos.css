@@ -1010,3 +1010,62 @@
 .demo-marco .ios .ag .ag-equipo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .demo-marco .ios .ag .ag-agente { grid-template-columns: 1fr; justify-items: center; padding: 7px 4px 6px; }
 .demo-marco .ios .ag .ag-orbe { grid-row: auto; width: 24px; height: 24px; margin-bottom: 2px; }
+
+/* ---------- MT5 Signal Bridge: terminal oscuro (datos ficticios) ---------- */
+.demo-marco .ios .ios-pantalla:has(.mt) { background: radial-gradient(90% 45% at 50% 0%, #142445 0%, #0a0f1a 60%, #070a12 100%); }
+.demo-marco .ios .ios-pantalla:has(.mt) .ios-estado { color: #fff; }
+.demo-marco .ios .ios-pantalla:has(.mt) .ios-home { background: rgba(255, 255, 255, .7); }
+.demo-marco .ios .ios-pantalla:has(.mt) :is(.ios-app, .ui, .ui-barra) { background: transparent; }
+.demo-marco .ios .mt { gap: 9px; color: #e6ebf5; }
+.demo-marco .ios .mt .ui-barra b { color: #fff; }
+.demo-marco .ios .mt .ui-barra span { display: flex; align-items: center; gap: 6px; color: #7f8ba3; }
+.demo-marco .ios .mt .mt-demo { padding: 1px 6px; border-radius: 5px; background: rgba(255, 159, 10, .16); font-style: normal; font-size: 9.5px; letter-spacing: .06em; color: #ffb340; }
+.demo-marco .ios .mt :is(.mt-cuenta, .mt-ordenes) { border-radius: 16px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .1); }
+.demo-marco .ios .mt .mt-cuenta { position: relative; display: grid; grid-template-columns: 1fr 120px; gap: 4px 10px; padding: 11px 12px 9px; overflow: hidden; }
+.demo-marco .ios .mt .mt-cuenta small, .demo-marco .ios .mt dt { font-size: 10px; letter-spacing: .04em; text-transform: uppercase; color: #7f8ba3; }
+.demo-marco .ios .mt .mt-eq { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.demo-marco .ios .mt .mt-pl { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .mt .sube { color: #30d158; } .demo-marco .ios .mt .baja { color: #ff453a; }
+.demo-marco .ios .mt .mt-cuenta svg { align-self: center; width: 120px; height: 42px; }
+.demo-marco .ios .mt .mt-linea { stroke: #60a5fa; transition: d .6s; }
+.demo-marco .ios .mt .mt-area { fill: rgba(96, 165, 250, .16); transition: d .6s; }
+.demo-marco .ios .mt dl { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(3, 1fr); margin: 6px 0 0; padding-top: 8px; border-top: .5px solid rgba(255, 255, 255, .1); }
+.demo-marco .ios .mt dd { margin: 1px 0 0; font-size: 13px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+/* Ruta */
+.demo-marco .ios .mt .mt-ruta { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 10px 4px 8px; border-radius: 16px; background: rgba(255, 255, 255, .03); }
+.demo-marco .ios .mt .mt-ruta::before { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 18px; height: 2px; background: rgba(255, 255, 255, .12); }
+.demo-marco .ios .mt .mt-pulso { position: absolute; left: calc(12.5% + 75% * var(--p, 1)); top: 15px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #60a5fa; box-shadow: 0 0 10px 3px rgba(96, 165, 250, .7); transition: left .38s linear; }
+.demo-marco .ios .mt .mt-paso { position: relative; display: grid; justify-items: center; gap: 3px; text-align: center; }
+.demo-marco .ios .mt .mt-paso i { width: 18px; height: 18px; border-radius: 50%; background: #0a0f1a; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); transition: background .25s, box-shadow .25s; }
+.demo-marco .ios .mt .mt-paso.vivo i { box-shadow: inset 0 0 0 2px #60a5fa, 0 0 12px rgba(96, 165, 250, .8); }
+.demo-marco .ios .mt .mt-paso.hecho i { background: #30d158; box-shadow: 0 0 0 3px rgba(48, 209, 88, .18); }
+.demo-marco .ios .mt .mt-paso b { font-size: 11px; color: #e6ebf5; white-space: nowrap; }
+.demo-marco .ios .mt .mt-paso em { font-style: normal; font-size: 10px; color: #7f8ba3; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .mt .mt-paso.hecho em { color: #30d158; }
+/* Señales */
+.demo-marco .ios .mt .mt-senales { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.demo-marco .ios .ios-app .mt .mt-senales button { display: grid; justify-items: start; gap: 1px; padding: 8px 9px; border-radius: 13px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12); text-align: left; color: #fff !important; transition: transform .1s, background .2s; }
+.demo-marco .ios .ios-app .mt .mt-senales button:active { transform: scale(.96); background: rgba(255, 255, 255, .1); }
+.demo-marco .ios .mt .mt-senales b { font-size: 13px; letter-spacing: -.01em; }
+.demo-marco .ios .mt .mt-senales span { font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+.demo-marco .ios .mt .mt-senales .compra span { color: #30d158; } .demo-marco .ios .mt .mt-senales .venta span { color: #ff453a; }
+.demo-marco .ios .mt .mt-senales small { font-size: 10px; color: #7f8ba3; font-variant-numeric: tabular-nums; }
+/* Órdenes */
+.demo-marco .ios .mt .mt-ordenes { padding: 9px 12px 4px; }
+.demo-marco .ios .mt .mt-ordenes header { display: flex; justify-content: space-between; align-items: baseline; }
+.demo-marco .ios .mt .mt-ordenes header b { font-size: 13px; color: #fff; } .demo-marco .ios .mt .mt-ordenes header small { font-size: 10.5px; color: #7f8ba3; }
+.demo-marco .ios .mt .mt-ordenes ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.demo-marco .ios .mt .mt-ordenes li { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-top: .5px solid rgba(255, 255, 255, .08); }
+.demo-marco .ios .mt .mt-ordenes li:first-child { border-top: 0; }
+.demo-marco .ios .mt .mt-ordenes li.nueva { animation: itEntra .45s cubic-bezier(.2, .9, .25, 1) both; }
+.demo-marco .ios .mt .mt-lado { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 11px; font-weight: 800; }
+.demo-marco .ios .mt .mt-lado.compra { background: rgba(48, 209, 88, .16); color: #30d158; } .demo-marco .ios .mt .mt-lado.venta { background: rgba(255, 69, 58, .16); color: #ff453a; }
+.demo-marco .ios .mt .mt-par { flex: 1; min-width: 0; line-height: 1.25; }
+.demo-marco .ios .mt .mt-par b { font-size: 12.5px; color: #fff; }
+.demo-marco .ios .mt .mt-par small { display: block; font-size: 10px; color: #7f8ba3; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.demo-marco .ios .mt .mt-ordenes li > b { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .mt :is(.mt-pulso, .mt-ordenes li) { transition: none; animation: none !important; } }
+.demo-marco .ios .mt .mt-eq { font-size: 22px; white-space: nowrap; }
+.demo-marco .ios .mt .mt-senales small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* Iconos de estado en blanco en las demos de fondo oscuro */
+.demo-marco .ios .ios-pantalla:has(:is(.mt, .gb, .ac, .t-astro)) .ios-iconos { filter: invert(1); }
