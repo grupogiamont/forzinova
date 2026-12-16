@@ -241,6 +241,9 @@
           ocupado = false;
           x.pista('Cada canal tiene su agente y todos comparten la misma agenda.'); x.hecho();
         });
+        burbuja('¿Abrís el sábado por la mañana?', false, 'WhatsApp');
+        burbuja('Sí, de 10:00 a 14:00. ¿Quieres que te reserve hora?', true, 'Agente «Citas»');
+        pie.textContent = 'Agente «Citas» · respondió en 2,8 s por WhatsApp. Elige otro mensaje.';
       },
     },
 
@@ -348,8 +351,8 @@
         ];
         const emb = { nuevos: 12, calientes: 5, cerrados: 3 };
         c.innerHTML = `<div class="ui ui-chat"><div class="ui-barra"><b>Ventas</b><span>WhatsApp · entrante</span></div>
-          <div class="d-chat" aria-live="polite"><p class="burbuja d-tenue">Esperando mensajes…</p></div>
-          <div class="ui-fila"><span>Etiqueta IA</span><b class="d-et">—</b><span>Seguimiento</span><b class="d-seg">—</b></div>
+          <div class="d-chat" aria-live="polite"><p class="burbuja"><small>Laura · WhatsApp</small>¿Hacéis tiendas online?</p><p class="burbuja yo"><small>Asistente de ventas</small>¡Sí! ¿Cuántos productos tienes, más o menos? Te preparo una propuesta.</p></div>
+          <div class="ui-fila"><span>Etiqueta IA</span><b class="d-et">E-commerce · tibio</b><span>Seguimiento</span><b class="d-seg">jueves 12:00</b></div>
           <div class="d-embudo"><span>Nuevos <b class="d-e1">12</b></span><span>Calientes <b class="d-e2">5</b></span><span>Cerrados <b class="d-e3">3</b></span></div>
           <div class="d-chips">${MSG.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join('')}</div></div>`;
         const chat = c.querySelector('.d-chat');
@@ -380,8 +383,12 @@
           <div class="bloques"></div>
           <div class="ui-fila"><span>Saldo</span><b class="d-saldo">1.250 EZL</b><span>KYC</span><b>verificado</b></div>
           <div class="d-ops"><button type="button" class="d-accion" data-a="emitir">Emitir 100 EZL</button><button type="button" class="d-op" data-a="enviar">Enviar 25 a Ana</button></div>
-          <p class="ui-ia" aria-live="polite">Cartera de prueba · red ficticia</p></div>`;
-        const bloques = c.querySelector('.bloques'), ia = c.querySelector('.ui-ia');
+          <p class="ui-ia" aria-live="polite">Cartera de prueba · red ficticia</p>
+          <div class="ez-movs"><b>Movimientos</b><ul></ul></div></div>`;
+        const bloques = c.querySelector('.bloques'), ia = c.querySelector('.ui-ia'), movs = c.querySelector('.ez-movs ul');
+        const historia = [['Recibido de Carlos', '+300', 18203], ['Pago en Café Luna', '−4,50', 18201], ['Emisión inicial', '+1.000', 18190]];
+        const pintaMovs = (nuevo) => { movs.innerHTML = historia.slice(0, 3).map(([t, v, blq], i) => `<li${nuevo && !i ? ' class="nuevo"' : ''}><i class="${v[0] === '+' ? 'mas' : 'menos'}">${v[0] === '+' ? '↓' : '↑'}</i><span>${t}<small>bloque #${blq}</small></span><b>${v} EZL</b></li>`).join(''); };
+        pintaMovs(false);
         const lista = [[18201, '3 tx'], [18202, '5 tx'], [18203, '2 tx'], [18204, '4 tx']];
         const pinta = (nuevo) => { bloques.innerHTML = lista.map(([n, t], i) => `<span${nuevo && i === lista.length - 1 ? ' class="nuevo"' : ''}>#${n}<em>${t}</em></span>`).join(''); };
         c.querySelector('.d-ops').addEventListener('click', async (e) => {
@@ -394,6 +401,7 @@
           await espera(1000); if (!x.vivo()) return;
           altura++; lista.push([altura, '1 tx']); lista.shift(); pinta(true);
           saldo += emitir ? 100 : -25;
+          historia.unshift(emitir ? ['Emisión de tokens', '+100', altura] : ['Enviado a Ana', '−25', altura]); pintaMovs(true);
           c.querySelector('.d-alt').textContent = miles(altura);
           c.querySelector('.d-saldo').textContent = miles(saldo) + ' EZL';
           ia.textContent = emitir ? `Emitidos 100 EZL · ${tx} confirmada en el bloque #${altura}` : `25 EZL enviados a Ana · ${tx} confirmada en el bloque #${altura}`;
@@ -509,7 +517,8 @@
           <div class="onda">${Array.from({ length: 48 }, (_, k) => `<i style="--h:${(Math.sin(k * 0.7) * 0.5 + 0.5) * 80 + 12}%"></i>`).join('')}</div>
           <p class="d-texto" aria-live="off"></p>
           <div class="d-progreso"><span class="carga" style="--c:0%"></span><em>0:00</em></div>
-          <button type="button" class="d-accion d-play">Reproducir</button></div>`;
+          <button type="button" class="d-accion d-play">Reproducir</button>
+          <div class="lista-mini"><b>A continuación</b><ul><li><i>08</i><span>El faro de los martes<small>Mateo · 6 min</small></span></li><li><i>09</i><span>Cartas que nadie envió<small>Lucía · 9 min</small></span></li></ul></div></div>`;
         const texto = c.querySelector('.d-texto'), play = c.querySelector('.d-play'), est = c.querySelector('.d-est'), aud = c.querySelector('.d-audio');
         const pinta = () => {
           texto.innerHTML = pal.map((p, k) => `<span class="${k < i ? 'leida' : ''}">${p}</span>`).join(' ');
@@ -604,9 +613,10 @@
         const SEN = [['EURUSD', 'compra', '0,10'], ['XAUUSD', 'venta', '0,05'], ['GBPJPY', 'compra', '0,08']];
         let ocupado = false;
         c.innerHTML = `<div class="ui ui-nodos"><div class="ui-barra"><b>Signal Bridge</b><span>cuenta demo ficticia</span></div>
-          <div class="d-ruta">${PASOS.map(p => `<span>${p}<em>—</em></span>`).join('')}</div>
+          <div class="d-ruta">${PASOS.map((p, i) => `<span class="hecha">${p}<em>${['recibida', '+21 ms', '+34 ms', '+18 ms'][i]}</em></span>`).join('')}</div>
+          <div class="mt-hoy"><div><small>Señales hoy</small><b class="mt-n">14</b></div><div><small>Latencia media</small><b class="mt-lat">71 ms</b></div><div><small>Errores</small><b>0</b></div></div>
           <div class="d-chips">${SEN.map((s, i) => `<button type="button" data-i="${i}">${s[0]} · ${s[1]}</button>`).join('')}</div>
-          <ol class="d-log" aria-live="polite"><li class="d-tenue">Sin señales todavía.</li></ol></div>`;
+          <ol class="d-log" aria-live="polite"><li>USDJPY · venta 0,10 lotes · ejecutada en 73 ms (simulada)</li><li>EURUSD · compra 0,05 lotes · ejecutada en 68 ms (simulada)</li></ol></div>`;
         const ruta = [...c.querySelectorAll('.d-ruta span')], log = c.querySelector('.d-log');
         c.querySelector('.d-chips').addEventListener('click', async (e) => {
           const b = e.target.closest('button'); if (!b || ocupado) return;
@@ -622,6 +632,7 @@
           if (log.querySelector('.d-tenue')) log.innerHTML = '';
           const li = document.createElement('li'); li.textContent = `${par} · ${lado} ${lote} lotes · ejecutada en ${total} ms (simulada)`;
           log.prepend(li); while (log.children.length > 3) log.lastChild.remove();
+          const n = c.querySelector('.mt-n'); n.textContent = Number(n.textContent) + 1; c.querySelector('.mt-lat').textContent = Math.round((71 * 14 + total) / 15) + ' ms';
           ocupado = false;
           x.pista('De la alerta a la orden en milisegundos, con registro de cada paso.'); x.hecho();
         });
@@ -637,8 +648,12 @@
         c.innerHTML = `<div class="ui ui-nodos"><div class="ui-barra"><b>Clúster</b><span class="d-est">3 nodos · en línea · v2.3</span></div>
           <div class="d-nodos"></div>
           <div class="d-ops"><button type="button" class="d-accion" data-a="desplegar">Desplegar v2.4</button><button type="button" class="d-op" data-a="caida">Simular caída de nodo-b</button></div>
-          <p class="ui-ia" aria-live="polite">Copia de las 03:00 verificada · servicio sin cortes</p></div>`;
-        const ia = c.querySelector('.ui-ia');
+          <p class="ui-ia" aria-live="polite">Copia de las 03:00 verificada · servicio sin cortes</p>
+          <div class="nb-uptime"><div><b>Disponibilidad</b><small>últimas 24 h</small></div><em>99,98 %</em><span>${Array.from({ length: 24 }, (_, i) => `<i${i === 14 ? ' class="aviso"' : ''}></i>`).join('')}</span></div>
+          <ol class="d-log nb-log"><li><time>03:00</time>Copia verificada en el almacén externo</li><li><time>02:14</time>Certificados renovados automáticamente</li></ol></div>`;
+        const ia = c.querySelector('.ui-ia'), log = c.querySelector('.nb-log');
+        let min = 22;
+        const apunta = (t) => { min++; const li = document.createElement('li'); li.className = 'nuevo'; li.innerHTML = `<time>14:${String(min).padStart(2, '0')}</time>`; li.append(t); log.prepend(li); while (log.children.length > 3) log.lastChild.remove(); };
         const pinta = (marca) => {
           c.querySelector('.d-nodos').innerHTML = nodos.map(([n, l, ok], i) => `<div class="nodo${ok ? '' : ' caido'}${i === marca ? ' activo' : ''}"><b>${n}</b><span class="carga" style="--c:${ok ? l : 0}%"></span><em>${ok ? l + ' %' : 'caído'}</em></div>`).join('');
           const vivos = nodos.filter(k => k[2]).length;
@@ -655,12 +670,12 @@
               const antes = nodos[i][1]; nodos[i][1] = Math.min(95, antes + 30); pinta(i); await espera(650); if (!x.vivo()) return;
               nodos[i][1] = antes; pinta(-1);
             }
-            version = '2.4'; pinta(-1); ia.textContent = 'v2.4 desplegada nodo a nodo · cero segundos sin servicio · copia verificada';
+            version = '2.4'; pinta(-1); ia.textContent = 'v2.4 desplegada nodo a nodo · cero segundos sin servicio · copia verificada'; apunta('v2.4 desplegada sin cortes');
             b.disabled = true;
           } else {
             const caido = nodos[1][2];
-            if (caido) { const carga = nodos[1][1]; nodos[1][2] = false; nodos[0][1] = Math.min(95, nodos[0][1] + Math.round(carga / 2)); nodos[2][1] = Math.min(95, nodos[2][1] + Math.round(carga / 2)); b.textContent = 'Recuperar nodo-b'; ia.textContent = 'nodo-b caído: su carga pasa a nodo-a y nodo-c. Los usuarios no notan nada.'; }
-            else { nodos[1][2] = true; nodos[0][1] = 38; nodos[2][1] = 24; nodos[1][1] = 61; b.textContent = 'Simular caída de nodo-b'; ia.textContent = 'nodo-b recuperado y sincronizado. Carga repartida otra vez.'; }
+            if (caido) { const carga = nodos[1][1]; nodos[1][2] = false; nodos[0][1] = Math.min(95, nodos[0][1] + Math.round(carga / 2)); nodos[2][1] = Math.min(95, nodos[2][1] + Math.round(carga / 2)); b.textContent = 'Recuperar nodo-b'; ia.textContent = 'nodo-b caído: su carga pasa a nodo-a y nodo-c. Los usuarios no notan nada.'; apunta('nodo-b no responde · carga redirigida'); }
+            else { nodos[1][2] = true; nodos[0][1] = 38; nodos[2][1] = 24; nodos[1][1] = 61; b.textContent = 'Simular caída de nodo-b'; ia.textContent = 'nodo-b recuperado y sincronizado. Carga repartida otra vez.'; apunta('nodo-b recuperado y sincronizado'); }
             pinta(-1);
           }
           ocupado = false;
