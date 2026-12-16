@@ -649,20 +649,29 @@
         const TXT = 'Aquella casa tenía un pasillo que nadie medía igual dos veces. Por la mañana eran doce pasos; por la noche, a veces, trece. Mi abuela decía que la casa respiraba, y que solo había que aprender a esperar.';
         const LINEAS = TXT.split(/(?<=[.;])\s+/).map(l => l.split(' '));
         const N = LINEAS.flat().length, SEG = 0.42, BARRAS = 52;
-        let voz = 'Lucía', sonando = false, i = 0, turno = 0;
+        let voz = 'Lucía', sonando = false, i = 0, turno = 0, vel = 1, sueno = 0;
+        const VELS = [1, 1.25, 1.5, 0.75], SUENO = ['Off', '15 min', 'Al acabar'];
         const alturas = (v) => Array.from({ length: BARRAS }, (_, k) => Math.round((Math.abs(Math.sin(k * (v === 'Mateo' ? 0.53 : 0.71)) * 0.6 + Math.abs(Math.sin(k * 1.9)) * 0.4)) * 78 + 18));
-        const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+        const reloj = (s0) => { const s = s0 / vel; return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`; };
         const ICO = { play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>', pausa: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>' };
         let k = 0;
         c.innerHTML = `<div class="ui ac d-audio">
-          <div class="ac-cab"><div class="ac-portada" aria-hidden="true"><small>Relato</small><b>07</b></div>
+          <div class="ac-fuente"><i aria-hidden="true"></i><small>Reproduciendo · El Archivo de Ozain</small></div>
+          <div class="ac-cab"><div class="ac-arte" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+              <rect width="100" height="100" fill="#3a2417"/><rect width="100" height="58" fill="#4d2f1d"/><rect width="100" height="30" fill="#5c3822"/>
+              <circle cx="73" cy="24" r="17" fill="#f6e7c8" fill-opacity=".1"/><circle cx="73" cy="24" r="8.5" fill="#f6e7c8"/><circle cx="76.5" cy="21.5" r="7.5" fill="#5c3822"/>
+              <g fill="#f6e7c8"><circle cx="14" cy="14" r=".8"/><circle cx="30" cy="9" r=".6"/><circle cx="48" cy="18" r=".7"/><circle cx="88" cy="44" r=".6"/><circle cx="22" cy="34" r=".5"/><circle cx="58" cy="6" r=".5"/></g>
+              <path d="M0 74C18 64 34 66 50 70S82 62 100 66V100H0Z" fill="#2a190f"/>
+              <path d="M30 58l20-17 20 17v28H30z" fill="#150c07"/><rect x="58" y="42" width="5" height="10" fill="#150c07"/><path d="M26 59l24-21 24 21" fill="none" stroke="#150c07" stroke-width="2.5"/>
+              <rect class="ac-ventana" x="36" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect class="ac-ventana v2" x="56" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect x="46" y="72" width="8" height="14" rx="1" fill="#2a190f"/>
+              <path d="M0 86C30 80 70 80 100 86V100H0Z" fill="#1c110a"/></svg><span><small>Relato</small><b>07</b></span></div>
             <div class="ac-info"><b>La casa que respiraba</b><small class="d-est">Autocast · en pausa</small>
               <div class="ac-voces" role="group" aria-label="Voz"><button type="button" class="sel" aria-pressed="true" data-v="Lucía"><i>L</i>Lucía</button><button type="button" aria-pressed="false" data-v="Mateo"><i>M</i>Mateo</button></div></div></div>
           <div class="ac-letra" aria-live="off"><div class="ac-rollo">${LINEAS.map(l => `<p>${l.map(p => `<span data-k="${k++}">${p}</span>`).join(' ')}</p>`).join('')}</div></div>
           <div class="ac-onda" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
           <div class="ac-tiempos"><em class="ac-t">0:00</em><em class="ac-r">−${reloj(N * SEG)}</em></div>
           <div class="ac-mandos"><button type="button" class="ac-salto" data-s="-1" aria-label="Retroceder 15 segundos">15</button><button type="button" class="ac-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.play}</svg></button><button type="button" class="ac-salto" data-s="1" aria-label="Avanzar 30 segundos">30</button></div>
-          <div class="lista-mini ac-siguen"><b>A continuación</b><ul><li><i>08</i><span>El faro de los martes<small>Mateo · 6 min</small></span></li><li><i>09</i><span>Cartas que nadie envió<small>Lucía · 9 min</small></span></li></ul></div></div>`;
+          <div class="ac-extras"><button type="button" class="ac-vel" aria-label="Velocidad de lectura">1×</button><button type="button" class="ac-sueno" aria-label="Temporizador de sueño"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Off</span></button><button type="button" class="ac-fav" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><span class="ac-sig"><small>Después</small>El faro de los martes</span></div></div>`;
         const onda = c.querySelector('.ac-onda'), rollo = c.querySelector('.ac-rollo'), est = c.querySelector('.d-est'), play = c.querySelector('.ac-play');
         const palabras = [...rollo.querySelectorAll('span')], parrafos = [...rollo.querySelectorAll('p')];
         const pintaOnda = () => { onda.innerHTML = alturas(voz).map(h => `<i style="--h:${h}%"></i>`).join(''); };
@@ -681,7 +690,7 @@
         async function reproducir() {
           const mio = ++turno;
           if (i >= N) i = 0;
-          while (sonando && mio === turno && i < N) { i++; pinta(); await espera(voz === 'Mateo' ? 260 : 210); if (!x.vivo()) return; }
+          while (sonando && mio === turno && i < N) { i++; pinta(); await espera((voz === 'Mateo' ? 260 : 210) / vel); if (!x.vivo()) return; }
           if (mio === turno && i >= N) { sonando = false; estado(); x.pista('Texto, voz y montaje generados por IA y revisados a mano.'); x.hecho(); }
         }
         play.addEventListener('click', () => { sonando = !sonando; estado(); if (sonando) reproducir(); });
@@ -690,6 +699,9 @@
           c.querySelectorAll('.ac-voces button').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
           c.querySelector('.ac').classList.toggle('grave', voz === 'Mateo'); pintaOnda(); pinta(); estado();
         });
+        c.querySelector('.ac-vel').addEventListener('click', (e) => { vel = VELS[(VELS.indexOf(vel) + 1) % VELS.length]; e.currentTarget.textContent = String(vel).replace('.', ',') + '×'; e.currentTarget.classList.toggle('on', vel !== 1); pinta(); });
+        c.querySelector('.ac-sueno').addEventListener('click', (e) => { sueno = (sueno + 1) % SUENO.length; e.currentTarget.querySelector('span').textContent = SUENO[sueno]; e.currentTarget.classList.toggle('on', sueno > 0); });
+        c.querySelector('.ac-fav').addEventListener('click', (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.classList.remove('pop'); void b.offsetWidth; b.classList.toggle('pop', on); });
         const salta = (n) => { i = Math.max(0, Math.min(N, n)); pinta(); if (i >= N && sonando) { sonando = false; estado(); x.hecho(); } };
         onda.addEventListener('pointerdown', (e) => { const r = onda.getBoundingClientRect(); salta(Math.round((e.clientX - r.left) / r.width * N)); });
         onda.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') salta(i + 3); else if (e.key === 'ArrowLeft') salta(i - 3); });

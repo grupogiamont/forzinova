@@ -646,11 +646,6 @@
 .demo-marco .ios .ios-pantalla:has(.ac) :is(.ios-app, .ui) { background: transparent; }
 .demo-marco .ios .ac { gap: 10px; color: #fff; padding-top: 6px; }
 .demo-marco .ios .ac .ac-cab { display: flex; gap: 12px; align-items: center; }
-.demo-marco .ios .ac .ac-portada { flex: none; position: relative; display: grid; align-content: end; width: 86px; height: 86px; padding: 8px; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at 75% 20%, rgba(255, 255, 255, .45), transparent 40%), linear-gradient(145deg, color-mix(in srgb, var(--c) 80%, #fff 10%), color-mix(in srgb, var(--c) 45%, #1d0f08)); box-shadow: 0 12px 26px -10px rgba(0, 0, 0, .8), inset 0 0 0 .5px rgba(255, 255, 255, .25); transition: transform .5s cubic-bezier(.2, .9, .25, 1); transform: scale(.94); }
-.demo-marco .ios .ac.sonando .ac-portada { transform: scale(1); }
-.demo-marco .ios .ac .ac-portada::before { content: ''; position: absolute; left: -20%; right: -20%; top: 30%; height: 40%; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .22) 0 2px, transparent 2px 6px); transform: skewY(-12deg); opacity: .7; }
-.demo-marco .ios .ac .ac-portada small { position: relative; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .85); }
-.demo-marco .ios .ac .ac-portada b { position: relative; font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -.03em; color: #fff; }
 .demo-marco .ios .ac .ac-info { min-width: 0; display: grid; gap: 2px; }
 .demo-marco .ios .ac .ac-info > b { font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
 .demo-marco .ios .ac .ac-info > small { font-size: 12px; color: rgba(255, 255, 255, .6); }
@@ -681,10 +676,6 @@
 .demo-marco .ios .ios-app .ac .ac-salto[data-s="1"]::before { transform: rotate(30deg) scaleX(-1); }
 .demo-marco .ios .ios-app .ac .ac-play { display: grid; place-items: center; width: 62px; height: 62px; padding: 0; border-radius: 50%; background: #fff; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .7); color: #111 !important; transition: transform .15s; }
 .demo-marco .ios .ios-app .ac .ac-play svg { width: 28px; height: 28px; fill: currentColor; }
-.demo-marco .ios .ac .ac-siguen { background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12); }
-.demo-marco .ios .ac .ac-siguen > b, .demo-marco .ios .ac .ac-siguen li { color: #fff; }
-.demo-marco .ios .ac .ac-siguen li { border-top-color: rgba(255, 255, 255, .1); }
-.demo-marco .ios .ac .ac-siguen small { color: rgba(255, 255, 255, .55); }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .ac :is(.ac-rollo, .ac-portada) { transition: none; } .demo-marco .ios .ac .ac-onda i { animation: none !important; } }
 
 /* ---------- easylink: cartera digital ---------- */
@@ -1242,3 +1233,47 @@
 .demo-marco .ios .gb .gb-hoja { min-height: 155px; display: flex; flex-direction: column; box-sizing: border-box; }
 .demo-marco .ios .ios-app .gb .gb-hoja .gb-cobrar { margin-top: auto; }
 .demo-marco .ios .gb .gb-hoja .gb-vacia { margin: auto 0; }
+
+/* ---------- Autocast v2: portada ilustrada que respira, fondo vivo, extras de escucha ---------- */
+.demo-marco .ios .ios-pantalla:has(.ac)::before { content: ''; position: absolute; inset: -20%; pointer-events: none; background: radial-gradient(40% 30% at 25% 20%, rgba(255, 170, 90, .28), transparent 70%), radial-gradient(45% 35% at 80% 55%, rgba(190, 110, 60, .25), transparent 70%); animation: acDeriva 18s ease-in-out infinite alternate; }
+@keyframes acDeriva { to { transform: translate(6%, 8%) rotate(8deg); } }
+.demo-marco .ios .ac { position: relative; gap: 10px; padding-top: 2px; }
+.demo-marco .ios .ac .ac-fuente { display: grid; justify-items: center; gap: 5px; }
+.demo-marco .ios .ac .ac-fuente i { width: 36px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .3); }
+.demo-marco .ios .ac .ac-fuente small { font-size: 10.5px; font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .6); }
+.demo-marco .ios .ac .ac-cab { align-items: flex-start; }
+.demo-marco .ios .ac .ac-arte { flex: none; position: relative; width: 118px; height: 118px; border-radius: 14px; overflow: hidden; transform: scale(.88); box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6); transition: transform .5s cubic-bezier(.3, 1.35, .5, 1), box-shadow .5s; }
+.demo-marco .ios .ac.sonando .ac-arte { transform: scale(1); box-shadow: 0 18px 34px -12px rgba(0, 0, 0, .8), 0 0 0 .5px rgba(255, 255, 255, .12); }
+.demo-marco .ios .ac .ac-arte svg { display: block; width: 100%; height: 100%; }
+.demo-marco .ios .ac .ac-arte span { position: absolute; left: 8px; top: 7px; display: grid; line-height: 1; }
+.demo-marco .ios .ac .ac-arte small { font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(246, 231, 200, .75); }
+.demo-marco .ios .ac .ac-arte b { font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: #f6e7c8; }
+.demo-marco .ios .ac .ac-ventana { transition: fill-opacity .6s; fill-opacity: .55; }
+.demo-marco .ios .ac.sonando .ac-ventana { animation: acRespira 3.2s ease-in-out infinite; }
+.demo-marco .ios .ac.sonando .ac-ventana.v2 { animation-delay: -1.6s; }
+@keyframes acRespira { 0%, 100% { fill-opacity: .45; } 50% { fill-opacity: 1; } }
+.demo-marco .ios .ac .ac-info { position: relative; flex: 1; padding-top: 6px; }
+.demo-marco .ios .ac .ac-info > b { padding-right: 30px; }
+.demo-marco .ios .ac .ac-voces { flex-wrap: wrap; }
+.demo-marco .ios .ios-app .ac .ac-fav { position: absolute; right: 0; top: 4px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff !important; box-shadow: none; }
+.demo-marco .ios .ios-app .ac .ac-fav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; transition: fill .2s; }
+.demo-marco .ios .ios-app .ac .ac-fav[aria-pressed="true"] { color: #ff375f !important; background: #fff; }
+.demo-marco .ios .ios-app .ac .ac-fav[aria-pressed="true"] svg { fill: currentColor; }
+.demo-marco .ios .ios-app .ac .ac-fav.pop { animation: nlPop .35s cubic-bezier(.3, 1.6, .5, 1); }
+.demo-marco .ios .ac .ac-letra { height: 96px; }
+.demo-marco .ios .ac .ac-extras { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 8px; padding-top: 2px; }
+.demo-marco .ios .ios-app .ac .ac-extras button { display: inline-flex; align-items: center; gap: 5px; min-width: 44px; justify-content: center; padding: 6px 10px; border: 0; border-radius: 99px; background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .85) !important; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; box-shadow: none; transition: background .2s, color .2s, transform .12s; }
+.demo-marco .ios .ios-app .ac .ac-extras button.on { background: #fff; color: #3a2417 !important; }
+.demo-marco .ios .ios-app .ac .ac-extras svg { width: 13px; height: 13px; fill: currentColor; }
+.demo-marco .ios .ac .ac-sig { min-width: 0; text-align: right; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .ac .ac-sig small { display: block; font-size: 9.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .ios-pantalla:has(.ac)::before, .demo-marco .ios .ac .ac-ventana, .demo-marco .ios .ios-app .ac .ac-fav.pop { animation: none !important; } .demo-marco .ios .ac .ac-arte { transition: none; } }
+.demo-marco .ios .ac .ac-info > b { padding-right: 0; }
+.demo-marco .ios .ac .ac-extras { grid-template-columns: auto auto auto minmax(0, 1fr); gap: 6px; }
+.demo-marco .ios .ios-app .ac .ac-extras .ac-fav { position: static; min-width: 0; width: 30px; height: 30px; padding: 0; background: rgba(255, 255, 255, .1); }
+.demo-marco .ios .ios-app .ac .ac-voces button { padding: 3px 8px 3px 3px; font-size: 12px; gap: 4px; }
+.demo-marco .ios .ios-app .ac .ac-voces button i { width: 18px; height: 18px; }
+.demo-marco .ios .ac .ac-voces { gap: 5px; }
+.demo-marco .ios .ac { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+.demo-marco .ios .ac .ac-arte { width: 108px; height: 108px; }
+.demo-marco .ios .ac .ac-letra { height: 124px; }
