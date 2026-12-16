@@ -544,6 +544,11 @@
   .app-dentro { position: absolute; inset: 2px; clip-path: var(--hex); display: grid; place-content: center; gap: 4px; padding: 0 14%; text-align: center;
     background: linear-gradient(160deg, rgba(20, 28, 46, .92), rgba(9, 14, 26, .96) 60%, rgba(20, 28, 46, .9)); }
   .app-dentro::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 18%, var(--c), transparent 62%); opacity: .22; }
+  .app-logo { position: absolute; left: 50%; top: 50%; width: 56%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none;
+    background: var(--c); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; opacity: .2;
+    filter: drop-shadow(0 0 10px var(--c)); transition: opacity .3s, transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .app-hex:hover .app-logo, .app-hex:focus-visible .app-logo { opacity: .32; transform: translate(-50%, -50%) scale(1.06); }
+  .app-n, .app-e { text-shadow: 0 1px 8px rgba(5, 9, 18, .85); }
   .app-n { position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(11px, 1vw, 14px); line-height: 1.1; }
   .app-e { position: relative; font-size: 10.5px; font-weight: 600; line-height: 1.1; color: var(--c); }
   .app-hex:hover, .app-hex:focus-visible { transform: scale(1.08); filter: brightness(1.18); z-index: 1; outline: none; }
@@ -555,6 +560,8 @@
   html[data-tema="claro"] .app-hex { background: color-mix(in srgb, var(--c) 62%, #2b2006); }
   html[data-tema="claro"] .app-dentro { inset: 3px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 16%, #efe7d6), color-mix(in srgb, var(--c) 10%, #e4d8c0)); }
   html[data-tema="claro"] .app-dentro::before { opacity: .1; }
+  html[data-tema="claro"] .app-logo { background: color-mix(in srgb, var(--c) 55%, #2b2006); opacity: .17; filter: none; }
+  html[data-tema="claro"] .app-n, html[data-tema="claro"] .app-e { text-shadow: 0 1px 6px rgba(239, 231, 214, .9); }
   html[data-tema="claro"] .app-n { color: #121a2b; }
   html[data-tema="claro"] .app-e { color: color-mix(in srgb, var(--c) 38%, #1b1306); font-weight: 700; }
   html[data-tema="claro"] .app-hex:hover, html[data-tema="claro"] .app-hex:focus-visible { filter: brightness(.96) saturate(1.15); }
@@ -1631,6 +1638,8 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
   const n = document.getElementById('nApps');
   if (n) n.textContent = `: ${PROYECTOS.length} proyectos`;
   btn.querySelector('span').textContent = `Ver las ${PROYECTOS.length} aplicaciones`;
+  // Logo de fondo de cada app (silueta en su color); las marcas raster van en PNG
+  const MARCAS_PNG = ['trismosim', 'scan2tips', 'easylink'];
   // Panal: filas de 3 y 2 alternas sobre una rejilla de 6 medias columnas
   let fila = 0, enFila = 0;
   PROYECTOS.forEach((p, i) => {
@@ -1642,7 +1651,8 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
     b.type = 'button'; b.className = 'app-hex'; b.title = p.tipo;
     b.style.setProperty('--c', p.color); b.style.setProperty('--i', i);
     b.setAttribute('aria-label', `${p.nombre}, ${p.tipo}. ${p.estado}. Abrir el proyecto`);
-    b.innerHTML = `<span class="app-dentro"><span class="app-n">${p.nombre}</span><span class="app-e">${p.estado}</span></span>`;
+    b.style.setProperty('--logo', `url("medios/marcas/${p.id}.${MARCAS_PNG.includes(p.id) ? 'png' : 'svg'}")`);
+    b.innerHTML = `<span class="app-dentro"><span class="app-logo" aria-hidden="true"></span><span class="app-n">${p.nombre}</span><span class="app-e">${p.estado}</span></span>`;
     b.addEventListener('click', () => { if (typeof abrirFicha === 'function') abrirFicha(p, b); });
     li.appendChild(b); ul.appendChild(li);
     if (++enFila === cap) { fila++; enFila = 0; }
