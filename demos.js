@@ -364,34 +364,66 @@
 
     /* ---------- Sell2Auto: la IA etiqueta el contacto y programa el seguimiento ---------- */
     ventas: {
-      pista: 'Elige un mensaje entrante de un cliente.',
+      pista: 'Toca un cliente con mensajes nuevos: el asistente contesta y lo apunta en el CRM.',
       pintar(c, x) {
-        const MSG = [
-          ['Hola, ¿hacéis apps para restaurantes?', '¡Hola! Sí. ¿Es para reservas, carta digital o pagos en mesa?', 'Hostelería · caliente', 'mañana 10:00', 'calientes'],
-          ['Necesito presupuesto para una web, es urgente', 'Perfecto, te llamo hoy. ¿A qué hora te viene bien?', 'Web · muy caliente', 'hoy 17:00', 'calientes'],
-          ['Solo estoy mirando precios', 'Sin problema. Te dejo nuestra guía de precios y te escribo la semana que viene.', 'Curioso · frío', 'en 7 días', 'nuevos'],
+        /* nombre, color, mensaje, respuesta, etiqueta, temperatura, seguimiento, fase */
+        const CLI = [
+          ['Laura', '#ff9f0a', '¿Hacéis tiendas online?', '¡Sí! ¿Cuántos productos tienes, más o menos? Te preparo una propuesta.', 'E-commerce', 55, 'jueves 12:00', null],
+          ['Jorge', '#5e5ce6', 'Hola, ¿hacéis apps para restaurantes?', '¡Hola! Sí. ¿Es para reservas, carta digital o pagos en mesa?', 'Hostelería', 78, 'mañana 10:00', 'calientes'],
+          ['Marta', '#ff375f', 'Necesito presupuesto para una web, es urgente', 'Perfecto, te llamo hoy mismo. ¿A qué hora te viene bien?', 'Web · urgente', 92, 'hoy 17:00', 'calientes'],
+          ['Pablo', '#64d2ff', 'Solo estoy mirando precios', 'Sin problema. Te dejo nuestra guía de precios y te escribo la semana que viene.', 'Curioso', 24, 'en 7 días', 'nuevos'],
         ];
         const emb = { nuevos: 12, calientes: 5, cerrados: 3 };
-        c.innerHTML = `<div class="ui ui-chat"><div class="ui-barra"><b>Ventas</b><span>WhatsApp · entrante</span></div>
-          <div class="d-chat" aria-live="polite"><p class="burbuja"><small>Laura · WhatsApp</small>¿Hacéis tiendas online?</p><p class="burbuja yo"><small>Asistente de ventas</small>¡Sí! ¿Cuántos productos tienes, más o menos? Te preparo una propuesta.</p></div>
-          <div class="ui-fila"><span>Etiqueta IA</span><b class="d-et">E-commerce · tibio</b><span>Seguimiento</span><b class="d-seg">jueves 12:00</b></div>
-          <div class="d-embudo"><span>Nuevos <b class="d-e1">12</b></span><span>Calientes <b class="d-e2">5</b></span><span>Cerrados <b class="d-e3">3</b></span></div>
-          <div class="d-chips">${MSG.map((m, i) => `<button type="button" data-i="${i}">${m[0]}</button>`).join('')}</div></div>`;
-        const chat = c.querySelector('.d-chat');
-        let ocupado = false;
-        c.querySelector('.d-chips').addEventListener('click', async (e) => {
-          const b = e.target.closest('button'); if (!b || ocupado) return;
-          ocupado = true;
-          const [m, r, et, seg, fase] = MSG[Number(b.dataset.i)];
-          chat.innerHTML = ''; const p1 = document.createElement('p'); p1.className = 'burbuja'; p1.textContent = m; chat.append(p1);
-          c.querySelector('.d-et').textContent = 'analizando…'; c.querySelector('.d-seg').textContent = '…';
-          await espera(900); if (!x.vivo()) return;
-          const p2 = document.createElement('p'); p2.className = 'burbuja yo'; p2.textContent = r; chat.append(p2);
-          c.querySelector('.d-et').textContent = et; c.querySelector('.d-seg').textContent = seg;
-          emb[fase]++; c.querySelector('.d-e1').textContent = emb.nuevos; c.querySelector('.d-e2').textContent = emb.calientes;
-          ocupado = false;
-          x.pista('Contestado, etiquetado y con seguimiento en el CRM, sin tocar nada.'); x.hecho();
-        });
+        const leidos = new Set([0]);
+        let sel = 0, turno = 0, hora = 41;
+        const R = 17, CIRC = 2 * Math.PI * R;
+        const temp = (t) => t >= 85 ? ['Muy caliente', '#ff3b30'] : t >= 65 ? ['Caliente', '#ff9500'] : t >= 40 ? ['Tibio', '#ffcc00'] : ['Frío', '#64d2ff'];
+        c.innerHTML = `<div class="ui vt">
+          <div class="ui-barra"><b>Ventas</b><span>WhatsApp Business · asistente IA</span></div>
+          <div class="vt-gente" role="group" aria-label="Clientes"></div>
+          <div class="vt-chat"><header><i class="vt-av"></i><span><b class="vt-nom"></b><small class="vt-est">en línea</small></span><em>IA activa</em></header><div class="vt-hilo" aria-live="polite"></div></div>
+          <div class="vt-lead"><div class="vt-temp"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${R}" fill="none" stroke="#e5e5ea" stroke-width="4"/><circle class="vt-aro" cx="20" cy="20" r="${R}" fill="none" stroke-width="4" stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(1)}" transform="rotate(-90 20 20)"/></svg><b class="vt-num"></b></div>
+            <div class="vt-datos"><span><em class="vt-et"></em><em class="vt-t"></em></span><small>Próximo paso · <b class="vt-seg"></b></small></div><span class="vt-crm">✓ CRM</span></div>
+          <div class="vt-embudo">${['nuevos', 'calientes', 'cerrados'].map(k => `<div data-k="${k}"><small>${k[0].toUpperCase() + k.slice(1)}</small><b>${emb[k]}</b><i><i></i></i></div>`).join('')}</div></div>`;
+        const hilo = c.querySelector('.vt-hilo');
+        const ini = (n) => n[0];
+        function pintaGente() {
+          c.querySelector('.vt-gente').innerHTML = CLI.map((k, i) => `<button type="button" data-i="${i}" class="${i === sel ? 'sel' : ''}${leidos.has(i) ? '' : ' nuevo'}" aria-label="${k[0]}${leidos.has(i) ? '' : ', mensaje nuevo'}"><i style="--av:${k[1]}">${ini(k[0])}</i>${k[0]}</button>`).join('');
+        }
+        function pintaEmbudo(sube) {
+          const max = Math.max(...Object.values(emb));
+          c.querySelectorAll('.vt-embudo > div').forEach(d => { const k = d.dataset.k; d.querySelector('b').textContent = emb[k]; d.querySelector('i i').style.width = Math.round(emb[k] / max * 100) + '%'; d.classList.toggle('sube', k === sube); });
+        }
+        function pintaLead(k, listo) {
+          const [, , , , et, t, seg] = k, [nom, col] = temp(t);
+          c.querySelector('.vt-et').textContent = listo ? et : 'Analizando…';
+          c.querySelector('.vt-t').textContent = listo ? nom : '';
+          c.querySelector('.vt-t').style.cssText = `--tc:${col}`;
+          c.querySelector('.vt-seg').textContent = listo ? seg : '…';
+          c.querySelector('.vt-num').textContent = listo ? t : '·';
+          const aro = c.querySelector('.vt-aro'); aro.style.stroke = col; aro.style.strokeDashoffset = (CIRC * (1 - (listo ? t : 0) / 100)).toFixed(1);
+          c.querySelector('.vt-crm').classList.toggle('on', listo);
+        }
+        const burbuja = (t, yo, extra) => `<p class="vt-b${yo ? ' yo' : ''}${extra || ''}">${t}<small>10:${hora}${yo ? ' <span class="vt-ok">✓✓</span>' : ''}</small></p>`;
+        async function abre(i, animado) {
+          const mio = ++turno, k = CLI[i]; sel = i;
+          c.querySelector('.vt-nom').textContent = k[0]; c.querySelector('.vt-av').textContent = ini(k[0]); c.querySelector('.vt-av').style.setProperty('--av', k[1]);
+          pintaGente();
+          if (!animado) { hilo.innerHTML = burbuja(k[2], false) + burbuja(`<em class="vt-ia">IA</em>${k[3]}`, true); pintaLead(k, true); return; }
+          hora++; hilo.innerHTML = burbuja(k[2], false, ' entra'); pintaLead(k, false);
+          c.querySelector('.vt-est').textContent = 'escribiendo…';
+          hilo.insertAdjacentHTML('beforeend', '<p class="vt-b yo vt-dots"><i></i><i></i><i></i></p>');
+          await espera(1000); if (!x.vivo() || mio !== turno) return;
+          hilo.querySelector('.vt-dots').remove();
+          hilo.insertAdjacentHTML('beforeend', burbuja(`<em class="vt-ia">IA</em>${k[3]}`, true, ' entra'));
+          c.querySelector('.vt-est').textContent = 'en línea';
+          pintaLead(k, true);
+          if (k[7] && !leidos.has(i)) { emb[k[7]]++; pintaEmbudo(k[7]); }
+          leidos.add(i); pintaGente();
+          x.pista(leidos.size < CLI.length ? 'Contestado, etiquetado y con seguimiento en el CRM. Prueba con otro cliente.' : 'Todos atendidos sin que nadie del equipo tocara el móvil.'); x.hecho();
+        }
+        c.querySelector('.vt-gente').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) abre(Number(b.dataset.i), !leidos.has(Number(b.dataset.i))); });
+        pintaEmbudo(null); abre(0, false);
       },
     },
 

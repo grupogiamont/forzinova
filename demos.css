@@ -877,3 +877,62 @@
 .demo-marco .ios .nl .nl-tutor b { display: block; font-size: 11px; color: var(--tint); }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .nl :is(.nl-camino li span, .nl-mas, .nl-ops button, .nl-fin b::before) { animation: none !important; } }
 .demo-marco .ios .ios-app .nl .nl-ops button { padding: 8px 10px; }
+
+/* ---------- Ventas: WhatsApp Business con CRM ---------- */
+.demo-marco .ios .vt { gap: 9px; }
+.demo-marco .ios .vt .vt-gente { display: flex; justify-content: space-between; }
+.demo-marco .ios .ios-app .vt .vt-gente button { position: relative; display: grid; justify-items: center; gap: 3px; padding: 0; background: none; box-shadow: none; font-size: 11px; font-weight: 600; color: #3c3c43 !important; }
+.demo-marco .ios .vt .vt-gente button > i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, color-mix(in srgb, var(--av) 70%, #fff), var(--av)); font-style: normal; font-size: 17px; font-weight: 800; color: #fff; box-shadow: 0 0 0 2px #f2f2f7, 0 0 0 3.5px #d1d1d6; transition: box-shadow .3s, transform .12s; }
+.demo-marco .ios .vt .vt-gente button.nuevo > i { box-shadow: 0 0 0 2px #f2f2f7, 0 0 0 4px #25d366; }
+.demo-marco .ios .vt .vt-gente button.nuevo::after { content: '1'; position: absolute; right: 0; top: -2px; display: grid; place-items: center; min-width: 17px; height: 17px; border-radius: 99px; background: #25d366; box-shadow: 0 0 0 2px #f2f2f7; font-size: 10px; font-weight: 800; color: #fff; }
+.demo-marco .ios .vt .vt-gente button.sel { color: #111114 !important; }
+.demo-marco .ios .vt .vt-gente button.sel > i { box-shadow: 0 0 0 2px #f2f2f7, 0 0 0 4px var(--tint); }
+.demo-marco .ios .ios-app .vt .vt-gente button:active > i { transform: scale(.93); }
+/* Chat */
+.demo-marco .ios .vt .vt-chat { border-radius: 16px; overflow: hidden; background-color: #efeae2; background-image: radial-gradient(rgba(0, 0, 0, .05) 1px, transparent 1.4px), radial-gradient(rgba(0, 0, 0, .035) 1px, transparent 1.4px); background-size: 14px 14px, 14px 14px; background-position: 0 0, 7px 7px; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.demo-marco .ios .vt .vt-chat header { display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: rgba(255, 255, 255, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: .5px solid rgba(0, 0, 0, .08); }
+.demo-marco .ios .vt .vt-av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--av, #8e8e93); font-style: normal; font-size: 12px; font-weight: 800; color: #fff; }
+.demo-marco .ios .vt .vt-chat header span { flex: 1; line-height: 1.15; }
+.demo-marco .ios .vt .vt-chat header b { display: block; font-size: 13.5px; color: #111114; }
+.demo-marco .ios .vt .vt-chat header small { font-size: 10.5px; color: #1f8a43; }
+.demo-marco .ios .vt .vt-chat header em { padding: 2px 7px; border-radius: 99px; background: #e3f7ea; font-style: normal; font-size: 10px; font-weight: 700; color: #1f8a43; }
+.demo-marco .ios .vt .vt-hilo { display: flex; flex-direction: column; gap: 5px; min-height: 132px; padding: 9px 9px 10px; }
+.demo-marco .ios .vt .vt-b { position: relative; max-width: 82%; margin: 0; padding: 6px 9px 5px; border-radius: 4px 12px 12px 12px; background: #fff; box-shadow: 0 1px .5px rgba(0, 0, 0, .13); font-size: 13px; line-height: 1.35; color: #111114; }
+.demo-marco .ios .vt .vt-b.yo { align-self: flex-end; border-radius: 12px 4px 12px 12px; background: #d9fdd3; }
+.demo-marco .ios .vt .vt-b small { float: right; margin: 6px 0 -3px 8px; font-size: 9.5px; color: #667781; }
+.demo-marco .ios .vt .vt-ok { color: #53bdeb; letter-spacing: -.12em; }
+.demo-marco .ios .vt .vt-ia { display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px; background: linear-gradient(135deg, #5e5ce6, #bf5af2); font-style: normal; font-size: 9.5px; font-weight: 800; color: #fff; vertical-align: 1px; }
+.demo-marco .ios .vt .vt-b.entra { animation: vtEntra .35s cubic-bezier(.2, .9, .25, 1) both; }
+.demo-marco .ios .vt .vt-b.yo.entra { transform-origin: right top; }
+@keyframes vtEntra { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+.demo-marco .ios .vt .vt-dots { display: flex; gap: 4px; padding: 10px 12px; }
+.demo-marco .ios .vt .vt-dots i { width: 6px; height: 6px; border-radius: 50%; background: #8696a0; animation: vtPunto 1s infinite; }
+.demo-marco .ios .vt .vt-dots i:nth-child(2) { animation-delay: .15s; } .demo-marco .ios .vt .vt-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes vtPunto { 30% { transform: translateY(-3px); opacity: .5; } }
+/* Lead */
+.demo-marco .ios .vt .vt-lead { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.demo-marco .ios .vt .vt-temp { position: relative; flex: none; width: 42px; height: 42px; }
+.demo-marco .ios .vt .vt-temp svg { width: 100%; height: 100%; }
+.demo-marco .ios .vt .vt-aro { transition: stroke-dashoffset .9s cubic-bezier(.2, .9, .25, 1), stroke .4s; }
+.demo-marco .ios .vt .vt-num { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #111114; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .vt .vt-datos { flex: 1; min-width: 0; line-height: 1.3; }
+.demo-marco .ios .vt .vt-datos > span { display: flex; gap: 5px; flex-wrap: wrap; }
+.demo-marco .ios .vt .vt-datos em { font-style: normal; font-size: 12.5px; font-weight: 700; color: #111114; }
+.demo-marco .ios .vt .vt-datos em.vt-t { padding: 0 6px; border-radius: 5px; background: color-mix(in srgb, var(--tc, #8e8e93) 18%, #fff); font-size: 10.5px; line-height: 18px; color: color-mix(in srgb, var(--tc, #8e8e93) 75%, #000); }
+.demo-marco .ios .vt .vt-datos em.vt-t:empty { display: none; }
+.demo-marco .ios .vt .vt-datos small { font-size: 11px; color: #8e8e93; }
+.demo-marco .ios .vt .vt-datos small b { color: #3c3c43; }
+.demo-marco .ios .vt .vt-crm { padding: 3px 8px; border-radius: 99px; background: #f2f2f7; font-size: 10.5px; font-weight: 700; color: #aeaeb2; transition: background .3s, color .3s; }
+.demo-marco .ios .vt .vt-crm.on { background: #e3f7ea; color: #1f8a43; }
+/* Embudo */
+.demo-marco .ios .vt .vt-embudo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.demo-marco .ios .vt .vt-embudo > div { padding: 7px 9px 8px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); line-height: 1.2; }
+.demo-marco .ios .vt .vt-embudo small { display: block; font-size: 10.5px; color: #8e8e93; }
+.demo-marco .ios .vt .vt-embudo b { font-size: 18px; letter-spacing: -.02em; color: #111114; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .vt .vt-embudo > div > i { display: block; height: 4px; margin-top: 5px; border-radius: 99px; background: #f2f2f7; overflow: hidden; }
+.demo-marco .ios .vt .vt-embudo > div > i i { display: block; height: 100%; border-radius: inherit; background: var(--tint); transition: width .7s cubic-bezier(.2, .9, .25, 1); }
+.demo-marco .ios .vt .vt-embudo > div[data-k="calientes"] > i i { background: #ff9500; } .demo-marco .ios .vt .vt-embudo > div[data-k="cerrados"] > i i { background: #34c759; }
+.demo-marco .ios .vt .vt-embudo > div.sube b { animation: nlPop .5s cubic-bezier(.3, 1.6, .5, 1); display: inline-block; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .vt :is(.vt-b, .vt-dots i, .vt-embudo b) { animation: none !important; } }
+.demo-marco .ios .vt .vt-datos small { white-space: nowrap; }
+.demo-marco .ios .vt .vt-hilo { min-height: 176px; justify-content: flex-end; }
