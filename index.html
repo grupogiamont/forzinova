@@ -467,6 +467,16 @@
   .nos-cab h2 { font-size: clamp(34px, 6.4vw, 112px); letter-spacing: -0.035em; line-height: .96; }
   .nos-cab h2 em { font-style: normal; color: #f1d77a; }
   .pend-nota { margin-top: 18px; color: var(--tinta-2); font-size: 18px; }
+  .nos-lema { margin-top: 18px; max-width: 40ch; color: var(--tinta-2); font-size: clamp(18px, 1.6vw, 22px); }
+  .estudio .estudio-intro { max-width: 64ch; margin-top: 16px; color: var(--tinta-2); }
+  .estudio .estudio-intro strong { color: var(--tinta, #fff); font-weight: 600; }
+  .estudio-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .estudio .estudio-cols p { max-width: 62ch; }
+  .cifras { list-style: none; margin: 34px 0 0; padding: 26px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--filo); }
+  .cifras li { display: grid; gap: 4px; }
+  .cifras b { font-family: var(--display); font-size: clamp(38px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.03em; color: #f1d77a; font-variant-numeric: tabular-nums; }
+  .cifras span { color: var(--tinta-2); font-size: 16px; }
+  @media (max-width: 760px) { .estudio-cols { grid-template-columns: 1fr; } .cifras span { font-size: 14px; } }
   .nos-grid { margin-top: 70px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .nos-grid .ancho { grid-column: 1 / -1; }
   .hueco-cristal { position: relative; overflow: hidden; border-radius: 26px; padding: 32px 30px 34px; min-height: 220px;
@@ -895,7 +905,7 @@
   html[data-tema="claro"] .colmena > .fondo-vid, html[data-tema="claro"] .colmena::before { display: none; }
   html[data-tema="claro"] .colmena::after { background: radial-gradient(55% 60% at 66% 45%, rgba(232, 196, 74, .22), transparent 70%), linear-gradient(90deg, rgba(246, 241, 230, .7), rgba(246, 241, 230, 0) 55%); }
   html[data-tema="claro"] .portada h1, html[data-tema="claro"] .portada .sub { text-shadow: none; }
-  html[data-tema="claro"] .portada h1 em, html[data-tema="claro"] .nos-cab h2 em, html[data-tema="claro"] .mueve .mueve-mision em, html[data-tema="claro"] .franja h3, html[data-tema="claro"] .pend, html[data-tema="claro"] .hueco-cristal.hecho .anio, html[data-tema="claro"] .paso { color: #9c7412 !important; }
+  html[data-tema="claro"] .portada h1 em, html[data-tema="claro"] .nos-cab h2 em, html[data-tema="claro"] .mueve .mueve-mision em, html[data-tema="claro"] .franja h3, html[data-tema="claro"] .pend, html[data-tema="claro"] .cifras b, html[data-tema="claro"] .hueco-cristal.hecho .anio, html[data-tema="claro"] .paso { color: #9c7412 !important; }
   html[data-tema="claro"] .anio { color: rgba(156, 116, 18, .5) !important; }
   /* Cristal blanco esmerilado con canto dorado */
   html[data-tema="claro"] .portada, html[data-tema="claro"] .hueco-cristal, html[data-tema="claro"] .salto, html[data-tema="claro"] .franja-in, html[data-tema="claro"] .pie-llamada, html[data-tema="claro"] .cab nav, html[data-tema="claro"] .muelle, html[data-tema="claro"] .ficha-cab, html[data-tema="claro"] .ficha-resto {
@@ -1167,9 +1177,19 @@
 
   <section class="nosotros" id="nosotros" aria-labelledby="tNosotros">
     <div class="orbes" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
-    <div class="nos-cab" data-entra><h2 id="tNosotros" data-dos>Quiénes <em>somos</em>.</h2><p class="pend-nota">Sección en desarrollo: los textos y las fotos se añaden más adelante.</p></div>
+    <div class="nos-cab" data-entra><h2 id="tNosotros" data-dos>Quiénes <em>somos</em>.</h2><p class="nos-lema">Un estudio pequeño, con quince años de oficio y una infraestructura propia.</p></div>
     <div class="nos-grid" data-entra>
-      <article class="hueco-cristal ancho"><span class="pend">Pendiente</span><h3>El estudio</h3><p>Espacio para presentar Forzinova: qué es, a qué se dedica y cómo trabaja.</p><div class="lineas-fantasma" aria-hidden="true"><i></i><i></i><i></i><i class="corta"></i></div></article>
+      <article class="hueco-cristal ancho estudio" aria-labelledby="tEstudio"><h3 id="tEstudio">El estudio</h3>
+        <p class="estudio-intro"><strong>Forzinova es un estudio de software e inteligencia artificial con sede en San Antonio de los Altos, Venezuela.</strong> Diseñamos, construimos y mantenemos aplicaciones, automatizaciones y agentes de IA para negocios que necesitan algo hecho a su medida.</p>
+        <div class="estudio-cols">
+          <p>Venimos de la infraestructura. Empezamos en 2011 instalando redes, servidores y sistemas de seguridad, y desde entonces hemos trabajado para 67 clientes: empresas, administraciones públicas, centros educativos y de salud. Por eso, cuando el software está terminado, lo desplegamos en servidores que administramos nosotros y lo seguimos cuidando.</p>
+          <p>Somos un estudio pequeño a propósito. Hablas con quien diseña y construye tu proyecto, ves un prototipo antes de decidir y cada pieza que ya hemos hecho se puede reutilizar en la tuya.</p>
+        </div>
+        <ul class="cifras">
+          <li><b>15</b><span>años de oficio</span></li>
+          <li><b>67</b><span>clientes atendidos</span></li>
+          <li><b>14</b><span>proyectos en el panal</span></li>
+        </ul></article>
       <article class="hueco-cristal ancho equipo" aria-labelledby="tEquipo"><h3 id="tEquipo">El equipo</h3><p>Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura.</p>
         <ul class="equipo-lista" id="equipoLista"></ul>
         <p class="eq-nota">Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA.</p></article>
