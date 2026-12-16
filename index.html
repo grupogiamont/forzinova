@@ -14,11 +14,13 @@
 <meta property="og:description" content="Un estudio de software e inteligencia artificial. Cada celda del panal es un proyecto construido.">
 <meta property="og:image" content="https://forzinova.com/medios/portada.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css">
-<link rel="stylesheet" href="demos.css">
+<link rel="stylesheet" href="comun.css?v=4">
+<link rel="stylesheet" href="demos.css?v=4">
 <link rel="stylesheet" href="historia-cine.css">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
@@ -177,6 +179,7 @@
   .volver { position: fixed; right: var(--margen); bottom: 22px; z-index: 20; width: 58px; padding: 0; background: none; border: 0; color: var(--oro); opacity: 0; visibility: hidden; transform: translateY(16px) rotate(-60deg); transition: opacity .3s, transform .5s var(--suave), visibility .3s; }
   .volver.visible { opacity: 1; visibility: visible; transform: none; }
   .volver svg { display: block; width: 100%; }
+  .volver .logo-fz { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(232, 196, 74, .35)); }
   .volver:hover { color: var(--oro-claro); transform: rotate(60deg); }
 
   /* ---------- Móvil: su propia composición ---------- */
@@ -718,7 +721,7 @@
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   .in-logo::after { content: ''; position: absolute; width: 175%; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); pointer-events: none;
     background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .4) 48%, transparent 60%); background-size: 250% 100%; animation: reflejo 3.2s ease-in-out infinite; }
-  .in-logo svg { position: relative; z-index: 1; filter: drop-shadow(0 0 16px rgba(232, 196, 74, .5)); }
+  .in-logo svg, .in-logo .logo-fz { position: relative; z-index: 1; filter: drop-shadow(0 0 16px rgba(232, 196, 74, .5)); }
   .in-escena[data-e="logo"] { gap: 56px; }
   .in-escena[data-e="final"] { gap: 40px; }
   .in-marca { font-family: 'Orbitron', system-ui, sans-serif;
@@ -862,7 +865,7 @@
   .hexm { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: -1; pointer-events: none;
     filter: drop-shadow(0 5px 7px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(232, 196, 74, .22)); }
   .marca .logo-oro { position: relative; width: 34px; aspect-ratio: 1; display: block; }
-  .marca .logo-oro .hexm { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) drop-shadow(0 0 8px rgba(232, 196, 74, .35)); }
+  .marca .logo-oro .hexm, .marca .logo-oro .logo-fz { filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .6)) drop-shadow(0 0 8px rgba(232, 196, 74, .35)); }
   .volver .hexm { position: static; display: block; }
   /* ---------- Fondo: panal vivo detrás de toda la web ---------- */
   #fondoPanal { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
@@ -872,6 +875,8 @@
      ===================================================================== */
   .tema-btn { position: relative; display: inline-flex; align-items: center; justify-content: space-between; width: 66px; height: 34px; padding: 0 8px; margin: 0 4px 0 6px; border: 0; border-radius: 999px; cursor: pointer;
     background: linear-gradient(180deg, rgba(14, 17, 30, .75), rgba(30, 34, 50, .75)); box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .45), inset 0 2px 4px rgba(0, 0, 0, .5); color: #f1d77a; }
+  .tema-ficha { position: fixed; top: 25px; right: calc(var(--margen) + 116px); z-index: 4; margin: 0; }
+  @media (max-width: 760px) { .tema-ficha { top: 21px; right: calc(var(--margen) + 108px); } }
   .tema-btn svg { position: relative; z-index: 1; width: 17px; height: 17px; transition: color .3s, opacity .3s; }
   .tema-btn .sol { opacity: .45; }
   .tema-btn::before { content: ''; position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; transition: transform .45s var(--suave), background .3s;
@@ -973,6 +978,7 @@
     background: var(--faceta) padding-box, linear-gradient(170deg, #fffdf6, #e9dcbd) padding-box, var(--metal) border-box; }
   html[data-tema="claro"] :is(.btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"])):hover { color: #7a5a0c;
     background: var(--faceta) padding-box, linear-gradient(170deg, #fffef9, #f1e6ca) padding-box, var(--metal) border-box; }
+  html[data-tema="claro"] .ficha-tipo { color: color-mix(in srgb, var(--c) 48%, #1a1405); }
   @media (prefers-reduced-motion: reduce) { .btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar { transition: none; } .btn:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover { transform: none; } }
 
   /* ---------- Ficha con volumen: gema de fondo, pantalla con grosor y teclas en relieve ---------- */
@@ -985,28 +991,34 @@
     .ficha-frag { box-shadow: none; }
     .ficha-frag::after { display: none; }
   }
-  @media (min-width: 1500px) { .ficha-frag { zoom: 1.5; } .ficha-frag.con-demo { zoom: 1.34; } }
-  .ficha-frag .ui { --lado: color-mix(in srgb, var(--c) 30%, #04070e); border: 1.5px solid transparent;
+  @media (min-width: 1500px) { .ficha-frag { zoom: 1.5; } }
+  /* Botón «Ver app»: bajo la pantalla, dentro del hexágono */
+  .ver-app-caja { position: absolute; left: 0; right: 0; bottom: 15%; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
+  .ver-app { pointer-events: auto; padding: 12px 22px 12px 16px; font-size: 15px; white-space: nowrap; }
+  .ver-app i { width: 15px; height: 17.3px; clip-path: var(--hex); background: #1a1405; position: relative; flex: none; }
+  .ver-app i::after { content: ''; position: absolute; left: 5.5px; top: 5.2px; border-left: 5.5px solid #f6dc80; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
+  @media (max-width: 760px) { .ver-app-caja { position: relative; bottom: auto; margin-top: 22px; } .ver-app { min-width: 210px; justify-content: center; } }
+  :is(.ficha-frag, .demo-marco) .ui { --lado: color-mix(in srgb, var(--c) 30%, #04070e); border: 1.5px solid transparent;
     background: radial-gradient(120% 80% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .1), transparent 55%) padding-box, linear-gradient(165deg, rgba(34, 45, 70, .96), rgba(8, 12, 24, .97)) padding-box,
       linear-gradient(135deg, #fff6cf, color-mix(in srgb, var(--c) 65%, #9c7412) 28%, #2a2208 52%, color-mix(in srgb, var(--c) 55%, #f6dc80) 76%, #7a5a0c) border-box;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -10px 24px rgba(0, 0, 0, .3),
       1px 1.5px 0 var(--lado), 2px 3px 0 var(--lado), 3px 4.5px 0 var(--lado), 4px 6px 0 var(--lado), 5px 7.5px 0 var(--lado), 6px 9px 0 var(--lado), 7px 10.5px 0 #02040a,
       26px 44px 70px rgba(0, 0, 0, .65), 0 0 70px color-mix(in srgb, var(--c) 24%, transparent); }
   /* Teclas apagadas */
-  .ficha-frag :is(.interruptores span, .propinas > *, .plano i, .plano button, .d-otra button, .d-chips button, .burbuja) {
+  :is(.ficha-frag, .demo-marco) :is(.interruptores span, .propinas > *, .plano i, .plano button, .d-otra button, .d-chips button, .burbuja) {
     background: linear-gradient(180deg, #27385a, #121b31); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -2px 3px rgba(0, 0, 0, .35), 0 3px 0 #060a13, 0 7px 10px rgba(0, 0, 0, .35); }
-  .ficha-frag .burbuja.yo { background: linear-gradient(180deg, #2a8a7b, #175a50); }
+  :is(.ficha-frag, .demo-marco) .burbuja.yo { background: linear-gradient(180deg, #2a8a7b, #175a50); }
   /* Teclas encendidas: gema del color de la tecla (--k) */
-  .ficha-frag :where(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) { --k: #9ae66e; }
-  .ficha-frag .propinas .sel { --k: #7cf29a; } .ficha-frag .plano .ocupada, .ficha-frag .d-cobrar { --k: #5ee1ff; } .ficha-frag .plano .pide { --k: #ffb35c; }
-  .ficha-frag .movil-btn { --k: #f1f3f8; } .ficha-frag .d-nueva button { --k: var(--c); }
-  .ficha-frag :is(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) {
+  :is(.ficha-frag, .demo-marco) :where(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) { --k: #9ae66e; }
+  :is(.ficha-frag, .demo-marco) .propinas .sel { --k: #7cf29a; } :is(.ficha-frag, .demo-marco) .plano .ocupada, :is(.ficha-frag, .demo-marco) .d-cobrar { --k: #5ee1ff; } :is(.ficha-frag, .demo-marco) .plano .pide { --k: #ffb35c; }
+  :is(.ficha-frag, .demo-marco) .movil-btn { --k: #f1f3f8; } :is(.ficha-frag, .demo-marco) .d-nueva button { --k: var(--c); }
+  :is(.ficha-frag, .demo-marco) :is(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) {
     background: var(--faceta), linear-gradient(180deg, color-mix(in srgb, var(--k) 55%, #fff), var(--k) 46%, color-mix(in srgb, var(--k) 70%, #000));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(0, 0, 0, .25), 0 3px 0 color-mix(in srgb, var(--k) 42%, #000), 0 8px 14px rgba(0, 0, 0, .4), 0 0 20px color-mix(in srgb, var(--k) 42%, transparent); }
-  .ficha-frag .demo button:not(:disabled):active { transform: translateY(2px); filter: brightness(.94); }
-  .ficha-frag :is(.ui-ia, .d-ticket) { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 0 rgba(255, 255, 255, .07); }
-  .ficha-frag .carga { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .6); }
-  .ficha-frag .carga::after { background: linear-gradient(180deg, #fbe59a, var(--oro) 55%, #9c7412); border-radius: 4px; }
+  :is(.ficha-frag, .demo-marco) .demo button:not(:disabled):active { transform: translateY(2px); filter: brightness(.94); }
+  :is(.ficha-frag, .demo-marco) :is(.ui-ia, .d-ticket) { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 0 rgba(255, 255, 255, .07); }
+  :is(.ficha-frag, .demo-marco) .carga { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .6); }
+  :is(.ficha-frag, .demo-marco) .carga::after { background: linear-gradient(180deg, #fbe59a, var(--oro) 55%, #9c7412); border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -1156,13 +1168,14 @@
 
 <div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="fichaNombre" hidden>
   <button class="ficha-cerrar" id="fichaCerrar" type="button" aria-label="Cerrar el proyecto y volver al panal">Cerrar</button>
+  <button class="tema-btn tema-ficha" type="button" aria-label="Cambiar a tema claro" aria-pressed="false"><svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.5 9.5 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8z"/></svg><svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg></button>
   <div class="orbes ficha-orbes" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
   <div class="ficha-cuerpo" id="fichaCuerpo"></div>
   <div class="ficha-velo" id="fichaVelo" aria-hidden="true"></div>
 </div>
 
-<script src="comun.js"></script>
-<script src="demos.js"></script>
+<script src="comun.js?v=4"></script>
+<script src="demos.js?v=4"></script>
 <script src="historia-cine.js"></script>
 <script src="intro-sonido.js"></script>
 <script>
@@ -1315,6 +1328,7 @@ const ficha = $('#ficha'), fichaCuerpo = $('#fichaCuerpo'), fichaVelo = $('#fich
 const POLI_HEX = 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)', POLI_RECT = 'polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%, 0% 100%, 0% 0%)';
 let fichaOrigen = null, fichaActual = null, fichaAnim = null;
 function pintarFicha(p) {
+  if (typeof cerrarDemo === 'function') cerrarDemo(true);
   fichaActual = p;
   ficha.style.setProperty('--c', p.color);
   ficha.style.setProperty('--amb', ['gmbar', 'gmit', 'novalearn', 'trismosim'].includes(p.id) ? `url(medios/${p.id}.jpg)` : 'url(medios/portada.jpg)');
@@ -1329,7 +1343,7 @@ function pintarFicha(p) {
       <p class="ficha-tipo" style="--o:2">${p.tipo}</p>
       <p class="ficha-frase" style="--o:3">${p.frase}</p>
     </div>
-    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div>${conDemo ? `<div class="ficha-frag con-demo" role="group" aria-label="Demo interactiva de ${p.nombre}, con datos ficticios"></div>` : `<div class="ficha-frag" role="img" aria-label="Vista de la interfaz de ${p.nombre}">${fragmento(p.id)}</div>`}</div>
+    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div><div class="ficha-frag" role="img" aria-label="Vista de la interfaz de ${p.nombre}">${fragmento(p.id)}</div>${conDemo ? `<div class="ver-app-caja"><button class="btn ver-app" type="button" id="verApp" aria-haspopup="dialog" aria-label="Ver la app de ${p.nombre}: demo con datos ficticios"><i aria-hidden="true"></i>Ver app</button></div>` : ''}</div>
     <div class="ficha-resto">
       <ul class="ficha-puntos" style="--o:4">${p.puntos.map(x => `<li>${x}</li>`).join('')}</ul>
       <p class="ficha-piezas" style="--o:5">Piezas que usa: <b>${p.caps.map(c => CAPACIDADES[c].nombre).join(' · ')}</b></p>
@@ -1340,7 +1354,7 @@ function pintarFicha(p) {
     fichaOrigen = celdas.find(c => c.p === sig).el;
     pintarFicha(sig); ficha.scrollTop = 0; $('#fichaSig').focus();
   };
-  if (conDemo) montarDemo(p.id, fichaCuerpo.querySelector('.ficha-frag'));
+  if (conDemo) $('#verApp').onclick = (e) => abrirDemo(p, e.currentTarget);
   dosLineas($('#fichaNombre'));
 }
 function rectDe(el) {
@@ -1365,6 +1379,7 @@ function abrirFicha(p, origen) {
 }
 function cerrarFicha() {
   if (ficha.hidden) return;
+  if (typeof cerrarDemo === 'function') cerrarDemo(true);
   ficha.querySelectorAll('video').forEach(v => { v.muted = true; v.pause(); });  // la voz se corta al cerrar
   const fin = () => {
     ficha.hidden = true; fichaCuerpo.innerHTML = '';
@@ -1622,23 +1637,24 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
 <script>
 /* Hexágonos de oro y cristal: mismo acabado en logo, números de capacidades, valores y botón de volver */
 (() => {
-  const NUM = `<svg class="hexm" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzVid)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzFondoLuz)"/><polygon points="50.0,6.0 11.9,28.0 11.9,72.0 26,52 50,34" fill="url(#fzRefl)" opacity=".5"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="6.5" transform="translate(0 1.6)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="url(#fzOro)" stroke-width="6.5" stroke-linejoin="round"/><polygon points="50.0,8.7 85.7,29.4 85.7,70.6 50.0,91.3 14.3,70.6 14.3,29.4" fill="none" stroke="#fff8dc" stroke-opacity=".6" stroke-width=".8"/><polygon points="50.0,3.1 90.6,26.5 90.6,73.5 50.0,96.9 9.4,73.5 9.4,26.5" fill="none" stroke="#3a2a05" stroke-opacity=".6" stroke-width=".8"/></svg>`, LOGO_ORO = `<svg class="hexm" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzVid)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzFondoLuz)"/><polygon points="50.0,6.0 11.9,28.0 11.9,72.0 26,52 50,34" fill="url(#fzRefl)" opacity=".5"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="8" transform="translate(0 1.6)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="url(#fzOro)" stroke-width="8" stroke-linejoin="round"/><polygon points="50.0,9.4 85.2,29.7 85.2,70.3 50.0,90.6 14.8,70.3 14.8,29.7" fill="none" stroke="#fff8dc" stroke-opacity=".6" stroke-width=".8"/><polygon points="50.0,2.4 91.2,26.2 91.2,73.8 50.0,97.6 8.8,73.8 8.8,26.2" fill="none" stroke="#3a2a05" stroke-opacity=".6" stroke-width=".8"/><polygon points="50,50 50.0,26.0 70.8,38.0" fill="#fff1b8"/><polygon points="50,50 70.8,38.0 70.8,62.0" fill="#f6d86e"/><polygon points="50,50 70.8,62.0 50.0,74.0" fill="#c99a22"/><polygon points="50,50 50.0,74.0 29.2,62.0" fill="#8f6a10"/><polygon points="50,50 29.2,62.0 29.2,38.0" fill="#b8891c"/><polygon points="50,50 29.2,38.0 50.0,26.0" fill="#f0cf5c"/><polygon points="50.0,39.9 58.7,45.0 58.7,55.0 50.0,60.1 41.3,55.0 41.3,45.0" fill="#f7dc7c" stroke="#fff6cf" stroke-opacity=".7" stroke-width=".6"/></svg>`;
+  const NUM = `<svg class="hexm" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzVid)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="url(#fzFondoLuz)"/><polygon points="50.0,6.0 11.9,28.0 11.9,72.0 26,52 50,34" fill="url(#fzRefl)" opacity=".5"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="6.5" transform="translate(0 1.6)"/><polygon points="50.0,6.0 88.1,28.0 88.1,72.0 50.0,94.0 11.9,72.0 11.9,28.0" fill="none" stroke="url(#fzOro)" stroke-width="6.5" stroke-linejoin="round"/><polygon points="50.0,8.7 85.7,29.4 85.7,70.6 50.0,91.3 14.3,70.6 14.3,29.4" fill="none" stroke="#fff8dc" stroke-opacity=".6" stroke-width=".8"/><polygon points="50.0,3.1 90.6,26.5 90.6,73.5 50.0,96.9 9.4,73.5 9.4,26.5" fill="none" stroke="#3a2a05" stroke-opacity=".6" stroke-width=".8"/></svg>`;
   document.querySelectorAll('.cap-hex, .valor-hex').forEach(e => e.insertAdjacentHTML('afterbegin', NUM));
-  document.querySelectorAll('.marca svg').forEach(e => e.outerHTML = `<span class="logo-oro">${LOGO_ORO}</span>`);
-  const v = document.querySelector('#volver svg'); if (v) v.outerHTML = LOGO_ORO;
+  document.querySelectorAll('.marca .logo-fz').forEach(e => e.outerHTML = `<span class="logo-oro">${LOGO}</span>`);
+  const v = document.querySelector('#volver svg'); if (v) v.outerHTML = LOGO;
 })();
 </script>
 <script>
 /* Selector de tema: luna (oscuro) y sol (claro). Se recuerda en este navegador. */
 (() => {
-  const b = document.getElementById('temaBtn'); if (!b) return;
+  const botones = [...document.querySelectorAll('.tema-btn')]; if (!botones.length) return;
   const pinta = () => { const claro = document.documentElement.dataset.tema === 'claro';
-    b.setAttribute('aria-pressed', claro); b.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
+    botones.forEach(b => { b.setAttribute('aria-pressed', claro); b.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro'); });
     const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = claro ? '#ebe3d1' : '#050a14'; };
-  b.onclick = () => { const claro = document.documentElement.dataset.tema !== 'claro';
+  const cambia = () => { const claro = document.documentElement.dataset.tema !== 'claro';
     if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
     try { localStorage.setItem('fz-tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
     pinta(); window.panalTema && window.panalTema(); };
+  botones.forEach(b => { b.onclick = cambia; });
   pinta();
 })();
 </script>

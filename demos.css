@@ -1,6 +1,14 @@
-/* Mini demos de las fichas de proyecto (ver demos.js). --c es el color del proyecto. */
-.ficha-frag.con-demo { transform: rotateY(-4deg) rotateX(2deg); box-shadow: none; }
-.ficha-frag.con-demo::after { display: none; }
+/* Mini demos de las fichas de proyecto (ver demos.js). Se abren en una capa sobre la ficha. --c es el color del proyecto. */
+.demo-capa { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; overflow: auto; padding: 24px 16px; animation: demo-velo .3s ease-out; }
+.demo-velo { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 16%, rgba(5, 9, 18, .82)), rgba(3, 6, 12, .9)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.demo-marco { position: relative; width: min(100%, 460px); animation: demo-sube .45s cubic-bezier(.2, .9, .25, 1.1) both; }
+@media (min-width: 900px) and (min-height: 820px) { .demo-marco { zoom: 1.25; } }
+@keyframes demo-velo { from { opacity: 0; } }
+@keyframes demo-sube { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+.demo-botones { display: inline-flex; gap: 8px; }
+.demo .demo-cta { justify-self: center; margin-top: 6px; padding: 11px 22px; font-size: 14px; animation: demo-entra .4s ease-out; }
+.demo .demo-cta[hidden] { display: none; }
+.demo .demo-cta::after { content: '→'; margin-left: 2px; }
 .demo { display: grid; gap: 10px; }
 .demo button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .demo button:focus-visible, .demo input:focus-visible { outline: 2px solid color-mix(in srgb, var(--c) 70%, #fff); outline-offset: 2px; }
@@ -15,9 +23,6 @@
 .demo-pista { margin: 0; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.35; text-align: center; color: #dfe7f3; background: rgba(9, 14, 26, .94); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 18px rgba(0, 0, 0, .4); }
 @keyframes demo-pulso { 50% { opacity: .35; } }
 
-/* Llamada a la acción de la ficha: late una vez completada la demo */
-.ficha-acciones .btn.llama { animation: demo-llama 1.4s ease-out 2; }
-@keyframes demo-llama { 50% { filter: brightness(1.22) drop-shadow(0 0 16px color-mix(in srgb, var(--c) 80%, #fff)); } }
 
 /* ---------- Scan2Tips ---------- */
 .d-s2t .d-paso { animation: demo-entra .35s ease-out; }
@@ -29,7 +34,7 @@
 .d-otra button { width: 36px; height: 36px; border-radius: 50%; font-size: 19px; font-weight: 700; line-height: 1; transition: filter .2s, transform .12s; }
 .d-otra button:hover { filter: brightness(1.2); }
 .d-otra output { min-width: 76px; font-family: var(--display); font-size: 18px; font-weight: 700; color: #fff; }
-.demo .movil-btn { display: block; width: 100%; transition: transform .15s, opacity .2s; }
+.demo .movil-btn { display: block; width: 100%; color: #050a14; transition: transform .15s, opacity .2s; }
 .demo .movil-btn:hover { transform: translateY(-1px); }
 .demo .movil-btn.d-cargando { opacity: .7; transform: none; }
 .d-ok { width: 62px; aspect-ratio: 1 / 1.1547; margin: 14px auto 2px; clip-path: var(--hex); background: #7cf29a; position: relative; animation: demo-salta .5s cubic-bezier(.3, 1.5, .5, 1) both; }
@@ -80,7 +85,6 @@
 @keyframes demo-cae { from { opacity: 0; transform: translateY(-16px) scale(.94); } }
 @keyframes demo-fila { from { background: rgba(232, 196, 74, .32); } to { background: transparent; } }
 
-@media (max-width: 760px) { .ficha-frag.con-demo { transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .demo-tag i, .d-s2t .d-paso, .d-ok, .d-aviso, .d-hecho, .d-fila-nueva td, .d-pensando, .d-bar .plano button.pide, .ficha-acciones .btn.llama { animation: none; }
+  .demo-tag i, .d-s2t .d-paso, .d-ok, .d-aviso, .d-hecho, .d-fila-nueva td, .d-pensando, .d-bar .plano button.pide, .demo-capa, .demo-marco, .demo .demo-cta { animation: none; }
 }

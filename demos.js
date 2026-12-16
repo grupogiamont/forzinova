@@ -1,4 +1,4 @@
-/* Mini demos de las fichas de proyecto.
+/* Mini demos de las fichas de proyecto: se abren superpuestas desde el botón «Ver app».
    Todo ocurre en el navegador con datos ficticios: nada se guarda ni se envía.
    Cada demo es { pista, pintar(cuerpo, x) }; x = { pista(texto), hecho(), vivo() }. */
 (function () {
@@ -162,26 +162,55 @@
     },
   };
 
-  /* Monta la demo de un proyecto dentro de la ficha. Devuelve false si ese proyecto aún no tiene. */
+  /* La demo se abre superpuesta a la ficha, en su propia capa, desde el botón «Ver app». */
+  let capa = null, origenCapa = null, apagados = [], turno = 0;
   window.hayDemo = (id) => Object.prototype.hasOwnProperty.call(DEMOS, id);
-  window.montarDemo = function (id, cont) {
-    const d = DEMOS[id]; if (!d || !cont) return false;
-    cont.innerHTML = `<div class="demo"><div class="demo-cab"><span class="demo-tag"><i aria-hidden="true"></i>Demo · datos ficticios</span><button type="button" class="demo-reiniciar">Reiniciar</button></div><div class="demo-cuerpo"></div><p class="demo-pista" aria-live="polite"></p></div>`;
-    const cuerpo = cont.querySelector('.demo-cuerpo'), pista = cont.querySelector('.demo-pista');
-    const llamada = () => cont.closest('.ficha-cuerpo')?.querySelector('.ficha-acciones .btn');
-    let turno = 0;
+  window.cerrarDemo = function (sinFoco) {
+    if (!capa) return;
+    turno++; capa.remove(); capa = null;
+    apagados.forEach(e => { e.inert = false; }); apagados = [];
+    if (!sinFoco && origenCapa && origenCapa.isConnected) origenCapa.focus({ preventScroll: true });
+    origenCapa = null;
+  };
+  window.abrirDemo = function (p, origen) {
+    const d = DEMOS[p.id], ficha = document.getElementById('ficha'); if (!d || !ficha) return;
+    window.cerrarDemo(true);
+    origenCapa = origen || null;
+    const cta = ficha.querySelector('.ficha-acciones a.btn');
+    capa = document.createElement('div'); capa.className = 'demo-capa';
+    capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true'); capa.setAttribute('aria-label', `Demo de ${p.nombre}, con datos ficticios`);
+    capa.innerHTML = `<div class="demo-velo" data-cierra></div><div class="demo-marco"><div class="demo">
+      <div class="demo-cab"><span class="demo-tag"><i aria-hidden="true"></i>Demo · datos ficticios</span><span class="demo-botones"><button type="button" class="demo-reiniciar" data-reinicia>Reiniciar</button><button type="button" class="demo-reiniciar" data-cierra>Cerrar</button></span></div>
+      <div class="demo-cuerpo"></div><p class="demo-pista" aria-live="polite"></p>
+      <a class="btn demo-cta" hidden>Quiero algo así</a></div></div>`;
+    const enlace = capa.querySelector('.demo-cta'); if (cta) enlace.href = cta.href;
+    apagados = [...ficha.children].filter(e => !e.inert); apagados.forEach(e => { e.inert = true; });
+    ficha.appendChild(capa);
+    const cuerpo = capa.querySelector('.demo-cuerpo'), pista = capa.querySelector('.demo-pista');
     function arrancar() {
       const mio = ++turno;
-      llamada()?.classList.remove('llama');
-      pista.textContent = d.pista;
+      enlace.hidden = true; pista.textContent = d.pista;
       d.pintar(cuerpo, {
         pista: (t) => { if (mio === turno) pista.textContent = t; },
-        hecho: () => { if (mio === turno) llamada()?.classList.add('llama'); },
+        hecho: () => { if (mio === turno && cta) enlace.hidden = false; },
         vivo: () => mio === turno && cuerpo.isConnected,
       });
     }
-    cont.querySelector('.demo-reiniciar').addEventListener('click', arrancar);
+    capa.addEventListener('click', (e) => {
+      if (e.target.closest('[data-cierra]')) window.cerrarDemo();
+      else if (e.target.closest('[data-reinicia]')) arrancar();
+    });
+    capa.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      e.stopPropagation();
+      const f = [...capa.querySelectorAll('a[href], button, input')].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
     arrancar();
-    return true;
+    capa.querySelector('[data-cierra].demo-reiniciar').focus({ preventScroll: true });
   };
+  // Escape cierra primero la demo y deja la ficha abierta
+  document.addEventListener('keydown', (e) => { if (capa && e.key === 'Escape') { e.stopImmediatePropagation(); e.preventDefault(); window.cerrarDemo(); } }, true);
 })();

@@ -157,7 +157,8 @@ function enlaceCorreo(idea, caps) {
 }
 
 /* ---------- Logo ---------- */
-const LOGO = `<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="6"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="currentColor"/></svg>`;
+/* Logo maestro: medios/marca/forzinova-logo.svg (se genera con medios/marca/logo.py) */
+const LOGO = `<img class="logo-fz" src="/medios/marca/forzinova-logo.svg" alt="" aria-hidden="true">`;
 
 /* ---------- Intro tipo vídeo (guion común; cada propuesta pinta su propio fondo) ----------
    Escenas: logo → idea → reel de proyectos → capacidades → final con botón.
