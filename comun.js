@@ -53,9 +53,9 @@ const PROYECTOS = [
     frase: 'Catálogo de modelos, pedidos a medida y una red de fabricantes 3D que imprimen y envían a domicilio.',
     puntos: ['Modelos físicos, digitales y personalizados por categorías', 'Pedido personalizado a partir de tu idea', 'Red de fabricantes con sus materiales y capacidad diaria', 'Carrito, cuenta de cliente y seguimiento del envío'],
     caps: ['d3', 'pago', 'movil'], color: '#a78bfa' },
-  { id: 'archivo', nombre: 'El Archivo de Ozain', tipo: 'Editorial y audio con IA', estado: 'En desarrollo',
-    frase: 'Setenta y dos relatos, narración automática y transcripción de notas de voz en una sola cadena.',
-    puntos: ['Serie de 72 relatos en libro y ebook', 'Narración automática de cada capítulo', 'Notas de voz convertidas en texto', 'Publicación en tiendas y redes'],
+  { id: 'archivo', nombre: 'El Archivo de Ozain', tipo: 'Contenido y vídeo con IA', estado: 'En desarrollo',
+    frase: 'Setenta y dos relatos convertidos en Reels, Shorts y vídeos de YouTube, con voz, subtítulos y montaje automáticos.',
+    puntos: ['72 relatos narrados con voz de IA', 'Reel, Short y vídeo largo desde el mismo guion', 'Subtítulos y montaje automáticos', 'Vídeos para Instagram y YouTube; dos libros y ebook publicados en Amazon'],
     caps: ['cont', 'ia', 'auto'], color: '#d4a373' },
   { id: 'hogar', nombre: 'Digitaliza tu hogar', tipo: 'Domótica e IoT', estado: 'En producción',
     frase: 'Luces, clima, consumo y alarmas de la casa en un panel, con rutinas que se ejecutan solas.',
@@ -101,9 +101,9 @@ function fragmento(id) {
     trismosim: `<div class="ui ui-carta" data-ui>
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5"/>${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${100 + 64 * Math.cos(a)}" y1="${100 + 64 * Math.sin(a)}" x2="${100 + 92 * Math.cos(a)}" y2="${100 + 92 * Math.sin(a)}" stroke="currentColor" stroke-width="1.5"/>`; }).join('')}<polyline points="60,70 140,82 112,150 60,70" fill="none" stroke="#ff9ecf" stroke-width="2"/></svg>
       <div><b>Carta natal</b><p>Sol en Leo · Luna en Piscis · Ascendente Escorpio</p><div class="movil-btn">Reservar consulta · 60 €</div></div></div>`,
-    archivo: `<div class="ui ui-audio" data-ui><div class="ui-barra"><b>Autocast</b><span>Relato 07 · narrando</span></div>
-      <div class="onda">${Array.from({length: 48}, (_, i) => `<i style="--h:${(Math.sin(i * 0.7) * 0.5 + 0.5) * 80 + 12}%"></i>`).join('')}</div>
-      <p class="ui-ia">«Aquella casa tenía un pasillo que nadie medía igual dos veces…»</p></div>`,
+    archivo: `<div class="ui ui-video" data-ui><div class="ui-barra"><b>Autocast</b><span>Relato 07 · listo para publicar</span></div>
+      <div class="vfila"><div class="vfotograma"><small>Relato 07</small><p><b>Aquella casa</b> tenía un pasillo…</p><i></i></div>
+      <div class="vdestinos"><span class="ig">Instagram · Reel</span><span class="yt">YouTube · Short y vídeo</span><span class="az">Amazon · 2 libros y ebook</span></div></div></div>`,
     ventas: `<div class="ui ui-chat" data-ui><div class="ui-barra"><b>Ventas</b><span>WhatsApp · entrante</span></div>
       <p class="burbuja">Hola, ¿hacéis apps para restaurantes?</p><p class="burbuja yo">¡Hola! Sí. ¿Es para reservas, carta digital o pagos en mesa?</p>
       <div class="ui-fila"><span>Etiqueta IA</span><b>Hostelería · caliente</b><span>Seguimiento</span><b>mañana 10:00</b></div></div>`,
