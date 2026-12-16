@@ -642,71 +642,87 @@
       },
     },
 
-    /* ---------- El Archivo de Ozain: narración con voz sintética ---------- */
+    /* ---------- El Archivo de Ozain: del relato al Reel / Short / vídeo de YouTube con voz y subtítulos ---------- */
     archivo: {
-      pista: 'Elige una voz y pulsa reproducir. Toca la onda para saltar.',
+      pista: 'Previsualiza el vídeo, cambia de formato y publícalo en Instagram y YouTube.',
       pintar(c, x) {
         const TXT = 'Aquella casa tenía un pasillo que nadie medía igual dos veces. Por la mañana eran doce pasos; por la noche, a veces, trece. Mi abuela decía que la casa respiraba, y que solo había que aprender a esperar.';
-        const LINEAS = TXT.split(/(?<=[.;])\s+/).map(l => l.split(' '));
-        const N = LINEAS.flat().length, SEG = 0.42, BARRAS = 52;
-        let voz = 'Lucía', sonando = false, i = 0, turno = 0, vel = 1, sueno = 0;
-        const VELS = [1, 1.25, 1.5, 0.75], SUENO = ['Off', '15 min', 'Al acabar'];
-        const alturas = (v) => Array.from({ length: BARRAS }, (_, k) => Math.round((Math.abs(Math.sin(k * (v === 'Mateo' ? 0.53 : 0.71)) * 0.6 + Math.abs(Math.sin(k * 1.9)) * 0.4)) * 78 + 18));
-        const reloj = (s0) => { const s = s0 / vel; return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`; };
-        const ICO = { play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>', pausa: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>' };
-        let k = 0;
-        c.innerHTML = `<div class="ui ac d-audio">
-          <div class="ac-fuente"><i aria-hidden="true"></i><small>Reproduciendo · El Archivo de Ozain</small></div>
-          <div class="ac-cab"><div class="ac-arte" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-              <rect width="100" height="100" fill="#3a2417"/><rect width="100" height="58" fill="#4d2f1d"/><rect width="100" height="30" fill="#5c3822"/>
-              <circle cx="73" cy="24" r="17" fill="#f6e7c8" fill-opacity=".1"/><circle cx="73" cy="24" r="8.5" fill="#f6e7c8"/><circle cx="76.5" cy="21.5" r="7.5" fill="#5c3822"/>
-              <g fill="#f6e7c8"><circle cx="14" cy="14" r=".8"/><circle cx="30" cy="9" r=".6"/><circle cx="48" cy="18" r=".7"/><circle cx="88" cy="44" r=".6"/><circle cx="22" cy="34" r=".5"/><circle cx="58" cy="6" r=".5"/></g>
-              <path d="M0 74C18 64 34 66 50 70S82 62 100 66V100H0Z" fill="#2a190f"/>
-              <path d="M30 58l20-17 20 17v28H30z" fill="#150c07"/><rect x="58" y="42" width="5" height="10" fill="#150c07"/><path d="M26 59l24-21 24 21" fill="none" stroke="#150c07" stroke-width="2.5"/>
-              <rect class="ac-ventana" x="36" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect class="ac-ventana v2" x="56" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect x="46" y="72" width="8" height="14" rx="1" fill="#2a190f"/>
-              <path d="M0 86C30 80 70 80 100 86V100H0Z" fill="#1c110a"/></svg><span><small>Relato</small><b>07</b></span></div>
-            <div class="ac-info"><b>La casa que respiraba</b><small class="d-est">Autocast · en pausa</small>
-              <div class="ac-voces" role="group" aria-label="Voz"><button type="button" class="sel" aria-pressed="true" data-v="Lucía"><i>L</i>Lucía</button><button type="button" aria-pressed="false" data-v="Mateo"><i>M</i>Mateo</button></div></div></div>
-          <div class="ac-letra" aria-live="off"><div class="ac-rollo">${LINEAS.map(l => `<p>${l.map(p => `<span data-k="${k++}">${p}</span>`).join(' ')}</p>`).join('')}</div></div>
-          <div class="ac-onda" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
-          <div class="ac-tiempos"><em class="ac-t">0:00</em><em class="ac-r">−${reloj(N * SEG)}</em></div>
-          <div class="ac-mandos"><button type="button" class="ac-salto" data-s="-1" aria-label="Retroceder 15 segundos">15</button><button type="button" class="ac-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.play}</svg></button><button type="button" class="ac-salto" data-s="1" aria-label="Avanzar 30 segundos">30</button></div>
-          <div class="ac-extras"><button type="button" class="ac-vel" aria-label="Velocidad de lectura">1×</button><button type="button" class="ac-sueno" aria-label="Temporizador de sueño"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Off</span></button><button type="button" class="ac-fav" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><span class="ac-sig"><small>Después</small>El faro de los martes</span></div></div>`;
-        const onda = c.querySelector('.ac-onda'), rollo = c.querySelector('.ac-rollo'), est = c.querySelector('.d-est'), play = c.querySelector('.ac-play');
-        const palabras = [...rollo.querySelectorAll('span')], parrafos = [...rollo.querySelectorAll('p')];
-        const pintaOnda = () => { onda.innerHTML = alturas(voz).map(h => `<i style="--h:${h}%"></i>`).join(''); };
+        const LINEAS = TXT.split(/(?<=[.;,])\s+/).map(l => l.split(' '));
+        const N = LINEAS.flat().length, SEG = 0.42;
+        let voz = 'Lucía', fmt = 'reel', sonando = false, i = 0, turno = 0, pub = 0, publicados = 18;
+        const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+        const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" aria-hidden="true"${extra}>${d}</svg>`;
+        const IG = svg('<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/>');
+        const YT = svg('<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#111"/>');
+        const PLAY = '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>', PAUSA = '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>';
+        const ESCENA = `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="100" height="100" fill="#3a2417"/><rect width="100" height="58" fill="#4d2f1d"/><rect width="100" height="30" fill="#5c3822"/>
+          <circle cx="73" cy="24" r="17" fill="#f6e7c8" fill-opacity=".1"/><circle cx="73" cy="24" r="8.5" fill="#f6e7c8"/><circle cx="76.5" cy="21.5" r="7.5" fill="#5c3822"/>
+          <g fill="#f6e7c8"><circle cx="14" cy="14" r=".8"/><circle cx="30" cy="9" r=".6"/><circle cx="48" cy="18" r=".7"/><circle cx="88" cy="44" r=".6"/><circle cx="22" cy="34" r=".5"/><circle cx="58" cy="6" r=".5"/></g>
+          <path d="M0 74C18 64 34 66 50 70S82 62 100 66V100H0Z" fill="#2a190f"/>
+          <path d="M30 58l20-17 20 17v28H30z" fill="#150c07"/><rect x="58" y="42" width="5" height="10" fill="#150c07"/><path d="M26 59l24-21 24 21" fill="none" stroke="#150c07" stroke-width="2.5"/>
+          <rect class="ac-ventana" x="36" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect class="ac-ventana v2" x="56" y="62" width="8" height="8" rx=".8" fill="#ffc46b"/><rect x="46" y="72" width="8" height="14" rx="1" fill="#2a190f"/>
+          <path d="M0 86C30 80 70 80 100 86V100H0Z" fill="#1c110a"/></svg>`;
+        c.innerHTML = `<div class="ui ac">
+          <div class="ui-barra"><b>Autocast</b><span>El Archivo de Ozain · estudio</span></div>
+          <div class="ac-formato" role="group" aria-label="Formato"><button type="button" data-f="reel" class="sel" aria-pressed="true">${IG}Reel · Short</button><button type="button" data-f="yt" aria-pressed="false">${YT}YouTube</button></div>
+          <div class="ac-visor"><div class="ac-fondo">${ESCENA}</div>
+            <div class="ac-video reel" role="button" tabindex="0" aria-label="Reproducir vista previa">
+              <div class="ac-escena">${ESCENA}</div>
+              <div class="ac-cab-v"><small>Relato 07</small><b>La casa que respiraba</b></div>
+              <p class="ac-sub" aria-live="off"></p>
+              <div class="ac-social" aria-hidden="true"><span>${svg('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>')}<em class="d-likes">0</em></span><span>${svg('<path d="M4 5h16v11H9l-5 4z" fill="currentColor"/>')}<em class="d-com">0</em></span><span>${svg('<path d="M4 12l16-8-6 16-3-6z" fill="currentColor"/>')}</span></div>
+              <span class="ac-cuenta">@elarchivodeozain</span>
+              <i class="ac-prog" aria-hidden="true"><i></i></i>
+              <span class="ac-play" aria-hidden="true">${svg(PLAY, ' fill="currentColor"')}</span>
+            </div></div>
+          <div class="ac-fila"><div class="ac-voces" role="group" aria-label="Voz"><button type="button" class="sel" aria-pressed="true" data-v="Lucía"><i>L</i>Lucía</button><button type="button" aria-pressed="false" data-v="Mateo"><i>M</i>Mateo</button></div><span class="ac-dur">0:00 / ${reloj(N * SEG)}</span></div>
+          <button type="button" class="ac-publicar"><span>Publicar en Instagram y YouTube</span></button>
+          <div class="ac-stats"><div><small>${IG}Instagram</small><b class="d-ig">12,4 mil</b><em class="e-ig">seguidores</em></div><div><small>${YT}YouTube</small><b class="d-yt">3.120</b><em class="e-yt">suscriptores</em></div><div><small>Relatos</small><b class="d-rel">18/72</b><em>publicados</em></div></div></div>`;
+        const video = c.querySelector('.ac-video'), sub = c.querySelector('.ac-sub'), prog = c.querySelector('.ac-prog i'), playI = c.querySelector('.ac-play'), pubB = c.querySelector('.ac-publicar');
         function pinta() {
-          palabras.forEach((w, n) => w.classList.toggle('leida', n < i));
-          let acum = 0, actual = 0;
-          LINEAS.forEach((l, n) => { if (i > acum) actual = n; acum += l.length; });
-          parrafos.forEach((p, n) => { p.classList.toggle('actual', n === actual); p.classList.toggle('pasada', n < actual); });
-          rollo.style.transform = `translateY(${-parrafos[actual].offsetTop}px)`;
-          const f = i / N, ya = Math.round(f * BARRAS);
-          [...onda.children].forEach((b, n) => b.classList.toggle('ya', n < ya));
-          onda.setAttribute('aria-valuenow', String(Math.round(f * 100)));
-          c.querySelector('.ac-t').textContent = reloj(i * SEG); c.querySelector('.ac-r').textContent = '−' + reloj((N - i) * SEG);
+          let acum = 0, n = 0;
+          for (; n < LINEAS.length - 1; n++) { if (i < acum + LINEAS[n].length) break; acum += LINEAS[n].length; }
+          sub.innerHTML = LINEAS[n].map((p, k) => `<span class="${acum + k < i - 1 ? 'leida' : acum + k === i - 1 ? 'ahora' : ''}">${p}</span>`).join(' ');
+          prog.style.width = (i / N * 100) + '%';
+          c.querySelector('.ac-dur').textContent = `${reloj(i * SEG)} / ${reloj(N * SEG)}`;
         }
-        const estado = () => { est.textContent = sonando ? `Autocast · narra ${voz}` : (i >= N ? 'Autocast · terminado' : 'Autocast · en pausa'); c.querySelector('.ac').classList.toggle('sonando', sonando); play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${sonando ? ICO.pausa : ICO.play}</svg>`; play.setAttribute('aria-label', sonando ? 'Pausa' : 'Reproducir'); };
+        const estado = () => { c.querySelector('.ac').classList.toggle('sonando', sonando); playI.innerHTML = svg(sonando ? PAUSA : PLAY, ' fill="currentColor"'); video.setAttribute('aria-label', sonando ? 'Pausar vista previa' : 'Reproducir vista previa'); };
         async function reproducir() {
           const mio = ++turno;
           if (i >= N) i = 0;
-          while (sonando && mio === turno && i < N) { i++; pinta(); await espera((voz === 'Mateo' ? 260 : 210) / vel); if (!x.vivo()) return; }
-          if (mio === turno && i >= N) { sonando = false; estado(); x.pista('Texto, voz y montaje generados por IA y revisados a mano.'); x.hecho(); }
+          while (sonando && mio === turno && i < N) { i++; pinta(); await espera(voz === 'Mateo' ? 260 : 210); if (!x.vivo()) return; }
+          if (mio === turno && i >= N) { sonando = false; estado(); x.pista('Guion, voz, subtítulos y montaje generados por IA y revisados a mano.'); x.hecho(); }
         }
-        play.addEventListener('click', () => { sonando = !sonando; estado(); if (sonando) reproducir(); });
+        const alterna = () => { sonando = !sonando; estado(); if (sonando) reproducir(); };
+        video.addEventListener('click', alterna);
+        video.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); alterna(); } });
+        c.querySelector('.ac-formato').addEventListener('click', (e) => {
+          const b = e.target.closest('[data-f]'); if (!b) return; fmt = b.dataset.f;
+          c.querySelectorAll('.ac-formato button').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+          video.classList.toggle('reel', fmt === 'reel'); video.classList.toggle('yt', fmt === 'yt');
+        });
         c.querySelector('.ac-voces').addEventListener('click', (e) => {
           const b = e.target.closest('button'); if (!b) return; voz = b.dataset.v;
           c.querySelectorAll('.ac-voces button').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-          c.querySelector('.ac').classList.toggle('grave', voz === 'Mateo'); pintaOnda(); pinta(); estado();
+          c.querySelector('.ac').classList.toggle('grave', voz === 'Mateo');
         });
-        c.querySelector('.ac-vel').addEventListener('click', (e) => { vel = VELS[(VELS.indexOf(vel) + 1) % VELS.length]; e.currentTarget.textContent = String(vel).replace('.', ',') + '×'; e.currentTarget.classList.toggle('on', vel !== 1); pinta(); });
-        c.querySelector('.ac-sueno').addEventListener('click', (e) => { sueno = (sueno + 1) % SUENO.length; e.currentTarget.querySelector('span').textContent = SUENO[sueno]; e.currentTarget.classList.toggle('on', sueno > 0); });
-        c.querySelector('.ac-fav').addEventListener('click', (e) => { const b = e.currentTarget, on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); b.classList.remove('pop'); void b.offsetWidth; b.classList.toggle('pop', on); });
-        const salta = (n) => { i = Math.max(0, Math.min(N, n)); pinta(); if (i >= N && sonando) { sonando = false; estado(); x.hecho(); } };
-        onda.addEventListener('pointerdown', (e) => { const r = onda.getBoundingClientRect(); salta(Math.round((e.clientX - r.left) / r.width * N)); });
-        onda.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') salta(i + 3); else if (e.key === 'ArrowLeft') salta(i - 3); });
-        c.querySelectorAll('.ac-salto').forEach(b => b.addEventListener('click', () => salta(i + (b.dataset.s === '1' ? 30 : -15) / SEG / 3)));
-        pintaOnda(); pinta();
+        const texto = (t) => { pubB.querySelector('span').textContent = t; };
+        pubB.addEventListener('click', async () => {
+          if (pubB.classList.contains('hecho')) return;
+          if (pubB.classList.contains('va')) { pub++; pubB.classList.remove('va'); pubB.style.setProperty('--p', 0); texto('Publicación cancelada · vuelve a intentarlo'); return; }
+          const mio = ++pub; pubB.classList.add('va');
+          const pasos = [[`Renderizando ${fmt === 'reel' ? '1080×1920' : '1920×1080'} con voz de ${voz}…`, 35], ['Subiendo a Instagram…', 68], ['Subiendo a YouTube…', 100]];
+          for (const [t, p] of pasos) { texto(t + '  · toca para cancelar'); pubB.style.setProperty('--p', p); await espera(900); if (mio !== pub || !x.vivo()) return; }
+          pubB.classList.remove('va'); pubB.classList.add('hecho'); texto('Publicado en Instagram y YouTube ✓');
+          publicados++; c.querySelector('.d-rel').textContent = `${publicados}/72`;
+          c.querySelector('.e-ig').textContent = 'vistas del Reel'; c.querySelector('.e-yt').textContent = fmt === 'yt' ? 'vistas del vídeo' : 'vistas del Short';
+          contar(c.querySelector('.d-ig'), 0, 1248, miles); contar(c.querySelector('.d-yt'), 0, 862, miles);
+          contar(c.querySelector('.d-likes'), 0, 214, miles); contar(c.querySelector('.d-com'), 0, 31, miles);
+          c.querySelector('.ac-stats').classList.add('vivo');
+          x.pista('Cada relato sale en Reel, Short y vídeo largo desde el mismo guion.'); x.hecho();
+        });
+        pinta();
       },
     },
 
