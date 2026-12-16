@@ -535,9 +535,14 @@
   .abierto .app-hex { animation: brotar .7s cubic-bezier(.3, .7, .15, 1) backwards; animation-delay: calc(var(--i) * 55ms + .12s); }
   @keyframes brotar { from { opacity: 0; transform: scale(.3) rotate(-60deg); } 70% { opacity: 1; } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .panal-lista { transition: none; } .abierto .app-hex { animation: none; } .panal-btn i { transition: none; } }
-  html[data-tema="claro"] .panal-btn { color: #9c7412; background: rgba(255, 255, 255, .6); }
-  html[data-tema="claro"] .app-dentro { background: linear-gradient(160deg, rgba(255, 255, 255, .95), rgba(246, 241, 230, .96) 60%, rgba(255, 255, 255, .92)); }
-  html[data-tema="claro"] .app-e { color: #4a5468; }
+  html[data-tema="claro"] .panal-btn { color: #7a5a0c; background: rgba(156, 116, 18, .08); box-shadow: inset 0 0 0 1.5px rgba(156, 116, 18, .6); }
+  html[data-tema="claro"] .panal-btn:hover { background: rgba(156, 116, 18, .16); box-shadow: inset 0 0 0 1.5px rgba(156, 116, 18, .9); }
+  html[data-tema="claro"] .app-hex { background: color-mix(in srgb, var(--c) 62%, #2b2006); }
+  html[data-tema="claro"] .app-dentro { inset: 3px; background: linear-gradient(160deg, color-mix(in srgb, var(--c) 16%, #efe7d6), color-mix(in srgb, var(--c) 10%, #e4d8c0)); }
+  html[data-tema="claro"] .app-dentro::before { opacity: .1; }
+  html[data-tema="claro"] .app-n { color: #121a2b; }
+  html[data-tema="claro"] .app-e { color: color-mix(in srgb, var(--c) 38%, #1b1306); font-weight: 700; }
+  html[data-tema="claro"] .app-hex:hover, html[data-tema="claro"] .app-hex:focus-visible { filter: brightness(.96) saturate(1.15); }
 
   @media (max-width: 760px) {
     .nosotros { padding: 100px var(--margen) 90px; }
@@ -843,8 +848,8 @@
   @media (max-width: 760px) { .tema-btn { width: 58px; height: 30px; padding: 0 6px; } .tema-btn::before { width: 24px; height: 24px; } html[data-tema="claro"] .tema-btn::before { transform: translateX(28px); } .tema-btn svg { width: 15px; height: 15px; } }
 
   html[data-tema="claro"] { color-scheme: light;
-    --fondo: #f6f1e6; --fondo-2: #efe7d6; --fondo-3: #e7dcc6; --tinta: #121a2b; --tinta-2: #4a5468; --oro: #b8901c; --oro-claro: #d1a830;
-    --vidrio: rgba(255, 255, 255, .62); --vidrio-2: rgba(255, 255, 255, .82); --filo: rgba(160, 120, 20, .22); --filo-luz: rgba(255, 255, 255, .95); }
+    --fondo: #ebe3d1; --fondo-2: #e3d8c1; --fondo-3: #d9ccb1; --tinta: #121a2b; --tinta-2: #343d50; --oro: #b8901c; --oro-claro: #d1a830;
+    --vidrio: rgba(255, 252, 244, .55); --vidrio-2: rgba(255, 252, 244, .72); --filo: rgba(140, 100, 15, .45); --filo-luz: rgba(255, 255, 255, .95); }
   html[data-tema="claro"] body { background: var(--fondo); color: var(--tinta); }
   /* Portada: marfil con el panal, sin el vídeo oscuro */
   html[data-tema="claro"] .colmena > .fondo-vid, html[data-tema="claro"] .colmena::before { display: none; }
@@ -854,11 +859,11 @@
   html[data-tema="claro"] .anio { color: rgba(156, 116, 18, .5) !important; }
   /* Cristal blanco esmerilado con canto dorado */
   html[data-tema="claro"] .portada, html[data-tema="claro"] .hueco-cristal, html[data-tema="claro"] .salto, html[data-tema="claro"] .franja-in, html[data-tema="claro"] .pie-llamada, html[data-tema="claro"] .cab nav, html[data-tema="claro"] .muelle, html[data-tema="claro"] .ficha-cab, html[data-tema="claro"] .ficha-resto {
-    background: linear-gradient(160deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .62) 55%, rgba(255, 250, 235, .75)) !important;
-    box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .2), inset 0 1px 0 #fff, 0 18px 44px rgba(70, 50, 10, .10) !important; }
+    background: linear-gradient(160deg, rgba(252, 248, 238, .82), rgba(246, 239, 224, .7) 55%, rgba(244, 235, 214, .78)) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(140, 100, 15, .42), inset 0 1px 0 rgba(255, 255, 255, .7), 0 18px 44px rgba(70, 50, 10, .16) !important; }
   html[data-tema="claro"] .franja:hover .franja-in { background: linear-gradient(160deg, #fff, rgba(255, 248, 225, .85)) !important; box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .35), 0 24px 60px rgba(70, 50, 10, .14), 0 0 40px rgba(232, 196, 74, .18) !important; }
   html[data-tema="claro"] .hueco-cristal::after, html[data-tema="claro"] .salto::after { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .3), transparent); }
-  html[data-tema="claro"] .valor, html[data-tema="claro"] .eq-btn, html[data-tema="claro"] .ficha-puntos li { background: rgba(255, 255, 255, .6); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .16), 0 8px 22px rgba(70, 50, 10, .06); }
+  html[data-tema="claro"] .valor, html[data-tema="claro"] .eq-btn, html[data-tema="claro"] .ficha-puntos li { background: rgba(252, 248, 238, .6); box-shadow: inset 0 0 0 1px rgba(140, 100, 15, .32), 0 8px 22px rgba(70, 50, 10, .08); }
   html[data-tema="claro"] .valor::before { background: radial-gradient(circle, rgba(232, 196, 74, .22), transparent 65%); }
   html[data-tema="claro"] .usan button { background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .18); }
   html[data-tema="claro"] .pend, html[data-tema="claro"] .paso { background: rgba(232, 196, 74, .14); box-shadow: inset 0 0 0 1px rgba(160, 120, 20, .35); }
@@ -1510,7 +1515,7 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
   const b = document.getElementById('temaBtn'); if (!b) return;
   const pinta = () => { const claro = document.documentElement.dataset.tema === 'claro';
     b.setAttribute('aria-pressed', claro); b.setAttribute('aria-label', claro ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro');
-    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = claro ? '#f6f1e6' : '#050a14'; };
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = claro ? '#ebe3d1' : '#050a14'; };
   b.onclick = () => { const claro = document.documentElement.dataset.tema !== 'claro';
     if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
     try { localStorage.setItem('fz-tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
@@ -1542,11 +1547,11 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
     const f = g.createLinearGradient(0, y - r, 0, y + r);
     const claro = document.documentElement.dataset.tema === 'claro';
     if (encendida) { g.shadowColor = claro ? 'rgba(220, 175, 50, .8)' : 'rgba(232, 196, 74, .9)'; g.shadowBlur = 22; f.addColorStop(0, 'rgba(255, 236, 170, .30)'); f.addColorStop(.5, 'rgba(232, 196, 74, .14)'); f.addColorStop(1, 'rgba(120, 85, 10, .22)'); }
-    else if (claro) { f.addColorStop(0, 'rgba(255, 255, 255, .35)'); f.addColorStop(.55, 'rgba(255, 255, 255, .1)'); f.addColorStop(1, 'rgba(160, 120, 20, .035)'); }
+    else if (claro) { f.addColorStop(0, 'rgba(255, 255, 255, .16)'); f.addColorStop(.55, 'rgba(255, 255, 255, .04)'); f.addColorStop(1, 'rgba(160, 120, 20, .035)'); }
     else { f.addColorStop(0, 'rgba(255, 255, 255, .035)'); f.addColorStop(.55, 'rgba(255, 255, 255, .008)'); f.addColorStop(1, 'rgba(0, 0, 0, .28)'); }
     g.fillStyle = f; g.fill(); g.shadowBlur = 0;
     const b = g.createLinearGradient(x - r, y - r, x + r, y + r);
-    if (claro && !encendida) { b.addColorStop(0, 'rgba(255, 255, 255, .7)'); b.addColorStop(.5, 'rgba(184, 144, 28, .07)'); b.addColorStop(1, 'rgba(150, 110, 20, .16)'); }
+    if (claro && !encendida) { b.addColorStop(0, 'rgba(255, 255, 255, .4)'); b.addColorStop(.5, 'rgba(184, 144, 28, .07)'); b.addColorStop(1, 'rgba(150, 110, 20, .16)'); }
     else { b.addColorStop(0, encendida ? 'rgba(255, 240, 190, .95)' : 'rgba(255, 230, 160, .16)'); b.addColorStop(.5, encendida ? 'rgba(232, 196, 74, .55)' : 'rgba(232, 196, 74, .05)'); b.addColorStop(1, encendida ? 'rgba(150, 110, 20, .8)' : 'rgba(0, 0, 0, .35)'); }
     g.lineWidth = encendida ? 1.4 : 1; g.strokeStyle = b; g.stroke();
     return { c, w, h };
