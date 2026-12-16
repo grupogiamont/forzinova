@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de cookies · Forzinova</title>
+<meta name="description" content="forzinova.com no usa cookies. Solo guarda en tu navegador tu preferencia de tema y si ya viste la intro. Aquí te explicamos qué es cada cosa y cómo borrarlo.">
+<link rel="canonical" href="https://forzinova.com/cookies/">
+<meta name="theme-color" content="#050A14">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+<link rel="stylesheet" href="/fuentes/fuentes.css">
+<link rel="stylesheet" href="/legal.css?v=1">
+<script>try { if (localStorage.getItem('fz-tema') === 'claro') document.documentElement.dataset.tema = 'claro'; } catch (e) {}</script>
+</head>
+<body>
+<header class="cab">
+  <a class="marca" href="/"><img src="/favicon.svg?v=2" alt="" width="28" height="28">FORZINOVA</a>
+  <a class="volver" href="/">Volver al panal</a>
+</header>
+
+<main>
+  <h1>Política de <em>cookies</em>.</h1>
+  <p class="fecha">Última actualización: 16 de diciembre de 2026</p>
+
+  <div class="resumen">
+    <p><strong>En pocas palabras:</strong> forzinova.com <strong>no usa cookies</strong>. Solo guarda en tu propio navegador dos datos para que la web funcione como tú eliges: el tema claro u oscuro, y si ya viste la intro. Ninguno sirve para seguirte ni sale de tu dispositivo. Por eso no te mostramos un aviso pidiendo consentimiento: no hay nada que consentir.</p>
+  </div>
+
+  <h2 id="que-son">1. Qué son las cookies y tecnologías similares</h2>
+  <p>Las cookies son pequeños archivos que una web guarda en tu navegador. Hay tecnologías parecidas, como el almacenamiento local (<em>localStorage</em>) y el de sesión (<em>sessionStorage</em>), que también guardan información en tu dispositivo. Las normas europeas y estadounidenses las tratan igual, así que aquí te explicamos todas.</p>
+
+  <h2 id="usamos">2. Qué guardamos en tu navegador</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Duración</th></tr></thead>
+      <tbody>
+        <tr><td><code>fz-tema</code></td><td>Almacenamiento local, propio</td><td>Recordar si elegiste el tema claro u oscuro.</td><td>Hasta que lo borres</td></tr>
+        <tr><td><code>fz-c</code></td><td>Almacenamiento de sesión, propio</td><td>No repetir la intro de vídeo en cada página de la misma visita.</td><td>Se borra al cerrar la pestaña</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Ambos los crea forzinova.com, no se envían a ningún servidor y no contienen datos personales.</p>
+
+  <h2 id="consentimiento">3. Por qué no te pedimos consentimiento</h2>
+  <p>La Directiva europea sobre privacidad electrónica (art. 5.3) y, en España, la Ley de Servicios de la Sociedad de la Información (art. 22.2) eximen de consentimiento el almacenamiento <strong>estrictamente necesario para prestar un servicio que el usuario ha solicitado</strong>. Recordar el tema que elegiste o no repetir una intro que ya viste encaja en esa excepción.</p>
+  <p>Si algún día añadimos analítica, publicidad u otra herramienta que necesite tu permiso, no la activaremos hasta que nos lo des, y podrás cambiar de opinión cuando quieras.</p>
+
+  <h2 id="terceros">4. Contenido de terceros</h2>
+  <p>Al navegar por forzinova.com no se carga nada de terceros: las tipografías, imágenes y vídeos se sirven desde nuestro propio dominio.</p>
+  <ul>
+    <li><strong>Demos de ShercoIT y Scan2Tips:</strong> si pulsas «Ver app» en esos proyectos, se carga su web real dentro de la demo. Esas webs se sirven a través de Cloudflare, que puede usar cookies técnicas de seguridad, como <code>__cf_bm</code> para distinguir personas de programas automáticos. No se cargan si no pulsas.</li>
+    <li><strong>Área privada <code>/proyectos/</code>:</strong> usa Cloudflare Turnstile para comprobar que eres una persona.</li>
+    <li><strong>Enlaces a redes sociales:</strong> los enlaces del pie a Instagram y otras redes son simples enlaces. No cargan nada hasta que haces clic y sales a esa red.</li>
+  </ul>
+
+  <h2 id="eeuu">5. Si estás en Estados Unidos</h2>
+  <p>No usamos cookies ni otras tecnologías para vender o compartir tu información ni para publicidad personalizada. Si tu navegador envía la señal Global Privacy Control, la respetamos, aunque no hay ningún seguimiento que desactivar.</p>
+
+  <h2 id="borrar">6. Cómo borrarlo</h2>
+  <p>Puedes borrar lo que forzinova.com guarda en este navegador con este botón:</p>
+  <p><button class="boton" type="button" id="borrar">Borrar mis preferencias</button><span class="aviso-ok" id="borrado" role="status"></span></p>
+  <p>También puedes hacerlo desde los ajustes de tu navegador, en la sección de datos de sitios o privacidad, o navegar en modo privado para que no se guarde nada al cerrar.</p>
+
+  <h2 id="mas">7. Más información</h2>
+  <p>Para saber cómo tratamos los datos personales, consulta nuestra <a href="/privacidad/">política de privacidad</a>. Si tienes cualquier duda, escríbenos a <a href="mailto:contacto@forzinova.com">contacto@forzinova.com</a>.</p>
+</main>
+
+<footer class="pie">
+  <span>© 2026 Forzinova</span>
+  <a href="/privacidad/">Privacidad</a>
+  <a href="/cookies/">Cookies</a>
+  <a href="mailto:contacto@forzinova.com">contacto@forzinova.com</a>
+</footer>
+<script>
+document.getElementById('borrar').onclick = () => {
+  try { localStorage.removeItem('fz-tema'); sessionStorage.removeItem('fz-c'); } catch (e) {}
+  delete document.documentElement.dataset.tema;
+  document.getElementById('borrado').textContent = 'Listo: no queda nada guardado.';
+};
+</script>
+</body>
+</html>
