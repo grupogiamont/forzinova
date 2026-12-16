@@ -101,7 +101,7 @@ function fragmento(id) {
     trismosim: `<div class="ui ui-carta" data-ui>
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5"/>${Array.from({length: 12}, (_, i) => { const a = i * Math.PI / 6; return `<line x1="${100 + 64 * Math.cos(a)}" y1="${100 + 64 * Math.sin(a)}" x2="${100 + 92 * Math.cos(a)}" y2="${100 + 92 * Math.sin(a)}" stroke="currentColor" stroke-width="1.5"/>`; }).join('')}<polyline points="60,70 140,82 112,150 60,70" fill="none" stroke="#ff9ecf" stroke-width="2"/></svg>
       <div><b>Carta natal</b><p>Sol en Leo · Luna en Piscis · Ascendente Escorpio</p><div class="movil-btn">Reservar consulta · 60 €</div></div></div>`,
-    archivo: `<div class="ui ui-video" data-ui><div class="ui-barra"><b>Autocast</b><span>Relato 07 · listo para publicar</span></div>
+    archivo: `<div class="ui ui-video" data-ui><div class="ui-barra"><b>Autocast</b><span>Relato 07 · listo para subir</span></div>
       <div class="vfila"><div class="vfotograma"><small>Relato 07</small><p><b>Aquella casa</b> tenía un pasillo…</p><i></i></div>
       <div class="vdestinos"><span class="ig">Instagram · Reel</span><span class="yt">YouTube · Short y vídeo</span><span class="az">Amazon · 2 libros y ebook</span></div></div></div>`,
     ventas: `<div class="ui ui-chat" data-ui><div class="ui-barra"><b>Ventas</b><span>WhatsApp · entrante</span></div>
