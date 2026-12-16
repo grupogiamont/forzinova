@@ -991,13 +991,14 @@
     .ficha-frag { box-shadow: none; }
     .ficha-frag::after { display: none; }
   }
-  @media (min-width: 1500px) { .ficha-frag { zoom: 1.5; } }
+  @media (min-width: 1500px) { .ficha-frag { zoom: 1.36; } }
   /* Botón «Ver app»: bajo la pantalla, dentro del hexágono */
-  .ver-app-caja { position: absolute; left: 0; right: 0; bottom: 15%; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
+  .ficha-ui { align-content: center; row-gap: 34px; }
+  .ver-app-caja { position: relative; display: flex; justify-content: center; z-index: 2; pointer-events: none; }
   .ver-app { pointer-events: auto; padding: 12px 22px 12px 16px; font-size: 15px; white-space: nowrap; }
   .ver-app i { width: 15px; height: 17.3px; clip-path: var(--hex); background: #1a1405; position: relative; flex: none; }
   .ver-app i::after { content: ''; position: absolute; left: 5.5px; top: 5.2px; border-left: 5.5px solid #f6dc80; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; }
-  @media (max-width: 760px) { .ver-app-caja { position: relative; bottom: auto; margin-top: 22px; } .ver-app { min-width: 210px; justify-content: center; } }
+  @media (max-width: 760px) { .ficha-ui { row-gap: 24px; } .ver-app { min-width: 210px; justify-content: center; } }
   :is(.ficha-frag, .demo-marco) .ui { --lado: color-mix(in srgb, var(--c) 30%, #04070e); border: 1.5px solid transparent;
     background: radial-gradient(120% 80% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .1), transparent 55%) padding-box, linear-gradient(165deg, rgba(34, 45, 70, .96), rgba(8, 12, 24, .97)) padding-box,
       linear-gradient(135deg, #fff6cf, color-mix(in srgb, var(--c) 65%, #9c7412) 28%, #2a2208 52%, color-mix(in srgb, var(--c) 55%, #f6dc80) 76%, #7a5a0c) border-box;
