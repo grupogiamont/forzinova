@@ -181,7 +181,7 @@
             <polygon class="d-tri" points="${sx},${sy} ${lx},${ly} ${ax},${ay}" fill="rgba(255,158,207,.12)" stroke="#ff9ecf" stroke-width="2"/>
             <circle cx="${sx}" cy="${sy}" r="7" fill="#f6dc80"/><circle cx="${lx}" cy="${ly}" r="6" fill="#dfe7f3"/><circle cx="${ax}" cy="${ay}" r="6" fill="#ff9ecf"/></svg>`;
         };
-        c.innerHTML = `<div class="ui ui-carta d-carta"><div class="d-rueda">${rueda(4, 11, 7)}</div>
+        c.innerHTML = `<div class="ui ui-carta d-carta"><div class="ui-barra"><b>Trismosim</b><span>Astrología · carta natal</span></div><div class="d-rueda">${rueda(4, 11, 7)}</div>
           <div><b>Carta natal</b><form class="d-nueva d-fecha"><input type="date" value="1990-08-12" min="1930-01-01" max="2025-12-31" aria-label="Fecha de nacimiento"><button type="submit">Calcular</button></form>
           <p class="d-res">Sol en Leo · Luna en Piscis · Ascendente Escorpio</p><p class="d-lectura d-tenue">Elige tu fecha y pulsa calcular.</p>
           <button type="button" class="movil-btn d-consulta">Reservar consulta · 60 €</button></div></div>`;
@@ -275,7 +275,7 @@
         c.innerHTML = `<div class="ui ui-nodos"><div class="ui-barra"><b>easylink</b><span>Cadena · bloque <span class="d-alt">18.204</span></span></div>
           <div class="bloques"></div>
           <div class="ui-fila"><span>Saldo</span><b class="d-saldo">1.250 EZL</b><span>KYC</span><b>verificado</b></div>
-          <div class="d-ops"><button type="button" class="d-accion" data-a="emitir">Emitir 100 EZL</button><button type="button" class="d-op" data-a="enviar">Enviar 25 EZL a Ana</button></div>
+          <div class="d-ops"><button type="button" class="d-accion" data-a="emitir">Emitir 100 EZL</button><button type="button" class="d-op" data-a="enviar">Enviar 25 a Ana</button></div>
           <p class="ui-ia" aria-live="polite">Cartera de prueba · red ficticia</p></div>`;
         const bloques = c.querySelector('.bloques'), ia = c.querySelector('.ui-ia');
         const lista = [[18201, '3 tx'], [18202, '5 tx'], [18203, '2 tx'], [18204, '4 tx']];
@@ -317,9 +317,7 @@
         const N = 34, PASO = 3;
         let mo = 0, ma = 1, co = 0, ocupado = false;
         const seg = (nombre, l, sel) => `<div class="p3-seg" role="group" aria-label="${nombre}" data-g="${nombre}">${l.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sel}">${o.n || o[0]}</button>`).join('')}</div>`;
-        c.innerHTML = `<div class="p3-iphone"><div class="p3-pantalla">
-            <div class="p3-estado"><span>9:41</span><i class="p3-isla"></i><span class="p3-iconos" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
-            <header class="p3-cab"><small>Pedido nuevo</small><h4>Print3D</h4></header>
+        c.innerHTML = `<header class="ios-cab"><small>Pedido nuevo</small><h4>Print3D</h4></header>
             <div class="p3-visor" aria-label="Vista 3D de la pieza">
               <div class="p3-escena"><div class="p3-inclina"><div class="p3-gira">
                 <div class="p3-cama"></div><div class="p3-pieza"></div>
@@ -330,9 +328,7 @@
             ${seg('Modelo', MOD, mo)}${seg('Material', MAT, ma)}
             <div class="p3-colores" role="group" aria-label="Color">${COL.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === co}" aria-label="${o[0]}" style="--col:${o[1]}"></button>`).join('')}<span class="p3-col-n">Lila</span></div>
             <dl class="p3-lista"><div><dt>Fabricante</dt><dd class="d-fab">Se asigna al pedir</dd></div><div><dt>Tiempo</dt><dd class="d-tiempo">2 h 10 min</dd></div></dl>
-            <button type="button" class="p3-pedir d-pedir">Pedir · <span class="d-precio">21,60 €</span></button>
-            <i class="p3-home"></i>
-          </div></div>`;
+            <button type="button" class="p3-pedir d-pedir">Pedir · <span class="d-precio">21,60 €</span></button>`;
         const pieza = c.querySelector('.p3-pieza'), est = c.querySelector('.d-est'), boq = c.querySelector('.p3-boquilla');
         const barra = c.querySelector('.p3-barra'), pedir = c.querySelector('.d-pedir'), visor = c.querySelector('.p3-visor');
         let capas = [];
@@ -585,7 +581,8 @@
       if (web) return;
       const mio = ++turno;
       enlace.hidden = true; pista.textContent = d.pista;
-      d.pintar(cuerpo, {
+      cuerpo.innerHTML = `<div class="ios"><div class="ios-pantalla"><div class="ios-estado"><span>9:41</span><i class="ios-isla"></i><span class="ios-iconos" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div><div class="ios-app"></div><i class="ios-home" aria-hidden="true"></i></div></div>`;
+      d.pintar(cuerpo.querySelector('.ios-app'), {
         pista: (t) => { if (mio === turno) pista.textContent = t; },
         hecho: () => { if (mio === turno && cta) enlace.hidden = false; },
         vivo: () => mio === turno && cuerpo.isConnected,
