@@ -523,6 +523,19 @@
   .pin-pais svg { width: 17px; height: 17px; flex: none; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
   html[data-tema="claro"] .pin-pais { color: #7a5a0c; background: rgba(156, 116, 18, .08); box-shadow: inset 0 0 0 1.5px rgba(156, 116, 18, .5); }
   html[data-tema="claro"] .pin-pais svg { filter: drop-shadow(0 1px 1.5px rgba(70, 50, 10, .3)); }
+  /* ---------- Por qué hexágonos ---------- */
+  .porque { position: relative; padding: 130px 0 120px; }
+  .porque h2 em { font-style: normal; color: var(--oro-claro); }
+  .razones { list-style: none; margin: 56px 0 0; padding: 0 var(--margen); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .razones li { position: relative; padding: 26px 24px 24px; border-radius: 22px; background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  .razones h3 { margin: 14px 0 8px; font-family: var(--display); font-size: clamp(19px, 1.6vw, 24px); }
+  .razones p { margin: 0; color: var(--tinta-2); line-height: 1.5; }
+  .razon-hex { display: grid; place-items: center; width: 40px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); font-family: var(--display); font-weight: 700; color: #241a03;
+    background: linear-gradient(160deg, #fbe9a8, var(--oro) 55%, #8f6f12); }
+  @media (max-width: 760px) { .porque { padding: 84px 0 70px; } .razones { grid-template-columns: 1fr; margin-top: 34px; gap: 14px; } }
+  html[data-tema="claro"] .razones li { box-shadow: inset 0 0 0 1.5px rgba(140, 100, 15, .42), 0 10px 30px rgba(80, 60, 20, .12); }
+  html[data-tema="claro"] .porque h2 em { color: #8a6410; }
+
   /* ---------- Hito 2026: desplegable con el panal de todas las aplicaciones ---------- */
   .panal-btn { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 10px; border: 0; border-radius: 999px; cursor: pointer;
     font-family: var(--display); font-size: 15px; font-weight: 600; line-height: 1; color: #f1d77a;
@@ -967,6 +980,18 @@
       <div class="piezas" id="piezas"></div>
       <a class="btn" id="enviar" href="mailto:contacto@forzinova.com">Enviar mi colmena</a>
     </div>
+  </section>
+
+  <section class="porque" id="porque" aria-labelledby="tPorque">
+    <div class="cap-cab" data-entra>
+      <h2 id="tPorque" data-dos>¿Por qué<br><em>hexágonos</em>?</h2>
+      <p>Las abejas no lo eligieron por estética: es la forma que guarda más con menos material. Nosotros construimos software con la misma lógica.</p>
+    </div>
+    <ul class="razones" data-entra>
+      <li><span class="razon-hex" aria-hidden="true">1</span><h3>Sin huecos</h3><p>Los hexágonos encajan sin dejar espacios y con el menor borde posible. Menos código de relleno, más producto útil.</p></li>
+      <li><span class="razon-hex" aria-hidden="true">2</span><h3>Seis vecinos</h3><p>Cada celda toca a otras seis. IA, pagos, apps y nube se conectan entre sí sin parches ni adaptadores.</p></li>
+      <li><span class="razon-hex" aria-hidden="true">3</span><h3>Crece celda a celda</h3><p>Una colmena se amplía sin derribar lo que ya funciona. Tu proyecto empieza pequeño y suma piezas cuando las necesita.</p></li>
+    </ul>
   </section>
 
   <section class="capacidades" id="capacidades">
