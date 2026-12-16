@@ -126,7 +126,7 @@ function fragmento(id) {
       <div class="interruptores"><span class="on">Salón</span><span>Cocina</span><span class="on">Terraza</span><span>Alarma</span></div>
       <p class="ui-ia">Rutina «Salgo de casa»: apagar luces, bajar persianas, armar alarma.</p></div>`,
     nube: `<div class="ui ui-nodos" data-ui><div class="ui-barra"><b>Clúster</b><span>3 nodos · en línea</span></div>
-      ${['pve', 'pve2', 'pve3'].map((n, i) => `<div class="nodo"><b>${n}</b><span class="carga" style="--c:${[38, 61, 24][i]}%"></span><em>${[38, 61, 24][i]} %</em></div>`).join('')}
+      ${['nodo-a', 'nodo-b', 'nodo-c'].map((n, i) => `<div class="nodo"><b>${n}</b><span class="carga" style="--c:${[38, 61, 24][i]}%"></span><em>${[38, 61, 24][i]} %</em></div>`).join('')}
       <p class="ui-ia">Copia de las 03:00 verificada · último despliegue hace 12 min</p></div>`,
   };
   return f[id] || '';

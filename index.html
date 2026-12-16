@@ -19,8 +19,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="comun.css?v=5">
-<link rel="stylesheet" href="demos.css?v=5">
+<link rel="stylesheet" href="comun.css?v=6">
+<link rel="stylesheet" href="demos.css?v=6">
 <link rel="stylesheet" href="historia-cine.css">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
@@ -1006,14 +1006,15 @@
       1px 1.5px 0 var(--lado), 2px 3px 0 var(--lado), 3px 4.5px 0 var(--lado), 4px 6px 0 var(--lado), 5px 7.5px 0 var(--lado), 6px 9px 0 var(--lado), 7px 10.5px 0 #02040a,
       26px 44px 70px rgba(0, 0, 0, .65), 0 0 70px color-mix(in srgb, var(--c) 24%, transparent); }
   /* Teclas apagadas */
-  :is(.ficha-frag, .demo-marco) :is(.interruptores span, .propinas > *, .plano i, .plano button, .d-otra button, .d-chips button, .burbuja) {
+  :is(.ficha-frag, .demo-marco) :is(.interruptores span, .interruptores button, .propinas > *, .plano i, .plano button, .d-otra button, .d-chips button, .d-op, .burbuja) {
     background: linear-gradient(180deg, #27385a, #121b31); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -2px 3px rgba(0, 0, 0, .35), 0 3px 0 #060a13, 0 7px 10px rgba(0, 0, 0, .35); }
   :is(.ficha-frag, .demo-marco) .burbuja.yo { background: linear-gradient(180deg, #2a8a7b, #175a50); }
   /* Teclas encendidas: gema del color de la tecla (--k) */
-  :is(.ficha-frag, .demo-marco) :where(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) { --k: #9ae66e; }
+  :is(.ficha-frag, .demo-marco) :where(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button, .d-op.sel, .d-accion) { --k: #9ae66e; }
+  :is(.ficha-frag, .demo-marco) :is(.d-op.sel, .d-accion) { --k: var(--c); }
   :is(.ficha-frag, .demo-marco) .propinas .sel { --k: #7cf29a; } :is(.ficha-frag, .demo-marco) .plano .ocupada, :is(.ficha-frag, .demo-marco) .d-cobrar { --k: #5ee1ff; } :is(.ficha-frag, .demo-marco) .plano .pide { --k: #ffb35c; }
   :is(.ficha-frag, .demo-marco) .movil-btn { --k: #f1f3f8; } :is(.ficha-frag, .demo-marco) .d-nueva button { --k: var(--c); }
-  :is(.ficha-frag, .demo-marco) :is(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) {
+  :is(.ficha-frag, .demo-marco) :is(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button, .d-op.sel, .d-accion) {
     background: var(--faceta), linear-gradient(180deg, color-mix(in srgb, var(--k) 55%, #fff), var(--k) 46%, color-mix(in srgb, var(--k) 70%, #000));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(0, 0, 0, .25), 0 3px 0 color-mix(in srgb, var(--k) 42%, #000), 0 8px 14px rgba(0, 0, 0, .4), 0 0 20px color-mix(in srgb, var(--k) 42%, transparent); }
   :is(.ficha-frag, .demo-marco) .demo button:not(:disabled):active { transform: translateY(2px); filter: brightness(.94); }
@@ -1183,8 +1184,8 @@
   <div class="ficha-velo" id="fichaVelo" aria-hidden="true"></div>
 </div>
 
-<script src="comun.js?v=5"></script>
-<script src="demos.js?v=5"></script>
+<script src="comun.js?v=6"></script>
+<script src="demos.js?v=6"></script>
 <script src="historia-cine.js"></script>
 <script src="intro-sonido.js"></script>
 <script>
