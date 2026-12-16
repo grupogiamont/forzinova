@@ -95,3 +95,7 @@ html.cine-tapa body > :not(.hc) { visibility: hidden !important; animation-play-
 @media (prefers-reduced-transparency: reduce) {
   .hc-sub, .hc-btn, .hc-otra, .hc-ver { -webkit-backdrop-filter: none; backdrop-filter: none; background: #0c1526; }
 }
+
+/* Tema claro: el botón «Ver la historia» con contraste suficiente */
+html[data-tema="claro"] .hc-ver { color: #5e4405; background: rgba(255, 251, 240, .8); box-shadow: inset 0 0 0 1px rgba(163, 123, 22, .55), 0 6px 18px rgba(90, 65, 10, .1); }
+html[data-tema="claro"] .hc-abrir:hover .hc-ver { background: #fff6dc; box-shadow: inset 0 0 0 1px rgba(163, 123, 22, .8), 0 8px 24px rgba(90, 65, 10, .16); }

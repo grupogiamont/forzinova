@@ -195,7 +195,7 @@ function montarIntro({ onEscena, onFin, clave = 'fz-intro' } = {}) {
     if (!vivo) return; vivo = false; clearInterval(timerReel);
     sessionStorage.setItem(clave, '1');
     raiz.classList.add('fuera');
-    setTimeout(() => { raiz.hidden = true; raiz.classList.remove('fuera'); }, reducido ? 0 : 900);
+    setTimeout(() => { raiz.hidden = true; raiz.classList.remove('fuera'); const v = raiz.querySelector('video'); v && v.pause(); }, reducido ? 0 : 900);
     onFin && onFin();
   };
   raiz.querySelector('.in-saltar').onclick = cerrar;
@@ -215,6 +215,8 @@ function montarIntro({ onEscena, onFin, clave = 'fz-intro' } = {}) {
   };
   const tic = () => { if (!vivo) return; barra.style.transform = `scaleX(${Math.min(1, (performance.now() - t0) / total)})`; requestAnimationFrame(tic); };
   raiz.hidden = false;
+  /* el vídeo de fondo se pide solo cuando la intro se muestra (preload="none"): quien no la ve no lo descarga */
+  const vid = raiz.querySelector('video'); if (vid && vid.getClientRects().length) vid.play().catch(() => {});
   if (reducido) { ir(ESCENAS.length - 1); barra.style.transform = 'scaleX(1)'; return; }
   ir(0); tic();
 }

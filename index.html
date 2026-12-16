@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun.css?v=7">
 <link rel="stylesheet" href="demos.css?v=54">
-<link rel="stylesheet" href="historia-cine.css">
+<link rel="stylesheet" href="historia-cine.css?v=2">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
   :root { --hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
@@ -1048,6 +1048,15 @@
     .ficha-hex { width: min(100%, calc((100dvh - 124px) / 1.1547), 720px); }
   }
   @media (min-width: 761px) and (max-height: 760px) { .ficha-cuerpo { padding-top: 76px; padding-bottom: 16px; } }
+
+  /* ---------- Revisión 16-12: cabecera móvil sin desborde y zona táctil del tema ---------- */
+  @media (max-width: 760px) {
+    .cab { gap: 8px; }
+    .cab nav { flex: none; gap: 2px; }
+    .cab .btn { padding: 10px 14px; }
+    .tema-btn::after { content: ''; position: absolute; inset: -7px -2px; }
+  }
+  @media (max-width: 430px) { .marca { gap: 7px; } .marca span:last-child { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -1060,7 +1069,7 @@
 <radialGradient id="fzFondoLuz" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#e8c44a" stop-opacity=".45"/><stop offset="1" stop-color="#e8c44a" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<div id="intro" hidden><video class="in-fondo fondo-vid" autoplay muted loop playsinline preload="metadata" poster="medios/intro.jpg?v=2" aria-hidden="true" tabindex="-1">
+<div id="intro" hidden><video class="in-fondo fondo-vid" muted loop playsinline preload="none" poster="medios/intro.jpg?v=2" aria-hidden="true" tabindex="-1">
   <source src="medios/intro-movil.mp4?v=2" type="video/mp4" media="(max-aspect-ratio: 3/4)">
   <source src="medios/intro.mp4?v=2" type="video/mp4">
 </video><canvas class="in-fondo" id="introPanal" aria-hidden="true"></canvas></div>
@@ -1072,7 +1081,7 @@
 
 <main id="principal">
   <section class="colmena" id="colmena" aria-label="La colmena de proyectos">
-    <video class="fondo-vid" autoplay muted loop playsinline preload="metadata" poster="medios/portada.jpg" aria-hidden="true" tabindex="-1">
+    <video class="fondo-vid" muted loop playsinline preload="none" poster="medios/portada.jpg" aria-hidden="true" tabindex="-1">
   <source src="medios/portada-movil.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
   <source src="medios/portada.mp4" type="video/mp4">
 </video>
@@ -1203,7 +1212,7 @@
   <div class="ficha-velo" id="fichaVelo" aria-hidden="true"></div>
 </div>
 
-<script src="comun.js?v=10"></script>
+<script src="comun.js?v=11"></script>
 <script src="demos.js?v=54"></script>
 <script src="historia-cine.js"></script>
 <script src="intro-sonido.js"></script>
@@ -1267,7 +1276,30 @@ function trazar() {
     const cx = izq + libre / 2;
     p3d.style.left = cx.toFixed(0) + 'px';
     panal.style.perspectiveOrigin = `${cx.toFixed(0)}px 44%`;
-  } else { p3d.style.left = ''; panal.style.perspectiveOrigin = ''; }
+    /* y en alto: se proyecta el panal (rotateZ −7°, rotateX 33°, perspectiva 1300 px) y se ajustan tamaño y ancla
+       hasta que las 15 celdas quedan centradas entre la cabecera y la barra de piezas */
+    const rc = colmena.getBoundingClientRect(), rm = document.querySelector('.muelle').getBoundingClientRect();
+    const arriba = document.getElementById('cab').offsetHeight + 8, abajo = rm.top - rc.top - 16, oy = panal.offsetHeight * .44;
+    const sa = Math.sin(-7 * Math.PI / 180), ca = Math.cos(-7 * Math.PI / 180), sb = Math.sin(33 * Math.PI / 180), cb = Math.cos(33 * Math.PI / 180);
+    const POS = [[0, 0], [-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [1.5, -1], [2, 0], [1.5, 1], [1, 2], [-1.5, -1], [-2, 0], [-1.5, 1], [-1, 2]];
+    const VERT = [[0, -.57735], [.5, -.28868], [.5, .28868], [0, .57735], [-.5, .28868], [-.5, -.28868]];
+    const caja = (w, top) => {
+      let mn = Infinity, mx = -Infinity;
+      for (const [u, r] of POS) for (const [vx, vy] of VERT) {
+        const x = u * w * 1.05 + vx * w, y = r * w * 1.1547 * .75 * 1.05 + vy * w, yr = x * sa + y * ca;
+        const ys = oy + (top + yr * cb - oy) * 1300 / (1300 - yr * sb - 24);  // +24: la celda «respira» hacia delante
+        if (ys < mn) mn = ys; if (ys > mx) mx = ys;
+      }
+      return [mn, mx];
+    };
+    let top = (arriba + abajo) / 2;
+    for (let i = 0; i < 10; i++) {
+      const [mn, mx] = caja(W, top);
+      if (mx - mn > abajo - arriba) W = Math.max(90, W * (abajo - arriba) / (mx - mn) * .995);
+      top += (arriba + abajo) / 2 - (mn + mx) / 2;
+    }
+    p3d.style.top = top.toFixed(0) + 'px';
+  } else { p3d.style.left = ''; p3d.style.top = ''; panal.style.perspectiveOrigin = ''; }
   const paso = W * 1.05, pv = W * 1.1547 * .75 * 1.05;
   const slots = [];
   const pon = (u, r) => slots.push({ u, r, x: u * paso, y: r * pv, d: Math.hypot(u * paso, r * pv) / paso });
@@ -1678,7 +1710,12 @@ if (!reducido && matchMedia('(hover: hover)').matches) {
 }
 entradas();
 
-const opcionesIntro = { clave: 'fz-c', onEscena: (id) => { introPanal.escena(id); window.introSonido && introSonido.escena(id); }, onFin: () => { introPanal.parar(); window.introSonido && introSonido.parar(); } };
+/* El vídeo de la portada solo se descarga y reproduce cuando se ve: tras la intro, y nunca en tema claro ni con movimiento reducido (está oculto) */
+function videoPortada() {
+  const v = document.querySelector('.colmena > .fondo-vid'); if (!v) return;
+  if (v.getClientRects().length) { if (v.paused) v.play().catch(() => {}); } else if (!v.paused) v.pause();
+}
+const opcionesIntro = { clave: 'fz-c', onEscena: (id) => { introPanal.escena(id); window.introSonido && introSonido.escena(id); }, onFin: () => { introPanal.parar(); window.introSonido && introSonido.parar(); videoPortada(); } };
 introSiToca(opcionesIntro);
 $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem('fz-c'); montarIntro(opcionesIntro); };
 </script>
@@ -1701,7 +1738,7 @@ $('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem(
   const cambia = () => { const claro = document.documentElement.dataset.tema !== 'claro';
     if (claro) document.documentElement.dataset.tema = 'claro'; else delete document.documentElement.dataset.tema;
     try { localStorage.setItem('fz-tema', claro ? 'claro' : 'oscuro'); } catch (e) {}
-    pinta(); window.panalTema && window.panalTema(); };
+    pinta(); window.panalTema && window.panalTema(); window.videoPortada && window.videoPortada(); };
   botones.forEach(b => { b.onclick = cambia; });
   pinta();
 })();
