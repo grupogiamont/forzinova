@@ -1463,3 +1463,4 @@
 .demo-marco .ios .ios-app .vt .vt-listo:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .vt :is(.vt-b, .vt-dots i, .vt-vivo, .vt-inf, .vt-embudo li, .vt-chat header em) { animation: none !important; } .demo-marco .ios .vt .vt-hoja { transition: none; } }
 @media (prefers-reduced-transparency: reduce) { .demo-marco .ios .vt .vt-hoja { background: #122426; backdrop-filter: none; } }
+.demo-marco .ios .ios-app .ac .ac-publicar.va span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

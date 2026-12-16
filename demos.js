@@ -787,7 +787,7 @@
 
     /* ---------- El Archivo de Ozain: del relato al Reel / Short / vídeo de YouTube con voz y subtítulos ---------- */
     archivo: {
-      pista: 'Previsualiza el vídeo, cambia de formato y publícalo en Instagram y YouTube.',
+      pista: 'Previsualiza el vídeo, cambia de formato y exporta las versiones para Instagram y YouTube.',
       pintar(c, x) {
         const TXT = 'Aquella casa tenía un pasillo que nadie medía igual dos veces. Por la mañana eran doce pasos; por la noche, a veces, trece. Mi abuela decía que la casa respiraba, y que solo había que aprender a esperar.';
         const LINEAS = TXT.split(/(?<=[.;,])\s+/).map(l => l.split(' '));
@@ -820,8 +820,8 @@
               <span class="ac-play" aria-hidden="true">${svg(PLAY, ' fill="currentColor"')}</span>
             </div></div>
           <div class="ac-fila"><div class="ac-voces" role="group" aria-label="Voz"><button type="button" class="sel" aria-pressed="true" data-v="Lucía"><i>L</i>Lucía</button><button type="button" aria-pressed="false" data-v="Mateo"><i>M</i>Mateo</button></div><span class="ac-dur">0:00 / ${reloj(N * SEG)}</span></div>
-          <button type="button" class="ac-publicar"><span>Publicar en Instagram y YouTube</span></button>
-          <div class="ac-stats"><div><small>${IG}Instagram</small><b class="d-ig">12,4 mil</b><em class="e-ig">seguidores</em></div><div><small>${YT}YouTube</small><b class="d-yt">3.120</b><em class="e-yt">suscriptores</em></div><div><small>Relatos</small><b class="d-rel">18/72</b><em>publicados</em></div></div></div>`;
+          <button type="button" class="ac-publicar"><span>Exportar para Instagram y YouTube</span></button>
+          <div class="ac-stats"><div><small>${IG}Instagram</small><b class="d-ig">Reel</b><em class="e-ig">1080×1920</em></div><div><small>${YT}YouTube</small><b class="d-yt">Vídeo</b><em class="e-yt">1920×1080</em></div><div><small>Relatos</small><b class="d-rel">18/72</b><em>en vídeo</em></div></div></div>`;
         const video = c.querySelector('.ac-video'), sub = c.querySelector('.ac-sub'), prog = c.querySelector('.ac-prog i'), playI = c.querySelector('.ac-play'), pubB = c.querySelector('.ac-publicar');
         function pinta() {
           let acum = 0, n = 0;
@@ -853,17 +853,17 @@
         const texto = (t) => { pubB.querySelector('span').textContent = t; };
         pubB.addEventListener('click', async () => {
           if (pubB.classList.contains('hecho')) return;
-          if (pubB.classList.contains('va')) { pub++; pubB.classList.remove('va'); pubB.style.setProperty('--p', 0); texto('Publicación cancelada · vuelve a intentarlo'); return; }
+          if (pubB.classList.contains('va')) { pub++; pubB.classList.remove('va'); pubB.style.setProperty('--p', 0); texto('Cancelada · toca para repetir'); return; }
           const mio = ++pub; pubB.classList.add('va');
-          const pasos = [[`Renderizando ${fmt === 'reel' ? '1080×1920' : '1920×1080'} con voz de ${voz}…`, 35], ['Subiendo a Instagram…', 68], ['Subiendo a YouTube…', 100]];
-          for (const [t, p] of pasos) { texto(t + '  · toca para cancelar'); pubB.style.setProperty('--p', p); await espera(900); if (mio !== pub || !x.vivo()) return; }
-          pubB.classList.remove('va'); pubB.classList.add('hecho'); texto('Publicado en Instagram y YouTube ✓');
+          const pasos = [[`Renderizando con voz de ${voz}…`, 35], ['Montando Reel y Short…', 68], ['Montando vídeo de YouTube…', 100]];
+          x.pista('Exportando las tres versiones. Toca el botón si quieres cancelar.');
+          for (const [t, p] of pasos) { texto(t); pubB.style.setProperty('--p', p); await espera(900); if (mio !== pub || !x.vivo()) return; }
+          pubB.classList.remove('va'); pubB.classList.add('hecho'); texto('Listo para subir ✓');
           publicados++; c.querySelector('.d-rel').textContent = `${publicados}/72`;
-          c.querySelector('.e-ig').textContent = 'vistas del Reel'; c.querySelector('.e-yt').textContent = fmt === 'yt' ? 'vistas del vídeo' : 'vistas del Short';
-          contar(c.querySelector('.d-ig'), 0, 1248, miles); contar(c.querySelector('.d-yt'), 0, 862, miles);
-          contar(c.querySelector('.d-likes'), 0, 214, miles); contar(c.querySelector('.d-com'), 0, 31, miles);
+          c.querySelector('.d-ig').textContent = 'Listo ✓'; c.querySelector('.e-ig').textContent = 'Reel y Short';
+          c.querySelector('.d-yt').textContent = 'Listo ✓'; c.querySelector('.e-yt').textContent = 'vídeo largo';
           c.querySelector('.ac-stats').classList.add('vivo');
-          x.pista('Cada relato sale en Reel, Short y vídeo largo desde el mismo guion.'); x.hecho();
+          x.pista('Cada relato sale en Reel, Short y vídeo largo desde el mismo guion, listo para subir.'); x.hecho();
         });
         pinta();
       },
