@@ -410,61 +410,6 @@
 .in-reel-ui:has(.web-mini)::after, .in-reel-ui:has(.web-mini)::before { display: none; }
 @media (min-width: 761px) { .in-reel:has(.web-mini) { grid-template-columns: minmax(0, 560px) minmax(0, 440px); } .in-reel:has(.web-mini) .in-reel-txt b { font-size: clamp(34px, 4.4vw, 66px); } }
 
-/* ---------- Hogar: plano domótico tipo app de cámaras/enchufes ---------- */
-.demo-marco .ios .h-casa { gap: 9px; }
-.demo-marco .ios .h-casa .h-resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.demo-marco .ios .h-casa .h-resumen > * { margin: 0; padding: 7px 8px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); font-size: 11px; color: #6e6e73; line-height: 1.25; }
-.demo-marco .ios .h-casa .h-resumen b { display: block; font-size: 15px; color: #111114; }
-.demo-marco .ios .h-casa .h-resumen b.armada { color: #d70015; }
-.demo-marco .ios .h-casa .h-plano { position: relative; height: 150px; border-radius: 16px; background: linear-gradient(#fff, #fbfaf7); box-shadow: 0 1px 3px rgba(0, 0, 0, .06); overflow: hidden; }
-.demo-marco .ios .h-casa .h-mapa { position: absolute; inset: 9px; border: 3px solid #2c3140; border-radius: 4px; background: #efece4; }
-.demo-marco .ios .h-casa .h-sala { position: absolute; background: #f6f3ec; box-shadow: inset 0 0 0 2px #2c3140; transition: background .4s; overflow: hidden; }
-.demo-marco .ios .h-casa .h-sala::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, rgba(255, 196, 77, .55), rgba(255, 196, 77, 0) 70%); opacity: 0; transition: opacity .5s; }
-.demo-marco .ios .h-casa .h-sala.on::before { opacity: 1; }
-.demo-marco .ios .h-casa .h-sala em { position: absolute; left: 6px; bottom: 4px; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .02em; color: #6e6e73; text-transform: uppercase; }
-.demo-marco .ios .h-casa .h-salon::after { content: ''; position: absolute; right: 10%; top: 18%; width: 30%; height: 14%; border-radius: 4px; background: #d9d3c4; box-shadow: 0 9px 0 -3px #e4dfd2; }
-.demo-marco .ios .h-casa .h-cocina::after { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 18%; background: repeating-linear-gradient(90deg, #d9d3c4 0 18px, #cfc8b7 18px 19px); }
-.demo-marco .ios .h-casa .h-terraza { background: repeating-linear-gradient(90deg, #e6d9bf 0 7px, #dccdb0 7px 8px); box-shadow: inset 0 0 0 2px #8a8f9c; border: 0; outline: 2px dashed rgba(44, 49, 64, .35); outline-offset: -6px; }
-.demo-marco .ios .h-casa .h-entrada { transition: background .4s; }
-.demo-marco .ios .h-casa .h-entrada::after { content: ''; position: absolute; left: 30%; bottom: -1px; width: 40%; height: 4px; background: #efece4; }
-.demo-marco .ios .h-casa .h-entrada.on { background: #ffe5e3; }
-.demo-marco .ios .h-casa .h-entrada.on::before { opacity: 0; }
-.demo-marco .ios .h-casa .h-temp { position: absolute; left: 6px; top: 5px; padding: 1px 6px; border-radius: 99px; background: rgba(255, 255, 255, .9); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); font-size: 10px; font-weight: 700; color: #111114; }
-.demo-marco .ios .h-casa .h-temp .d-t { font: inherit; color: inherit; }
-.demo-marco .ios .h-casa .h-pin { position: absolute; z-index: 2; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0; border-radius: 50%; background: #fff; color: #8e8e93; box-shadow: 0 2px 6px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .06); cursor: pointer; transition: background .3s, color .3s, box-shadow .3s, transform .15s; }
-.demo-marco .ios .h-casa .h-pin:active { transform: scale(.9); }
-.demo-marco .ios .h-casa .h-pin.on { background: #ffcc4d; color: #5a3d00; box-shadow: 0 0 0 5px rgba(255, 204, 77, .35), 0 2px 8px rgba(255, 170, 0, .5); }
-.demo-marco .ios .h-casa .h-pin-alarma.on { background: #ff3b30; color: #fff; box-shadow: 0 0 0 5px rgba(255, 59, 48, .25); animation: hPulso 1.6s ease-out infinite; }
-@keyframes hPulso { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .5); } 100% { box-shadow: 0 0 0 12px rgba(255, 59, 48, 0); } }
-.demo-marco .ios .h-casa svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.demo-marco .ios .h-casa .h-disps { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.demo-marco .ios .h-casa .h-disp { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; padding: 9px 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); text-align: left; color: #111114; cursor: pointer; transition: transform .12s; }
-.demo-marco .ios .h-casa .h-disp:active { transform: scale(.97); }
-.demo-marco .ios .h-casa .h-disp .h-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #f2f2f7; color: #8e8e93; transition: background .3s, color .3s; }
-.demo-marco .ios .h-casa .h-disp.on .h-ico { background: #fff4d6; color: #e6a100; }
-.demo-marco .ios .h-casa .h-disp[data-n="Alarma"].on .h-ico { background: #ffe5e3; color: #d70015; }
-.demo-marco .ios .h-casa .h-disp b { font-size: 12.5px; line-height: 1.2; padding-right: 30px; }
-.demo-marco .ios .h-casa .h-disp small { font-size: 11px; color: #8e8e93; }
-.demo-marco .ios .h-casa .h-sw { position: absolute; right: 9px; top: 10px; width: 30px; height: 18px; border-radius: 99px; background: #e5e5ea; transition: background .25s; }
-.demo-marco .ios .h-casa .h-sw::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform .25s; }
-.demo-marco .ios .h-casa .h-disp.on .h-sw { background: #34c759; }
-.demo-marco .ios .h-casa .h-disp.on .h-sw::after { transform: translateX(12px); }
-.demo-marco .ios .h-casa .h-clima { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 8px 8px 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
-.demo-marco .ios .h-casa .h-clima .h-ico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e5f1ff; color: #0a84ff; }
-.demo-marco .ios .h-casa .h-clima > div:not(.d-otra) { flex: 1; min-width: 0; line-height: 1.2; }
-.demo-marco .ios .h-casa :is(.h-clima, .h-energia) b { display: block; font-size: 13px; color: #111114; }
-.demo-marco .ios .h-casa :is(.h-clima, .h-energia) small { font-size: 11px; font-weight: 400; color: #8e8e93; }
-.demo-marco .ios .h-casa .h-energia > div:first-child { display: flex; align-items: baseline; gap: 6px; }
-.demo-marco .ios .h-casa .h-escenas { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.demo-marco .ios .h-casa .h-escenas button { display: flex; align-items: center; gap: 7px; padding: 9px 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); font-size: 12.5px; font-weight: 600; color: #111114; transition: background .25s, color .25s, transform .12s; }
-.demo-marco .ios .h-casa .h-escenas button svg { color: var(--tint); }
-.demo-marco .ios .h-casa .h-escenas button.activa { background: var(--tint); color: #fff; }
-.demo-marco .ios .h-casa .h-escenas button.activa svg { color: #fff; }
-.demo-marco .ios .h-casa .h-escenas button:active { transform: scale(.97); }
-.demo-marco .ios .h-casa .h-energia { padding: 8px 10px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); font-size: 11px; color: #8e8e93; }
-.demo-marco .ios .h-casa .h-barras { display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: 4px; }
-.demo-marco .ios .h-casa .h-barras i { flex: 1; height: calc(var(--v) * 1%); min-height: 3px; border-radius: 3px 3px 1px 1px; background: #d1d1d6; transition: height .5s; }
-.demo-marco .ios .h-casa .h-barras i.ahora { background: var(--tint); }
 
 /* ---------- Trismosim: cielo nocturno y carta natal ---------- */
 .demo-marco .ios .ios-pantalla:has(.t-astro) { background: radial-gradient(120% 60% at 50% 0%, #3b2479 0%, #1a1040 45%, #0b0820 100%); }
@@ -498,30 +443,6 @@
 .demo-marco .ios .ios-app .t-astro .d-consulta { width: 100%; border-radius: 14px; background: linear-gradient(135deg, #8b5cf6, #d946ef); color: #fff !important; box-shadow: 0 8px 20px -8px rgba(217, 70, 239, .7); }
 .demo-marco .ios .ios-app .t-astro .d-consulta:disabled { background: rgba(255, 255, 255, .12); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .t-astro .t-giro, .demo-marco .ios .t-astro .t-asp, .demo-marco .ios .h-casa .h-pin-alarma.on { animation: none !important; } }
-/* Hogar compacto: cabe en la pantalla del iPhone */
-.demo-marco .ios .h-casa { gap: 7px; }
-.demo-marco .ios .h-casa .h-plano { height: 138px; }
-.demo-marco .ios .h-casa .h-disp { grid-template-columns: 28px minmax(0, 1fr) 30px; grid-template-rows: auto auto; column-gap: 7px; padding: 7px 8px; }
-.demo-marco .ios .h-casa .h-disp .h-ico { width: 28px; height: 28px; }
-.demo-marco .ios .h-casa .h-disp b { padding: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.demo-marco .ios .h-casa .h-disp small { grid-column: 2; font-size: 10.5px; white-space: nowrap; }
-.demo-marco .ios .h-casa .h-disp small > span:first-child { display: none; }
-.demo-marco .ios .h-casa .h-disp small { font-size: 0; }
-.demo-marco .ios .h-casa .h-disp small .h-est { font-size: 10.5px; }
-.demo-marco .ios .h-casa .h-sw { position: relative; right: auto; top: auto; grid-column: 3; grid-row: 1 / 3; }
-.demo-marco .ios .h-casa .h-clima { padding: 5px 6px 5px 8px; }
-.demo-marco .ios .h-casa .h-clima .h-ico { width: 28px; height: 28px; }
-.demo-marco .ios .h-casa .h-clima small { display: block; }
-.demo-marco .ios .h-casa .h-escenas button { padding: 7px 9px; gap: 7px; text-align: left; }
-.demo-marco .ios .h-casa .h-escenas .h-ico { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); }
-.demo-marco .ios .h-casa .h-escenas button.activa .h-ico { background: rgba(255, 255, 255, .2); }
-.demo-marco .ios .h-casa .h-escenas b { display: block; font-size: 12px; line-height: 1.15; white-space: nowrap; }
-.demo-marco .ios .h-casa .h-escenas small { display: none; }
-.demo-marco .ios .h-casa .h-energia { display: flex; align-items: center; gap: 10px; padding: 6px 10px; }
-.demo-marco .ios .h-casa .h-energia > div:first-child { display: block; flex: none; line-height: 1.15; }
-.demo-marco .ios .h-casa .h-barras { flex: 1; height: 30px; margin: 0; }
-.demo-marco .ios .h-casa .h-barras i { height: calc(var(--v) / 1.8 * 100%); }
-.demo-marco .ios .h-casa .ui-ia { padding-top: 8px; padding-bottom: 8px; font-size: 12.5px; }
 .demo-marco .ios .ios-pantalla:has(.t-astro) :is(.ios-app, .ui, .ui-barra) { background: transparent; }
 
 /* ---------- GM Bar: gestión de sala nocturna, tema oscuro neón ---------- */
@@ -1157,3 +1078,86 @@
 .demo-marco .ios .ios-app .p3 .p3-pedir:active { transform: scale(.98); }
 .demo-marco .ios .ios-app .p3 .p3-pedir.cancelar { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; color: #d70015 !important; }
 .demo-marco .ios .p3.p3-ocupado :is(.p3-modelos, .p3-mat, .p3-colores) { opacity: .5; pointer-events: none; }
+
+/* ---------- Hogar: plano con luz real, tarjetas tipo Casa de iOS, dial de clima ---------- */
+.demo-marco .ios .ios-pantalla:has(.hg) { background: linear-gradient(180deg, #f6efe4 0%, #f2f2f7 34%); }
+.demo-marco .ios .ios-pantalla:has(.hg) :is(.ios-app, .ui, .ui-barra) { background: transparent; }
+.demo-marco .ios .hg { gap: 8px; }
+.demo-marco .ios .hg .hg-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.demo-marco .ios .hg .hg-chip { display: flex; min-width: 0; overflow: hidden; align-items: center; gap: 5px; padding: 5px 10px 5px 6px; border-radius: 999px; background: rgba(255, 255, 255, .85); box-shadow: 0 1px 2px rgba(60, 40, 10, .08), inset 0 0 0 .5px rgba(0, 0, 0, .05); font-size: 11.5px; color: #6e6e73; white-space: nowrap; }
+.demo-marco .ios .hg .hg-chip i { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #fff4dc; color: #c77700; }
+.demo-marco .ios .hg .hg-chip i svg { width: 13px; height: 13px; }
+.demo-marco .ios .hg .hg-chip b { color: #1d1d1f; font-weight: 650; }
+.demo-marco .ios .hg .hg-chip.hg-seg i { background: #e8f8ec; color: #248a3d; }
+.demo-marco .ios .hg .hg-chip.hg-seg.armada i { background: #ffe5e3; color: #d70015; }
+.demo-marco .ios .hg .hg-chip.hg-seg.armada b { color: #d70015; }
+
+/* Plano: atardecer en casa; la luz encendida se derrama por la estancia */
+.demo-marco .ios .hg .hg-plano { position: relative; aspect-ratio: 2 / 1; border-radius: 14px; overflow: hidden; background: #2b2724; box-shadow: 0 10px 22px -10px rgba(60, 40, 10, .45); isolation: isolate; }
+.demo-marco .ios .hg .hg-sala { position: absolute; z-index: 3; overflow: hidden; cursor: pointer; background: rgba(22, 18, 44, .42); transition: background .45s ease, box-shadow .3s; }
+.demo-marco .ios .hg .hg-sala.on { background: rgba(22, 18, 44, 0); }
+.demo-marco .ios .hg .hg-muebles .m-sombra * { fill: rgba(40, 25, 10, .22) !important; stroke: none !important; }
+.demo-marco .ios .hg .hg-muebles .m-ob :is(rect, path, circle) { stroke-linejoin: round; }
+.demo-marco .ios .hg .hg-luz { position: absolute; width: 190%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 200, 100, .55), rgba(255, 180, 80, .2) 45%, transparent 72%); mix-blend-mode: soft-light; opacity: 0; scale: .5; transition: opacity .45s ease, scale .55s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.demo-marco .ios .hg .hg-sala.on .hg-luz { opacity: 1; scale: 1; }
+.demo-marco .ios .hg .hg-alarma .hg-luz { display: none; }
+.demo-marco .ios .hg .hg-sala.hg-alarma { background: rgba(22, 18, 44, .2); }
+.demo-marco .ios .hg .hg-sala.hg-alarma.on { background: rgba(255, 59, 48, .16); box-shadow: inset 0 0 0 2px #ff3b30; }
+.demo-marco .ios .hg .hg-sala em { position: absolute; right: 5px; bottom: 5px; font-style: normal; font-size: 8.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 2px 6px; border-radius: 999px; background: rgba(255, 255, 255, .86); color: #3a3a3c; box-shadow: 0 1px 2px rgba(0, 0, 0, .15); }
+.demo-marco .ios .hg .hg-salon em { right: auto; left: 5px; top: auto; }
+.demo-marco .ios .hg .hg-muebles { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block; }
+.demo-marco .ios .hg .hg-temp { position: absolute; left: 6px; top: 16px; z-index: 4; padding: 2px 7px; border-radius: 999px; background: rgba(255, 255, 255, .88); font-size: 10.5px; font-weight: 700; color: #c75100; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
+.demo-marco .ios .ios-app .hg .hg-pin { position: absolute; z-index: 4; translate: -50% -50%; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: #8e8e93 !important; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); transition: transform .12s ease, background .3s, color .3s, box-shadow .3s; }
+.demo-marco .ios .ios-app .hg .hg-pin svg { width: 14px; height: 14px; }
+.demo-marco .ios .ios-app .hg .hg-pin:active { transform: scale(.88); }
+.demo-marco .ios .ios-app .hg .hg-pin.on { background: #ffcc00; color: #5b3d00 !important; box-shadow: 0 0 0 4px rgba(255, 204, 0, .35), 0 0 18px rgba(255, 200, 60, .9); }
+.demo-marco .ios .ios-app .hg .hg-pin-escudo.on { background: #ff3b30; color: #fff !important; animation: hgAlerta 1.6s ease-out infinite; }
+@keyframes hgAlerta { 0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, .6); } 100% { box-shadow: 0 0 0 14px rgba(255, 59, 48, 0); } }
+
+/* Tarjetas de dispositivo, estilo Casa */
+.demo-marco .ios .hg .hg-disps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.demo-marco .ios .ios-app .hg .hg-disp { display: grid; grid-template-columns: 30px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; padding: 8px 10px; border: 0; border-radius: 16px; background: rgba(120, 120, 128, .14); color: #3a3a3c !important; box-shadow: none; transition: background .3s, transform .12s ease, box-shadow .3s; min-width: 0; }
+.demo-marco .ios .ios-app .hg .hg-disp:active { transform: scale(.96); }
+.demo-marco .ios .ios-app .hg .hg-disp.on { background: #fff; box-shadow: 0 6px 16px -8px rgba(90, 60, 10, .35), 0 1px 2px rgba(0, 0, 0, .06); color: #1d1d1f !important; }
+.demo-marco .ios .hg .hg-disp .hg-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(120, 120, 128, .2); color: #8e8e93; transition: background .3s, color .3s; }
+.demo-marco .ios .hg .hg-disp .hg-ico svg { width: 16px; height: 16px; }
+.demo-marco .ios .hg .hg-disp.on .hg-ico { background: #ffcc00; color: #5b3d00; }
+.demo-marco .ios .hg .hg-disp.hg-d-escudo.on .hg-ico { background: #ff3b30; color: #fff; }
+.demo-marco .ios .hg .hg-disp b { font-size: 13px; font-weight: 650; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .hg .hg-disp small { font-size: 10.5px; line-height: 1.25; color: #8e8e93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .hg .hg-disp.on .hg-est { color: #c77700; font-weight: 600; }
+.demo-marco .ios .hg .hg-disp.hg-d-escudo.on .hg-est { color: #d70015; }
+
+/* Clima y energía */
+.demo-marco .ios .hg .hg-fila { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); gap: 7px; }
+.demo-marco .ios .hg :is(.hg-clima, .hg-energia) { display: block; padding: 8px 9px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); min-width: 0; }
+.demo-marco .ios .hg .hg-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 12px; }
+.demo-marco .ios .hg .hg-cab small { font-size: 10px; color: #8e8e93; white-space: nowrap; }
+.demo-marco .ios .hg .hg-mando { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-top: 4px; }
+.demo-marco .ios .ios-app .hg .hg-mando button { flex: none; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: #f2f2f7; color: #1d1d1f !important; font-size: 16px; line-height: 1; box-shadow: none; transition: transform .12s ease; }
+.demo-marco .ios .ios-app .hg .hg-mando button:active { transform: scale(.86); background: #e5e5ea; }
+.demo-marco .ios .hg .hg-dial { --p: 41; --c: #ff9f0a; position: relative; display: grid; place-content: center; text-align: center; width: 66px; aspect-ratio: 1; border-radius: 50%; }
+.demo-marco .ios .hg .hg-dial.eco { --c: #30b0c7; }
+.demo-marco .ios .hg .hg-dial::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 225deg, var(--c) 0 calc(var(--p) * 1%), #ececf0 0 75%, transparent 0); -webkit-mask: radial-gradient(closest-side, transparent 78%, #000 80%); mask: radial-gradient(closest-side, transparent 78%, #000 80%); transition: --p .4s; }
+.demo-marco .ios .hg .hg-dial output { position: relative; font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: #1d1d1f; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .hg .hg-dial small { position: relative; font-size: 9.5px; color: #8e8e93; margin-top: -2px; }
+.demo-marco .ios .hg .hg-dial.tope { animation: ezNo .3s ease; }
+.demo-marco .ios .hg .hg-kwh { display: block; margin-top: 4px; font-size: 17px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.demo-marco .ios .hg .d-coste { display: block; font-size: 10.5px; color: #8e8e93; }
+.demo-marco .ios .hg .hg-barras { display: flex; align-items: flex-end; gap: 2px; height: 26px; margin-top: 5px; }
+.demo-marco .ios .hg .hg-barras i { flex: 1; height: calc(var(--v) * 1%); min-height: 3px; border-radius: 2px; background: #ffe2a8; transition: height .3s; }
+.demo-marco .ios .hg .hg-barras i.ahora { background: #ff9f0a; }
+
+/* Escenas */
+.demo-marco .ios .hg .hg-escenas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.demo-marco .ios .ios-app .hg .hg-escenas button { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 7px; align-items: center; text-align: left; padding: 7px 8px; min-width: 0; border: 0; border-radius: 14px; background: #fff; color: #1d1d1f !important; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); transition: transform .12s ease, background .3s; }
+.demo-marco .ios .ios-app .hg .hg-escenas button:active { transform: scale(.96); }
+.demo-marco .ios .ios-app .hg .hg-escenas button.activa { background: #fff4dc; }
+.demo-marco .ios .hg .hg-escenas .hg-ico { grid-row: 1 / 3; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(160deg, #ffb340, #ff9500); color: #fff; }
+.demo-marco .ios .hg .hg-escenas [data-r="sale"] .hg-ico { background: linear-gradient(160deg, #5e5ce6, #3634a3); }
+.demo-marco .ios .hg .hg-escenas .hg-ico svg { width: 16px; height: 16px; }
+.demo-marco .ios .hg .hg-escenas b { font-size: 12px; line-height: 1.2; }
+.demo-marco .ios .hg .hg-escenas small { font-size: 10.5px; color: #8e8e93; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .hg .ui-ia { padding-top: 8px; padding-bottom: 8px; font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .hg :is(.hg-luz, .hg-sala, .hg-sw::after) { transition: opacity .2s; } .demo-marco .ios .ios-app .hg .hg-pin-escudo.on, .demo-marco .ios .hg .hg-dial.tope { animation: none; } }
+@media (prefers-contrast: more) { .demo-marco .ios .ios-app .hg .hg-disp { box-shadow: inset 0 0 0 1px #8e8e93; } }
