@@ -822,3 +822,58 @@
 .demo-marco .ios .ez .ez-movs li.pend small { color: var(--tint); }
 .demo-marco .ios .ez .ez-movs li i svg { width: 15px; height: 15px; }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .ez .ez-bloques span { animation: none !important; } }
+
+/* ---------- NovaLearn: app de aprendizaje ---------- */
+.demo-marco .ios .nl { gap: 9px; }
+.demo-marco .ios .nl .nl-curso { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; overflow: hidden; color: #fff; background: radial-gradient(100% 120% at 100% 0%, rgba(255, 255, 255, .3), transparent 55%), linear-gradient(135deg, color-mix(in srgb, var(--c) 85%, #fff 5%), color-mix(in srgb, var(--c) 50%, #2a1060)); box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--c) 70%, #000), inset 0 0 0 .5px rgba(255, 255, 255, .3); }
+.demo-marco .ios .nl .nl-curso::after { content: ''; position: absolute; right: -24px; bottom: -36px; width: 110px; height: 110px; border-radius: 28px; border: 14px solid rgba(255, 255, 255, .08); transform: rotate(20deg); }
+.demo-marco .ios .nl .nl-anillo { position: relative; flex: none; width: 58px; height: 58px; }
+.demo-marco .ios .nl .nl-anillo svg { width: 100%; height: 100%; }
+.demo-marco .ios .nl .nl-aro { transition: stroke-dashoffset 1s cubic-bezier(.2, .9, .25, 1); }
+.demo-marco .ios .nl .nl-pct { position: absolute; inset: 0; display: grid; place-items: center; font-size: 13px; font-weight: 800; letter-spacing: -.02em; }
+.demo-marco .ios .nl .nl-datos { position: relative; min-width: 0; line-height: 1.2; }
+.demo-marco .ios .nl .nl-datos small { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+.demo-marco .ios .nl .nl-datos > b { display: block; margin: 1px 0 5px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.demo-marco .ios .nl .nl-datos > span { display: flex; gap: 6px; }
+.demo-marco .ios .nl .nl-datos em { padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .2); font-style: normal; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .nl .nl-racha::before { content: '🔥 '; }
+/* Camino de lecciones */
+.demo-marco .ios .nl .nl-camino { position: relative; display: flex; justify-content: space-between; margin: 2px 6px 0; padding: 0; list-style: none; }
+.demo-marco .ios .nl .nl-camino::before { content: ''; position: absolute; left: 14px; right: 14px; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 3px; background: #e5e5ea; }
+.demo-marco .ios .nl .nl-camino li { position: relative; z-index: 1; }
+.demo-marco .ios .nl .nl-camino li span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #e5e5ea; font-size: 12px; font-weight: 800; color: #aeaeb2; transition: background .4s, color .4s, box-shadow .4s, transform .4s; }
+.demo-marco .ios .nl .nl-camino li.hecha span { background: var(--tint); color: #fff; box-shadow: none; }
+.demo-marco .ios .nl .nl-camino li.recien span { animation: nlPop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes nlPop { from { transform: scale(.6); } }
+.demo-marco .ios .nl .nl-camino li.actual span { width: 34px; height: 34px; margin: -2px; background: #fff; color: var(--tint); box-shadow: inset 0 0 0 3px var(--tint), 0 0 0 0 color-mix(in srgb, var(--tint) 40%, transparent); animation: nlLate 1.8s ease-out infinite; }
+@keyframes nlLate { 70% { box-shadow: inset 0 0 0 3px var(--tint), 0 0 0 8px transparent; } 100% { box-shadow: inset 0 0 0 3px var(--tint), 0 0 0 0 transparent; } }
+.demo-marco .ios .nl .nl-leccion { margin: -2px 0 0; text-align: center; font-size: 14px; font-weight: 700; color: #111114; line-height: 1.25; }
+.demo-marco .ios .nl .nl-leccion small { display: block; font-size: 10.5px; font-weight: 600; color: #8e8e93; }
+/* Pregunta */
+.demo-marco .ios .nl .nl-preg { padding: 11px 12px 12px; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.demo-marco .ios .nl .nl-preg header { display: flex; justify-content: space-between; align-items: center; }
+.demo-marco .ios .nl .nl-preg header small { font-size: 11px; font-weight: 600; color: #8e8e93; }
+.demo-marco .ios .nl .nl-preg header span { padding: 1px 7px; border-radius: 99px; background: color-mix(in srgb, var(--tint) 12%, #fff); font-size: 10.5px; font-weight: 800; color: var(--tint); }
+.demo-marco .ios .nl .nl-preg > p { margin: 5px 0 9px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; color: #111114; }
+.demo-marco .ios .nl .nl-ops { display: grid; gap: 6px; }
+.demo-marco .ios .ios-app .nl .nl-ops button { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: #f6f6f9; box-shadow: inset 0 0 0 1px #e5e5ea; text-align: left; font-size: 13.5px; font-weight: 600; color: #111114 !important; transition: background .25s, box-shadow .25s, transform .1s; }
+.demo-marco .ios .ios-app .nl .nl-ops button:not(:disabled):active { transform: scale(.98); }
+.demo-marco .ios .nl .nl-ops button i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: #fff; box-shadow: inset 0 0 0 1px #d1d1d6; font-style: normal; font-size: 11.5px; font-weight: 800; color: #6e6e73; transition: background .25s, color .25s; }
+.demo-marco .ios .ios-app .nl .nl-ops button.bien { background: #e3f7ea; box-shadow: inset 0 0 0 1.5px #34c759; }
+.demo-marco .ios .nl .nl-ops button.bien i { background: #34c759; color: #fff; box-shadow: none; }
+.demo-marco .ios .ios-app .nl .nl-ops button.mal { background: #fff0ef; box-shadow: inset 0 0 0 1.5px #ff3b30; color: #a50e0e !important; animation: ezNo .4s; }
+.demo-marco .ios .nl .nl-ops button.mal i { background: #ff3b30; color: #fff; box-shadow: none; }
+.demo-marco .ios .nl .nl-mas { position: absolute; right: 10px; top: 50%; font-style: normal; font-size: 12px; font-weight: 800; color: #1f8a43; animation: nlSube 1s ease-out forwards; }
+@keyframes nlSube { from { opacity: 0; transform: translateY(-20%); } 30% { opacity: 1; transform: translateY(-50%); } to { opacity: 0; transform: translateY(-160%); } }
+.demo-marco .ios .nl .nl-fin { display: grid; gap: 4px; text-align: center; padding: 6px 4px 2px; }
+.demo-marco .ios .nl .nl-fin b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; color: #111114; }
+.demo-marco .ios .nl .nl-fin b::before { content: '🏆'; display: block; font-size: 30px; margin-bottom: 2px; animation: nlPop .6s cubic-bezier(.3, 1.6, .5, 1); }
+.demo-marco .ios .nl .nl-fin span { font-size: 12.5px; color: #6e6e73; }
+.demo-marco .ios .ios-app .nl .nl-empezar { margin-top: 6px; padding: 10px; border-radius: 12px; background: var(--tint); color: #fff !important; font-size: 14px; font-weight: 700; box-shadow: 0 8px 18px -10px var(--tint); }
+/* Tutora */
+.demo-marco .ios .nl .nl-tutor { display: flex; align-items: flex-end; gap: 8px; }
+.demo-marco .ios .nl .nl-tutor > i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: conic-gradient(from 210deg, var(--c), #7a5cff, #ff6fb5, var(--c)); box-shadow: 0 0 0 2px #fff, 0 4px 10px -4px rgba(122, 92, 255, .6); }
+.demo-marco .ios .nl .nl-tutor p { flex: 1; margin: 0; padding: 8px 11px; border-radius: 16px 16px 16px 4px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); font-size: 12.5px; line-height: 1.4; color: #3c3c43; }
+.demo-marco .ios .nl .nl-tutor b { display: block; font-size: 11px; color: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .nl :is(.nl-camino li span, .nl-mas, .nl-ops button, .nl-fin b::before) { animation: none !important; } }
+.demo-marco .ios .ios-app .nl .nl-ops button { padding: 8px 10px; }

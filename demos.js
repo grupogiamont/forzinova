@@ -308,35 +308,57 @@
 
     /* ---------- NovaLearn: lección con preguntas y tutor IA ---------- */
     novalearn: {
-      pista: 'Responde a la pregunta de la lección.',
+      pista: 'Responde a la pregunta de la lección: el tutor te corrige al momento.',
       pintar(c, x) {
         const LEC = ['Qué es un flujo', 'Disparadores y acciones', 'Conectar WhatsApp', 'Respuestas con IA', 'Proyecto final'];
         const PREG = [
-          ['¿Qué activa un flujo de WhatsApp?', ['Cada mensaje entrante', 'Una hora fija del día', 'Abrir la aplicación'], 0, 'Casi: el flujo se dispara con cada mensaje que entra, no con la hora. Prueba otra vez.'],
-          ['¿Qué necesita la IA para responder bien?', ['Más emojis', 'Contexto del negocio', 'Respuestas muy largas'], 1, 'No del todo: sin datos del negocio (horarios, precios, tono) la IA improvisa. Prueba otra vez.'],
+          ['¿Qué activa un flujo de WhatsApp?', ['Cada mensaje entrante', 'Una hora fija del día', 'Abrir la aplicación'], 0, 'Casi: lo dispara cada mensaje que entra, no la hora. Prueba otra vez.', '¡Correcto! Cada mensaje entrante dispara el flujo.'],
+          ['¿Qué necesita la IA para responder bien?', ['Más emojis', 'Contexto del negocio', 'Respuestas muy largas'], 1, 'No del todo: sin horarios, precios ni tono, la IA improvisa.', '¡Exacto! Con contexto, la IA responde como tu equipo.'],
         ];
-        let actual = 2, q = 0;
-        c.innerHTML = `<div class="ui ui-curso"><div class="ui-barra"><b>NovaLearn</b><span>Automatización con IA · nivel 2</span></div>
-          <div class="d-progreso"><span class="carga" style="--c:40%"></span><em>40 %</em></div>
-          <ol class="lecciones"></ol><div class="d-preg"></div>
-          <div class="tutor" aria-live="polite"><b>Tutor IA</b><span>Lee la pregunta y elige una respuesta.</span></div></div>`;
-        const lista = c.querySelector('.lecciones'), preg = c.querySelector('.d-preg'), tutor = c.querySelector('.tutor span');
-        const pinta = () => {
-          lista.innerHTML = LEC.map((t, i) => `<li class="${i < actual ? 'hecha' : i === actual ? 'actual' : ''}">${t}</li>`).join('');
+        let actual = 2, q = 0, xp = 340, bloqueo = false;
+        const R = 22, CIRC = 2 * Math.PI * R;
+        c.innerHTML = `<div class="ui nl">
+          <div class="ui-barra"><b>Hola, Ana</b><span>NovaLearn · tu curso</span></div>
+          <div class="nl-curso">
+            <div class="nl-anillo"><svg viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="${R}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="5"/><circle class="nl-aro" cx="27" cy="27" r="${R}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(1)}" transform="rotate(-90 27 27)"/></svg><b class="nl-pct">40 %</b></div>
+            <div class="nl-datos"><small>Nivel 2</small><b>Automatización con IA</b><span><em class="nl-racha">5 días seguidos</em><em><span class="nl-xp">340</span> XP</em></span></div>
+          </div>
+          <ol class="nl-camino" aria-label="Lecciones"></ol>
+          <p class="nl-leccion"></p>
+          <section class="nl-preg" aria-live="polite"></section>
+          <div class="nl-tutor"><i aria-hidden="true"></i><p><b>Nova · tutora IA</b><span>Lee la pregunta y elige una respuesta.</span></p></div></div>`;
+        const camino = c.querySelector('.nl-camino'), preg = c.querySelector('.nl-preg'), tutor = c.querySelector('.nl-tutor span');
+        function pinta(sube) {
+          camino.innerHTML = LEC.map((t, i) => `<li class="${i < actual ? 'hecha' : i === actual ? 'actual' : ''}${sube && i === actual - 1 ? ' recien' : ''}" title="${t}"><span>${i < actual ? '✓' : i + 1}</span></li>`).join('');
+          c.querySelector('.nl-leccion').innerHTML = `<small>Lección ${actual + 1} de ${LEC.length}</small>${LEC[actual]}`;
           const pct = Math.round(actual / LEC.length * 100);
-          c.querySelector('.d-progreso .carga').style.setProperty('--c', pct + '%'); c.querySelector('.d-progreso em').textContent = pct + ' %';
-          if (q < PREG.length) preg.innerHTML = `<p class="d-enun">${PREG[q][0]}</p><div class="d-ops">${PREG[q][1].map((o, i) => `<button type="button" class="d-op" data-i="${i}">${o}</button>`).join('')}</div>`;
-          else preg.innerHTML = '<p class="d-hecho">Proyecto final desbloqueado. ¡Buen trabajo!</p>';
-        };
+          c.querySelector('.nl-pct').textContent = pct + ' %';
+          c.querySelector('.nl-aro').style.strokeDashoffset = (CIRC * (1 - pct / 100)).toFixed(1);
+          if (q < PREG.length) {
+            preg.innerHTML = `<header><small>Pregunta ${q + 1} de ${PREG.length}</small><span>+20 XP</span></header><p>${PREG[q][0]}</p>
+              <div class="nl-ops">${PREG[q][1].map((o, i) => `<button type="button" data-i="${i}"><i>${'ABC'[i]}</i>${o}</button>`).join('')}</div>`;
+          } else {
+            preg.innerHTML = `<div class="nl-fin"><b>Proyecto final desbloqueado</b><span>Crea tu primer asistente de WhatsApp con lo aprendido.</span><button type="button" class="nl-empezar">Empezar proyecto</button></div>`;
+          }
+        }
         preg.addEventListener('click', (e) => {
-          const b = e.target.closest('.d-op'); if (!b) return;
-          if (Number(b.dataset.i) === PREG[q][2]) {
-            tutor.textContent = q === 0 ? '¡Correcto! Cada mensaje entrante dispara el flujo. Siguiente lección.' : '¡Exacto! Con el contexto del negocio la IA responde como tu equipo.';
-            q++; actual++; pinta();
-            x.pista(q < PREG.length ? 'Lección superada: el progreso avanza solo.' : 'Curso casi completo. El tutor corrige cada respuesta.'); x.hecho();
-          } else { b.classList.add('d-mal'); b.disabled = true; tutor.textContent = PREG[q][3]; }
+          if (e.target.closest('.nl-empezar')) { e.target.closest('.nl-empezar').textContent = 'Abriendo el proyecto… (demo)'; return; }
+          const b = e.target.closest('.nl-ops button'); if (!b || b.disabled || bloqueo) return;
+          const [, , ok, mal, bien] = PREG[q];
+          if (Number(b.dataset.i) === ok) {
+            bloqueo = true; b.classList.add('bien');
+            const xpEl = document.createElement('em'); xpEl.className = 'nl-mas'; xpEl.textContent = '+20 XP'; b.append(xpEl);
+            tutor.textContent = bien;
+            contar(c.querySelector('.nl-xp'), xp, xp + 20, v => String(v)); xp += 20;
+            setTimeout(() => {
+              if (!x.vivo()) return;
+              q++; actual++; bloqueo = false; pinta(true);
+              if (q >= PREG.length) c.querySelector('.nl-racha').textContent = '6 días seguidos';
+              x.pista(q < PREG.length ? 'Lección superada: el progreso avanza solo.' : 'Curso casi completo. El tutor corrige cada respuesta.'); x.hecho();
+            }, 1000);
+          } else { b.classList.add('mal'); b.disabled = true; tutor.textContent = mal; }
         });
-        pinta();
+        pinta(false);
       },
     },
 
