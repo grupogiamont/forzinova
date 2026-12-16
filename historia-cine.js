@@ -18,7 +18,7 @@
     [24.7, 31.4, 'Cada idea se vuelve código.'],
     [32.8, 41.4, '2017 · Nace Forzinova.'],
     [42.7, 47.5, 'Sin miedo a construir.'],
-    [50.2, 55.5, 'Catorce proyectos. Una colmena.'],
+    [50.2, 55.5, '2026 · La colmena completa.'],
     [56.7, 60.4, 'El código eres tú.'],
   ];
 
@@ -31,6 +31,7 @@
   const ORIGEN = lista('or', ['2011', 'OSGE Computer', 'el proyecto del que nace todo', '2011', 'OSGE Computer', 'idea', 'prototipo', 'servidor', 'red', 'código']);
   const CODIGO = lista('co', ['idea()', '{ código }', 'agente.run()', 'despliegue()', '=> prototipo', 'dato[ ]', 'red.on()', 'servidor', 'celda++', 'panal.map()', 'diseño', 'if (idea)', 'return código', '// 2011', 'const idea', '</>', 'async agente', 'new Celda()', 'nube.propia', '0x2017']);
   const NACE = lista('na', ['2017', 'Forzinova', 'nace Forzinova', 'panal', 'celda', 'colmena', 'hexágono', 'construir', '2017', 'Forzinova']);
+  const COLMENA = lista('cm', ['2026', 'la colmena completa', 'catorce proyectos', 'una colmena', '2026', 'colmena', 'panal', 'Forzinova', '2026', 'todas las celdas']);
   const CAPS = lista('ca', ['inteligencia artificial', 'agentes', 'automatización', 'pagos', 'móvil', 'impresión 3D', 'infraestructura propia', 'ciberseguridad']);
   const PROY = lista('pr', ['GM IT', 'ShercoIT', 'GM Bar', 'Forzinova Automation', 'Scan2Tips', 'Trismosim', 'NovaLearn', 'Sell2Auto', 'easylink', 'Print3D', 'El Archivo de Ozain', 'MT5 Signal Bridge', 'Hogar', 'Nube propia']);
   const TIPOS = lista('ti', ['Gestión IT', 'ecosistema IT', 'hostelería', 'fábrica de agentes', 'pagos B2B', 'propinas por QR', 'astrología y coaching holístico', 'formación', 'automatización de ventas', 'blockchain y tokenización', 'marketplace de impresión 3D', 'domótica', 'nube propia']);
@@ -594,7 +595,7 @@
   }
 
   /* =====================================================================
-     7 · EL MANDALA — estallido de luz; catorce proyectos, una colmena
+     7 · EL MANDALA — estallido de luz; 2026, la colmena completa: catorce proyectos
      ===================================================================== */
   function mandala(lt, a, Z, M) {
     const rot = (M - 48) * 0.03, n = PROY.length, ap = sm(lt / 2.4);
@@ -634,7 +635,7 @@
       W(sp, c * rr, s * rr, c < 0 ? an + PI : an, sz, a * ret);
     }
     anillo(SL(TIPOS, 'claro', 'r'), 0, Z * 1.13, -M * 0.05, Z * 0.05 * den, a * 0.95);
-    anillo(SL(NACE, 'oro', 'r'), 3, Z * 1.27, M * 0.04, Z * 0.062 * den, a * 0.85, { alt: SL(NACE, 'c:claro', 'r'), cada: 4 });
+    anillo(SL(COLMENA, 'oro', 'r'), 3, Z * 1.27, M * 0.04, Z * 0.062 * den, a * 0.85, { alt: SL(COLMENA, 'c:claro', 'r'), cada: 4 });
     // el corazón ámbar: la espiral que viene
     ctx.globalCompositeOperation = 'lighter';
     luz(0, 0, Z * 0.28, 'ambar', a * 0.8);
@@ -861,7 +862,7 @@
       '<div class="hc-final" hidden>' +
         '<svg class="hc-logo" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="6"/><polygon points="50,24 72,37 72,63 50,76 28,63 28,37" fill="currentColor"/></svg>' +
         '<p class="hc-marca">FORZINOVA</p>' +
-        '<p class="hc-lema">2011 · OSGE Computer <i aria-hidden="true">→</i> 2017 · Forzinova</p>' +
+        '<p class="hc-lema">2011 · OSGE Computer <i aria-hidden="true">→</i> 2017 · Forzinova <i aria-hidden="true">→</i> 2026 · La colmena</p>' +
         '<div class="hc-acciones"><button type="button" class="hc-volver">Volver a la web</button><button type="button" class="hc-otra">Ver otra vez</button></div>' +
       '</div>' +
       '<button type="button" class="hc-btn hc-sonido" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="hc-onda" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="hc-tacha" d="M15.5 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Activar sonido</span></button>' +
