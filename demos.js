@@ -18,51 +18,6 @@
   }
 
   const DEMOS = {
-    /* ---------- Scan2Tips: el cliente deja propina y al empleado le llega el aviso ---------- */
-    scan2tips: {
-      pista: 'Elige la propina y pulsa pagar.',
-      pintar(c, x) {
-        let imp = 2, otra = 3;
-        c.innerHTML = `<div class="ui ui-movil d-s2t">
-          <div class="movil-top">Bar La Ribera · Lucía</div>
-          <div class="d-paso">
-            <p class="movil-t">¿Cuánta propina?</p>
-            <div class="propinas" role="group" aria-label="Importe de la propina">
-              <button type="button" data-v="1" aria-pressed="false">1 €</button><button type="button" data-v="2" class="sel" aria-pressed="true">2 €</button><button type="button" data-v="5" aria-pressed="false">5 €</button><button type="button" data-v="otra" aria-pressed="false">Otra</button>
-            </div>
-            <div class="d-otra" hidden><button type="button" data-d="-0.5" aria-label="Quitar 50 céntimos">−</button><output aria-live="polite">3,00 €</output><button type="button" data-d="0.5" aria-label="Añadir 50 céntimos">+</button></div>
-            <button type="button" class="movil-btn d-pagar">Pagar 2,00 € con Apple Pay</button>
-            <p class="movil-nota">Lucía la recibe al momento</p>
-          </div>
-        </div>
-        <div class="d-aviso" hidden><b>Móvil de Lucía · ahora</b><span class="d-aviso-t"></span><em>Panel del equipo · hoy: <span class="d-n">14</span> propinas · <span class="d-tot">31,50 €</span></em></div>`;
-        const pagar = c.querySelector('.d-pagar'), panelOtra = c.querySelector('.d-otra'), salida = panelOtra.querySelector('output');
-        const pinta = () => { pagar.textContent = `Pagar ${euros(imp)} con Apple Pay`; salida.textContent = euros(otra); };
-        c.querySelector('.propinas').addEventListener('click', (e) => {
-          const b = e.target.closest('button'); if (!b) return;
-          c.querySelectorAll('.propinas button').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-          const esOtra = b.dataset.v === 'otra';
-          panelOtra.hidden = !esOtra; imp = esOtra ? otra : Number(b.dataset.v); pinta();
-        });
-        panelOtra.addEventListener('click', (e) => {
-          const b = e.target.closest('button'); if (!b) return;
-          otra = Math.min(50, Math.max(0.5, otra + Number(b.dataset.d))); imp = otra; pinta();
-        });
-        pagar.addEventListener('click', async () => {
-          pagar.disabled = true; pagar.classList.add('d-cargando'); pagar.textContent = 'Procesando…';
-          await espera(1000); if (!x.vivo()) return;
-          c.querySelector('.d-paso').innerHTML = `<div class="d-ok" aria-hidden="true"></div><p class="movil-t">¡Gracias!</p><p class="d-linea" role="status">Has dejado <b>${euros(imp)}</b> a Lucía.</p><p class="movil-nota">Pago completado · sin registrarte</p>`;
-          await espera(500); if (!x.vivo()) return;
-          const aviso = c.querySelector('.d-aviso');
-          aviso.querySelector('.d-aviso-t').textContent = `Has recibido ${euros(imp)} de propina · Mesa 4`;
-          aviso.querySelector('.d-n').textContent = '15';
-          aviso.querySelector('.d-tot').textContent = euros(31.5 + imp);
-          aviso.hidden = false;
-          x.pista('Así lo ve el cliente… y así le llega a Lucía.'); x.hecho();
-        });
-      },
-    },
-
     /* ---------- GM Bar: el plano del local en directo ---------- */
     gmbar: {
       pista: 'Toca una mesa: libre, ocupada o la que está pidiendo.',
@@ -347,45 +302,98 @@
 
     /* ---------- Print3D: configurar un pedido y verlo imprimirse por capas ---------- */
     print3d: {
-      pista: 'Elige modelo, material y color, y haz el pedido.',
+      pista: 'Elige modelo, material y color, y pide. Arrastra la pieza para girarla.',
       pintar(c, x) {
-        const MOD = [['Macetero geométrico', 18], ['Soporte de móvil', 9], ['Figura de dragón', 26]];
+        /* Cada modelo es un perfil por capas: t (0 abajo, 1 arriba) → ancho, fondo, giro y forma. */
+        const HEX = 'polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%)';
+        const OCT = 'polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%)';
+        const MOD = [
+          { n: 'Macetero', p: 18, h: '2 h 10 min', f: t => ({ w: 74 + t * 34, d: 64 + t * 30, r: 0, cp: HEX }) },
+          { n: 'Jarrón', p: 22, h: '2 h 45 min', f: t => { const w = 56 + Math.sin(t * Math.PI * .9 + .25) * 30; return { w, d: w, r: t * 90, cp: 'none', br: '9%' }; } },
+          { n: 'Figura', p: 26, h: '3 h 20 min', f: t => { if (t < .14) return { w: 86, d: 86, r: 0, cp: OCT }; const k = (t - .57) / .43; const w = Math.max(26, 108 * Math.sqrt(Math.max(0, 1 - k * k))); return { w, d: w, r: t * 45, cp: OCT }; } },
+        ];
         const MAT = [['PLA', 1], ['PETG', 1.2], ['Resina', 1.6]];
-        const COL = [['Lila', '#a78bfa'], ['Negro', '#3a3f4d'], ['Blanco', '#e9e6f5']];
+        const COL = [['Lila', '#9b7bff'], ['Grafito', '#4a505e'], ['Marfil', '#efe9dc'], ['Coral', '#ff7a6b']];
+        const N = 34, PASO = 3;
         let mo = 0, ma = 1, co = 0, ocupado = false;
-        const grupo = (nombre, l, sel) => `<div class="d-ops" role="group" aria-label="${nombre}" data-g="${nombre}">${l.map((o, i) => `<button type="button" class="d-op${i === sel ? ' sel' : ''}" data-i="${i}" aria-pressed="${i === sel}">${o[0]}</button>`).join('')}</div>`;
-        c.innerHTML = `<div class="ui ui-print"><div class="ui-barra"><b>Print3D</b><span class="d-est">Configura tu pedido</span></div>
-          ${grupo('Modelo', MOD, mo)}${grupo('Material', MAT, ma)}${grupo('Color', COL, co)}
-          <div class="capas">${Array.from({ length: 12 }, (_, i) => `<i style="--w:${60 + Math.sin(i * .6) * 25}%"></i>`).join('')}</div>
-          <div class="ui-fila"><span class="d-mod">Macetero geométrico</span><b class="d-precio">21,60 €</b><span>Fabricante</span><b class="d-fab">sin asignar</b></div>
-          <button type="button" class="d-accion d-pedir">Pedir</button></div>`;
-        const capas = [...c.querySelectorAll('.capas i')];
-        const pinta = () => {
-          c.querySelector('.d-mod').textContent = MOD[mo][0];
-          c.querySelector('.d-precio').textContent = euros(MOD[mo][1] * MAT[ma][1]);
-          c.querySelector('.capas').style.setProperty('--tinta', COL[co][1]);
+        const seg = (nombre, l, sel) => `<div class="p3-seg" role="group" aria-label="${nombre}" data-g="${nombre}">${l.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === sel}">${o.n || o[0]}</button>`).join('')}</div>`;
+        c.innerHTML = `<div class="p3-iphone"><div class="p3-pantalla">
+            <div class="p3-estado"><span>9:41</span><i class="p3-isla"></i><span class="p3-iconos" aria-hidden="true"><b></b><b></b><b></b><b></b></span></div>
+            <header class="p3-cab"><small>Pedido nuevo</small><h4>Print3D</h4></header>
+            <div class="p3-visor" aria-label="Vista 3D de la pieza">
+              <div class="p3-escena"><div class="p3-inclina"><div class="p3-gira">
+                <div class="p3-cama"></div><div class="p3-pieza"></div>
+              </div><div class="p3-boquilla" hidden><i></i></div></div></div>
+              <span class="p3-chip d-est">Vista previa</span>
+              <div class="p3-barra" hidden><i></i></div>
+            </div>
+            ${seg('Modelo', MOD, mo)}${seg('Material', MAT, ma)}
+            <div class="p3-colores" role="group" aria-label="Color">${COL.map((o, i) => `<button type="button" data-i="${i}" aria-pressed="${i === co}" aria-label="${o[0]}" style="--col:${o[1]}"></button>`).join('')}<span class="p3-col-n">Lila</span></div>
+            <dl class="p3-lista"><div><dt>Fabricante</dt><dd class="d-fab">Se asigna al pedir</dd></div><div><dt>Tiempo</dt><dd class="d-tiempo">2 h 10 min</dd></div></dl>
+            <button type="button" class="p3-pedir d-pedir">Pedir · <span class="d-precio">21,60 €</span></button>
+            <i class="p3-home"></i>
+          </div></div>`;
+        const pieza = c.querySelector('.p3-pieza'), est = c.querySelector('.d-est'), boq = c.querySelector('.p3-boquilla');
+        const barra = c.querySelector('.p3-barra'), pedir = c.querySelector('.d-pedir'), visor = c.querySelector('.p3-visor');
+        let capas = [];
+        const construye = () => {
+          const f = MOD[mo].f;
+          pieza.innerHTML = Array.from({ length: N }, (_, i) => {
+            const t = i / (N - 1), s = f(t);
+            return `<i style="--w:${s.w.toFixed(1)}px;--d:${s.d.toFixed(1)}px;--z:${(i * PASO + 2).toFixed(1)}px;--r:${s.r.toFixed(1)}deg;--luz:${(.62 + t * .38).toFixed(2)};clip-path:${s.cp};border-radius:${s.br || 0}"></i>`;
+          }).join('');
+          capas = [...pieza.children];
         };
+        const pinta = () => {
+          c.querySelector('.d-precio').textContent = euros(MOD[mo].p * MAT[ma][1]);
+          c.querySelector('.d-tiempo').textContent = MOD[mo].h;
+          c.querySelector('.p3-col-n').textContent = COL[co][0];
+          visor.style.setProperty('--tinta', COL[co][1]);
+        };
+        /* Arrastrar para girar e inclinar la vista. */
+        let arr = null, giro = 0, inc = 62;
+        visor.addEventListener('pointerdown', (e) => { arr = { x: e.clientX, y: e.clientY, g: giro, i: inc }; visor.setPointerCapture(e.pointerId); visor.classList.add('arrastra'); });
+        visor.addEventListener('pointermove', (e) => {
+          if (!arr) return;
+          giro = arr.g + (e.clientX - arr.x) * .6; inc = Math.max(35, Math.min(80, arr.i - (e.clientY - arr.y) * .3));
+          visor.style.setProperty('--giro-u', giro + 'deg'); visor.style.setProperty('--inc', inc + 'deg');
+        });
+        const suelta = () => { arr = null; visor.classList.remove('arrastra'); };
+        visor.addEventListener('pointerup', suelta); visor.addEventListener('pointercancel', suelta);
+
         c.addEventListener('click', async (e) => {
-          const b = e.target.closest('.d-op');
-          if (b && !ocupado) {
-            const g = b.closest('[data-g]').dataset.g, i = Number(b.dataset.i);
-            if (g === 'Modelo') mo = i; else if (g === 'Material') ma = i; else co = i;
-            b.parentElement.querySelectorAll('.d-op').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+          const b = e.target.closest('.p3-seg button, .p3-colores button');
+          if (b) {
+            if (ocupado) return;
+            const g = b.parentElement.dataset.g, i = Number(b.dataset.i);
+            if (g === 'Modelo') { mo = i; construye(); } else if (g === 'Material') ma = i; else co = i;
+            b.parentElement.querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+            pieza.classList.remove('impresa'); est.textContent = 'Vista previa';
             pinta(); return;
           }
           if (!e.target.closest('.d-pedir') || ocupado) return;
-          ocupado = true; e.target.closest('.d-pedir').disabled = true;
-          c.querySelector('.d-fab').textContent = `${MAT[ma][0]} · Taller Lucena`;
-          capas.forEach(k => k.classList.remove('impresa'));
-          for (let i = 0; i < capas.length; i++) {
-            c.querySelector('.d-est').textContent = `Imprimiendo capa ${i + 1} / ${capas.length}`;
-            capas[i].classList.add('impresa'); await espera(200); if (!x.vivo()) return;
+          ocupado = true; pedir.disabled = true; c.classList.add('p3-ocupado');
+          capas.forEach(k => k.classList.remove('puesta')); pieza.classList.add('imprimiendo'); pieza.classList.remove('impresa');
+          est.textContent = 'Laminando el modelo…';
+          await espera(900); if (!x.vivo()) return;
+          c.querySelector('.d-fab').textContent = `Taller Lucena · ${MAT[ma][0]}`;
+          boq.hidden = false; barra.hidden = false;
+          for (let i = 0; i < N; i++) {
+            capas[i].classList.add('puesta');
+            boq.style.setProperty('--z', (i * PASO + 4) + 'px');
+            barra.style.setProperty('--p', ((i + 1) / N * 100).toFixed(1) + '%');
+            est.textContent = `Imprimiendo · capa ${i + 1} de ${N}`;
+            await espera(110); if (!x.vivo()) return;
           }
-          c.querySelector('.d-est').textContent = 'Listo · enviado a domicilio (ficticio)';
-          ocupado = false; e.target.closest('.d-pedir') && (e.target.closest('.d-pedir').disabled = false);
+          boq.hidden = true; barra.hidden = true;
+          pieza.classList.remove('imprimiendo'); pieza.classList.add('impresa');
+          est.textContent = 'Control de calidad…';
+          await espera(700); if (!x.vivo()) return;
+          est.textContent = 'Listo · en reparto (ficticio)';
+          ocupado = false; pedir.disabled = false; c.classList.remove('p3-ocupado');
           x.pista('Del pedido a la impresora más cercana, con el precio calculado al momento.'); x.hecho();
         });
-        pinta();
+        construye(); pinta();
       },
     },
 
@@ -536,7 +544,10 @@
   };
 
   /* Proyectos que enseñan su web real, en directo, en lugar de una demo con datos ficticios */
-  const WEBS = { shercoit: { url: 'https://shercoit.com/inicio/', dominio: 'shercoit.com/inicio/' } };
+  const WEBS = {
+    shercoit: { url: 'https://shercoit.com/inicio/', dominio: 'shercoit.com/inicio/' },
+    scan2tips: { url: 'https://www.scan2tips.com/', dominio: 'scan2tips.com' },
+  };
 
   /* La demo se abre superpuesta a la ficha, en su propia capa, desde el botón «Ver app». */
   let capa = null, origenCapa = null, apagados = [], turno = 0;
