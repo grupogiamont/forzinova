@@ -1,0 +1,16 @@
+  /* ---------- Pie ---------- */
+  .pie { background: var(--fondo-2); padding: 120px var(--margen) 34px; overflow: hidden; }
+  .pie-llamada { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 30px; }
+  .pie-llamada h2 { font-size: clamp(32px, 5vw, 84px); letter-spacing: -0.03em; }
+  .pie .grande { margin: 90px calc(var(--margen) * -1) 0; font-family: var(--display); font-weight: 900; font-style: italic; font-size: 13.6vw; line-height: .86; letter-spacing: -0.01em; color: var(--oro); text-align: center; white-space: nowrap; }
+  .pie .filas { padding-right: 84px; margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 30px; font-size: 19px; font-weight: 600; }
+  .pie .filas a { text-decoration: none; padding: 8px 0; }
+  .pie .filas a:hover { color: var(--oro-claro); }
+  .pie .filas nav { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+
+  .volver { position: fixed; right: var(--margen); bottom: 22px; z-index: 20; width: 58px; padding: 0; background: none; border: 0; color: var(--oro); opacity: 0; visibility: hidden; transform: translateY(16px) rotate(-60deg); transition: opacity .3s, transform .5s var(--suave), visibility .3s; }
+  .volver.visible { opacity: 1; visibility: visible; transform: none; }
+  .volver svg { display: block; width: 100%; }
+  .volver .logo-fz { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .6)) drop-shadow(0 0 10px rgba(232, 196, 74, .35)); }
+  .volver:hover { color: var(--oro-claro); transform: rotate(60deg); }
+

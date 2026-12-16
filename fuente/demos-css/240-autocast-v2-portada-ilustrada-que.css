@@ -1,0 +1,5 @@
+/* ---------- Autocast v2: portada ilustrada que respira, fondo vivo, extras de escucha ---------- */
+.demo-marco .ios .ios-pantalla:has(.ac)::before { content: ''; position: absolute; inset: -20%; pointer-events: none; background: radial-gradient(40% 30% at 25% 20%, rgba(255, 170, 90, .28), transparent 70%), radial-gradient(45% 35% at 80% 55%, rgba(190, 110, 60, .25), transparent 70%); animation: acDeriva 18s ease-in-out infinite alternate; }
+@keyframes acDeriva { to { transform: translate(6%, 8%) rotate(8deg); } }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .ios-pantalla:has(.ac)::before, .demo-marco .ios .ac .ac-ventana, .demo-marco .ios .ios-app .ac .ac-fav.pop { animation: none !important; } .demo-marco .ios .ac .ac-arte { transition: none; } }
+

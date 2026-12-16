@@ -1,0 +1,23 @@
+  /* ---------- Capacidades: campo de oro con franjas hexagonales ---------- */
+  .capacidades { background: var(--oro); color: #050a14; padding: 150px 0 160px; overflow: hidden; }
+  .capacidades :focus-visible { outline-color: #050a14; }
+  .cap-cab { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: end; padding: 0 var(--margen); }
+  .cap-cab h2 { font-size: clamp(31px, 6.4vw, 112px); letter-spacing: -0.035em; line-height: .96; }
+  .cap-cab p { font-size: clamp(19px, 1.5vw, 23px); font-weight: 600; max-width: 34ch; padding-bottom: 10px; }
+  .franjas { list-style: none; margin: 70px 0 0; padding: 0; display: grid; gap: 7px; }
+  .franja-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 5fr); gap: 36px; align-items: center; min-height: 128px; padding: 22px calc(var(--margen) + 46px); background: #050a14; color: var(--tinta);
+    clip-path: polygon(40px 0, calc(100% - 40px) 0, 100% 50%, calc(100% - 40px) 100%, 40px 100%, 0 50%); transition: background .3s, transform .5s var(--suave); }
+  .franja:nth-child(odd) .franja-in { margin: 0 6vw 0 -6vw; padding-left: calc(6vw + var(--margen)); }
+  .franja:nth-child(even) .franja-in { margin: 0 -6vw 0 6vw; padding-right: calc(6vw + var(--margen)); }
+  .franja:hover .franja-in { background: #0e1a30; }
+  .franja:nth-child(odd):hover .franja-in { transform: translateX(14px); }
+  .franja:nth-child(even):hover .franja-in { transform: translateX(-14px); }
+  .franja h3 { font-size: clamp(22px, 2.5vw, 40px); color: var(--oro-claro); line-height: 1.04; }
+  .franja p { font-size: 19px; }
+  .usan { display: flex; flex-wrap: wrap; gap: 2px 4px; }
+  .usan button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 10px; background: none; border: 0; font-weight: 600; font-size: 17px; text-align: left; }
+  .usan button::before { content: ''; flex: none; width: 13px; height: 15px; clip-path: var(--hex); background: var(--c); transition: transform .25s var(--suave); }
+  .usan button:hover { color: var(--c); }
+  .usan button:hover::before { transform: scale(1.5) rotate(60deg); }
+  .franja :focus-visible { outline-color: #fff; }
+

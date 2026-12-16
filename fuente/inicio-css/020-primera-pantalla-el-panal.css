@@ -1,0 +1,63 @@
+  /* ---------- Primera pantalla: el panal ---------- */
+  .colmena { position: relative; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; overflow: hidden; overflow: clip; }
+  .panal { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 64% 44%; }
+  .panal3d { position: absolute; left: 64%; top: 45%; width: 0; height: 0; transform-style: preserve-3d;
+    --rx: 33deg; --rz: -7deg; --sr: 24deg; --sz: -260px; --s: 0; --mx: 0; --my: 0;
+    transform: rotateX(calc(var(--rx) + var(--s) * var(--sr) - var(--my) * 7deg)) rotateY(calc(var(--mx) * 9deg)) rotateZ(var(--rz)) translateZ(calc(var(--s) * var(--sz)));
+    transition: transform .45s ease-out; }
+  .deco { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  .celda, .hueca { position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * 1.1547); margin: calc(var(--w) * -.57735) 0 0 calc(var(--w) * -.5);
+    clip-path: var(--hex); transform: translate3d(var(--x), var(--y), calc(var(--z, 0px) + var(--p, 0px)));
+    animation: respira 4.8s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -.6s); }
+  @keyframes respira { from { translate: 0 0 0; } to { translate: 0 0 24px; } }
+  .hueca { background: rgba(201, 162, 39, .2); transition: transform 1.4s var(--suave), background 1.4s; }
+  .hueca::before { content: ''; position: absolute; inset: 1.5px; clip-path: var(--hex); background: #070d1a; }
+  .hueca:hover { --z: 34px; background: var(--oro); transition-duration: .15s; }
+  .celda { padding: 0; border: 0; background: var(--c); color: #fff; text-align: center; transition: transform .45s var(--suave), opacity .4s; }
+  .dentro { position: absolute; inset: 3px; clip-path: var(--hex); background: color-mix(in srgb, var(--c) 13%, #0a1322); overflow: hidden; transition: inset .25s, background .3s; }
+  .dentro::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 38%, #0a1322 61%); }
+  .mini { position: absolute; left: 50%; top: 12%; width: 320px; margin-left: -160px; transform: scale(var(--k)); transform-origin: 50% 0; pointer-events: none; }
+  .mini .ui { box-shadow: none; }
+  .celda-nombre { position: absolute; z-index: 1; left: 9%; right: 9%; top: 62%; font-family: var(--display); font-weight: 700; font-size: clamp(11px, calc(var(--w) * .086), 16px); line-height: 1.08; }
+  .celda:hover, .celda:focus-visible { --z: 66px; }
+  .celda:hover .dentro { background: color-mix(in srgb, var(--c) 26%, #0a1322); }
+  .celda:focus-visible { outline: none; background: #fff; }
+  .celda:focus-visible .dentro { inset: 6px; }
+  .panal.filtrando .celda:not(.luz):not(.tu) { opacity: .26; }
+  .celda.luz { --z: calc(22px + var(--n) * 24px); }
+  .celda.luz .dentro { inset: 5px; background: color-mix(in srgb, var(--c) 30%, #0a1322); }
+
+  /* Celda central: «Tu proyecto» se ensambla con siete piezas (seis del anillo y el núcleo: el logo) */
+  .celda.tu { --c: var(--oro); background: var(--oro); }
+  .celda.tu .dentro { background: #050a14; }
+  .celda.tu .dentro::after { display: none; }
+  .tu svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .tu .hueco-pieza { fill: none; stroke: rgba(201, 162, 39, .34); stroke-width: 1; stroke-dasharray: 3 3; }
+  .tu .pieza { fill: var(--oro); opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); transform-box: fill-box; transform-origin: center; transition: transform .6s var(--suave), opacity .35s; }
+  .tu .pieza:nth-of-type(even) { fill: var(--oro-claro); }
+  .tu .pieza.on { opacity: 1; transform: none; }
+  .tu-txt { position: absolute; z-index: 1; left: 0; right: 0; top: 50%; transform: translateY(-50%); font-weight: 700; font-size: clamp(12px, calc(var(--w) * .095), 16px); line-height: 1; color: var(--oro-claro); transition: color .3s; }
+  .tu.nucleo .tu-txt { color: #050a14; }
+  .tu.completa { --z: 80px; }
+
+  .portada { position: relative; z-index: 2; align-self: center; padding: 96px var(--margen) 24px; max-width: 760px; pointer-events: none; }
+  .portada h1 { font-size: clamp(38px, 4.5vw, 78px); line-height: 1; letter-spacing: -0.03em; text-shadow: 0 0 30px #050a14, 0 0 8px #050a14; }
+  .portada h1 em { font-style: normal; color: var(--oro-claro); }
+  .portada .sub { margin-top: 26px; font-size: clamp(19px, 1.5vw, 23px); max-width: 31ch; text-shadow: 0 0 18px #050a14, 0 0 6px #050a14; }
+  .portada .btn { margin-top: 30px; pointer-events: auto; }
+
+  .muelle { position: relative; z-index: 3; background: var(--fondo-2); padding: 16px var(--margen) 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 28px; align-items: end; }
+  .muelle-estado { grid-column: 1 / -1; font-size: 18px; font-weight: 600; color: var(--tinta-2); min-height: 1.5em; }
+  .muelle-estado b { color: var(--oro-claro); }
+  .piezas { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pieza-btn { display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 16px 0 12px; background: var(--fondo-3); border: 0; font-weight: 600; font-size: 17px; white-space: nowrap; transition: background .2s, color .2s, transform .2s var(--suave); }
+  .pieza-btn svg { width: 18px; flex: none; color: var(--oro-claro); }
+  .pieza-btn svg polygon { fill: none; stroke: currentColor; stroke-width: 10; transition: fill .2s; }
+  .pieza-btn:hover { background: #1b2b47; }
+  .pieza-btn:active { transform: scale(.96); }
+  .pieza-btn[aria-pressed="true"] { background: var(--oro); color: var(--fondo); font-weight: 700; }
+  .pieza-btn[aria-pressed="true"] svg { color: var(--fondo); }
+  .pieza-btn[aria-pressed="true"] svg polygon { fill: currentColor; }
+  .muelle .btn { min-height: 48px; padding: 0 24px; white-space: nowrap; }
+  .muelle.aviso .muelle-estado { color: var(--oro-claro); }
+

@@ -1,0 +1,75 @@
+/* ---------- GM Bar: gestión de sala nocturna, tema oscuro neón ---------- */
+.demo-marco .ios .ios-pantalla:has(.gb) { background: radial-gradient(90% 40% at 50% 0%, #2a0f3d 0%, #0d0a16 60%, #08070d 100%); }
+.demo-marco .ios .ios-pantalla:has(.gb) .ios-estado { color: #fff; }
+.demo-marco .ios .ios-pantalla:has(.gb) .ios-home { background: rgba(255, 255, 255, .7); }
+.demo-marco .ios .ios-pantalla:has(.gb) :is(.ios-app, .ui, .ui-barra) { background: transparent; }
+.demo-marco .ios .gb { gap: 8px; color: #fff; }
+.demo-marco .ios .gb .ui-barra b { color: #fff; }
+.demo-marco .ios .gb .ui-barra span { display: flex; align-items: center; gap: 6px; color: #a89bb8; }
+.demo-marco .ios .gb .gb-vivo { width: 7px; height: 7px; border-radius: 50%; background: #ff375f; box-shadow: 0 0 0 0 rgba(255, 55, 95, .6); animation: gbVivo 1.8s infinite; }
+@keyframes gbVivo { 70% { box-shadow: 0 0 0 6px rgba(255, 55, 95, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 55, 95, 0); } }
+.demo-marco .ios .gb .gb-kpis { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; }
+.demo-marco .ios .gb .gb-kpis > div { position: relative; padding: 7px 8px; border-radius: 14px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); overflow: hidden; }
+.demo-marco .ios .gb .gb-kpis small { display: block; font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: #8e8399; }
+.demo-marco .ios .gb .gb-kpis b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; color: #fff; }
+.demo-marco .ios .gb .gb-kpis b em { font-style: normal; font-size: 10px; font-weight: 600; color: #8e8399; }
+.demo-marco .ios .gb .gb-kpis > div > svg { display: block; width: 100%; height: 12px; margin-top: 3px; }
+.demo-marco .ios .gb .gb-aforo { display: flex; align-items: center; gap: 6px; }
+.demo-marco .ios .gb .gb-aforo svg { flex: none; width: 34px; height: 34px; }
+.demo-marco .ios .gb .gb-aro { transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1); filter: drop-shadow(0 0 2px rgba(255, 55, 95, .7)); }
+.demo-marco .ios .gb .gb-barra { display: block; height: 4px; margin-top: 7px; border-radius: 99px; background: rgba(255, 255, 255, .12); }
+.demo-marco .ios .gb .gb-barra i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #64d2ff, #0a84ff); transition: width .6s; }
+/* Plano de la sala */
+.demo-marco .ios .gb .gb-plano { position: relative; height: 168px; border-radius: 16px; background: linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 14px 14px, linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px) 0 0 / 14px 14px, #110d1b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); overflow: hidden; }
+.demo-marco .ios .gb .gb-dj { position: absolute; left: 41%; right: 41%; top: 6%; height: 13%; display: grid; place-items: center; border-radius: 6px; background: #1f1630; box-shadow: inset 0 0 0 1px rgba(191, 90, 242, .5), 0 0 14px rgba(191, 90, 242, .35); font-size: 9px; font-weight: 800; letter-spacing: .12em; color: #d8a8ff; }
+.demo-marco .ios .gb .gb-pista { position: absolute; left: 39%; right: 39%; top: 24%; height: 50%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; border-radius: 6px; background: rgba(0, 0, 0, .4); }
+.demo-marco .ios .gb .gb-pista i { border-radius: 2px; background: #bf5af2; opacity: .25; animation: gbLuz 2.4s ease-in-out infinite; }
+.demo-marco .ios .gb .gb-pista i:nth-child(3n+2) { background: #64d2ff; animation-delay: -.6s; }
+.demo-marco .ios .gb .gb-pista i:nth-child(4n+1) { background: #ff375f; animation-delay: -1.2s; }
+.demo-marco .ios .gb .gb-pista i:nth-child(5n+3) { animation-delay: -1.8s; }
+@keyframes gbLuz { 50% { opacity: .85; box-shadow: 0 0 8px currentColor; } }
+.demo-marco .ios .gb .gb-barra-sala { position: absolute; left: 36%; right: 36%; bottom: 5%; height: 12%; display: grid; place-items: center; border-radius: 99px 99px 6px 6px; background: linear-gradient(#3a2a12, #22180a); box-shadow: inset 0 0 0 1px rgba(255, 196, 77, .45); font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #ffcc66; }
+.demo-marco .ios .ios-app .gb .gb-mesa { position: absolute; display: grid; place-items: center; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 0; border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .28); font-size: 10.5px; font-weight: 700; color: #b8afc4; cursor: pointer; transition: background .3s, box-shadow .3s, transform .15s, color .3s; }
+.demo-marco .ios .ios-app .gb .gb-mesa.vip { width: 26px; height: 38px; margin: -19px 0 0 -13px; border-radius: 9px; }
+.demo-marco .ios .ios-app .gb .gb-mesa:active { transform: scale(.9); }
+.demo-marco .ios .ios-app .gb .gb-mesa.ocupada { background: #0a84ff; box-shadow: 0 0 12px rgba(10, 132, 255, .55); color: #fff; }
+.demo-marco .ios .ios-app .gb .gb-mesa.pide { background: #ff9f0a; box-shadow: 0 0 0 0 rgba(255, 159, 10, .6); color: #2a1600; animation: gbPide 1.5s infinite; }
+@keyframes gbPide { 70% { box-shadow: 0 0 0 8px rgba(255, 159, 10, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 159, 10, 0); } }
+.demo-marco .ios .ios-app .gb .gb-mesa.sel { outline: 2px solid #fff; outline-offset: 2px; }
+/* Hoja del pedido */
+.demo-marco .ios .gb .gb-hoja { min-height: 118px; padding: 9px 10px; border-radius: 16px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.demo-marco .ios .gb .gb-hoja header { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 6px; }
+.demo-marco .ios .gb .gb-hoja header b { font-size: 15px; }
+.demo-marco .ios .gb .gb-hoja header span { font-size: 11px; color: #8e8399; }
+.demo-marco .ios .gb .gb-hoja header em { font-style: normal; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(255, 159, 10, .18); color: #ffb340; }
+.demo-marco .ios .gb .gb-hoja ul { margin: 6px 0 8px; padding: 0; list-style: none; }
+.demo-marco .ios .gb .gb-hoja li { display: flex; gap: 6px; padding: 3px 0; font-size: 12.5px; color: #e6e0ee; border-bottom: 1px solid rgba(255, 255, 255, .06); }
+.demo-marco .ios .gb .gb-hoja li span { width: 20px; color: #8e8399; }
+.demo-marco .ios .gb .gb-hoja li b { margin-left: auto; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .ios-app .gb .gb-cobrar { position: relative; width: 100%; padding: 10px; border-radius: 12px; background: linear-gradient(135deg, #bf5af2, #ff375f); box-shadow: 0 8px 20px -8px rgba(255, 55, 95, .8); color: #fff !important; font-size: 14px; font-weight: 700; overflow: hidden; }
+.demo-marco .ios .ios-app .gb .gb-cobrar.nfc::before, .demo-marco .ios .ios-app .gb .gb-cobrar.nfc::after { content: ''; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .8); animation: gbNfc 1s ease-out infinite; }
+.demo-marco .ios .ios-app .gb .gb-cobrar.nfc::after { animation-delay: .5s; }
+@keyframes gbNfc { from { transform: scale(.4); opacity: 1; } to { transform: scale(9); opacity: 0; } }
+.demo-marco .ios .ios-app .gb .gb-cobrar.ok { background: #30d158; box-shadow: 0 8px 20px -8px rgba(48, 209, 88, .8); }
+.demo-marco .ios .ios-app .gb .gb-cobrar span { position: relative; }
+.demo-marco .ios .gb .gb-vacia { margin: 0; font-size: 12.5px; line-height: 1.45; color: #a89bb8; }
+.demo-marco .ios .gb .gb-feed { margin: 0; padding: 0; list-style: none; }
+.demo-marco .ios .gb .gb-feed li { display: flex; gap: 8px; padding: 3px 2px; font-size: 11.5px; color: #a89bb8; }
+.demo-marco .ios .gb .gb-feed li.nuevo { color: #fff; animation: tAparece .5s ease-out; }
+.demo-marco .ios .gb .gb-feed time { font-variant-numeric: tabular-nums; color: #6f6680; }
+.demo-marco .ios .gb .gb-tabs { display: flex; justify-content: space-around; margin: 0 -14px -8px; padding: 7px 0 2px; border-top: 1px solid rgba(255, 255, 255, .08); background: rgba(20, 16, 30, .7); backdrop-filter: blur(12px); }
+.demo-marco .ios .gb .gb-tabs span { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: #6f6680; }
+.demo-marco .ios .gb .gb-tabs i { width: 18px; height: 18px; border-radius: 5px; background: currentColor; opacity: .7; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.demo-marco .ios .gb .gb-tabs span:nth-child(1) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .gb .gb-tabs span:nth-child(2) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 2h12l1 3v17l-3-2-3 2-3-2-3 2-3-2V5zM8 8h8v2H8zm0 4h8v2H8z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .gb .gb-tabs span:nth-child(3) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6h18v12H3zM3 9h18v2H3z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .gb .gb-tabs span:nth-child(4) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Ccircle cx='17' cy='9' r='3'/%3E%3Cpath d='M1 21c0-5 4-7 8-7s8 2 8 7zM18 14c3 0 5 2 5 6h-4c0-2-.4-4-1-6z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .gb .gb-tabs span.on { color: #ff375f; }
+.demo-marco .ios .gb .gb-tabs span.on i { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .gb :is(.gb-pista i, .gb-vivo, .gb-mesa.pide, .gb-cobrar::before, .gb-cobrar::after) { animation: none !important; } }
+.demo-marco .ios .gb .gb-kpis .gb-aforo > svg { flex: none; width: 36px; height: 36px; margin: 0; }
+.demo-marco .ios .gb .gb-aforo > div { min-width: 0; }
+.demo-marco .ios .gb .gb-aforo b { font-size: 14px; white-space: nowrap; }
+.demo-marco .ios .gb .gb-kpis > div.gb-aforo { padding-right: 4px; gap: 5px; }
+.demo-marco .ios .ios-pantalla:has(.gb) .ios-app { overflow-x: clip; }
+

@@ -1,0 +1,36 @@
+  /* ============ RELIEVE · botones con el acabado del logo: canto de metal dorado, cara facetada y grosor real ============
+     --g es el grosor del canto: sube al pasar el ratón y se hunde al pulsar. */
+  :root { --metal: linear-gradient(135deg, #fff6cf 0%, #f3d36b 22%, #9c7412 50%, #f6dc80 72%, #7a5a0c 100%);
+    --faceta: linear-gradient(112deg, rgba(255, 255, 255, .34) 0 34%, rgba(255, 255, 255, 0) 34.4% 66%, rgba(60, 40, 0, .16) 66.4%);
+    --faceta-oscura: linear-gradient(112deg, rgba(255, 255, 255, .11) 0 34%, rgba(255, 255, 255, 0) 34.4% 66%, rgba(0, 0, 0, .22) 66.4%); }
+  .btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar {
+    --g: 5px; --canto: #6b5010; --canto2: #241a03; --luz: rgba(255, 255, 255, .24); --hondo: rgba(0, 0, 0, .42); --caida: rgba(0, 0, 0, .5); --halo: rgba(232, 196, 74, 0);
+    --relieve: inset 0 1.5px 0 var(--luz), inset 0 -3px 5px var(--hondo), 0 var(--g) 0 var(--canto), 0 calc(var(--g) + 1.5px) 0 var(--canto2), 0 calc(var(--g) * 3) calc(var(--g) * 5) var(--caida), 0 0 32px var(--halo);
+    box-shadow: var(--relieve) !important; transition: transform .22s var(--suave), box-shadow .22s var(--suave), background .25s, color .25s, filter .25s; }
+  .btn:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover, .demo-reiniciar:hover { --g: 7px; transform: translateY(-2px); }
+  .btn:active, .ficha-cerrar:active, .panal-btn:active, .pieza-btn:active, .demo-reiniciar:active { --g: 1px; transform: translateY(4px); transition-duration: .07s; }
+  .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar { --g: 4px; }
+  .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover, .demo-reiniciar:hover { --g: 6px; --halo: rgba(232, 196, 74, .3); }
+  .ficha-cerrar:active, .panal-btn:active, .pieza-btn:active, .demo-reiniciar:active { --g: 1px; transform: translateY(3px); }
+  /* Oro macizo: el botón principal y la pieza elegida */
+  .btn, .pieza-btn[aria-pressed="true"] { --canto: #8a6612; --canto2: #4d3806; --luz: rgba(255, 255, 255, .95); --hondo: rgba(110, 78, 8, .5); --halo: rgba(232, 196, 74, .22);
+    background: var(--faceta), linear-gradient(180deg, #fff3c0 0%, #f3d36b 30%, #cfa52e 68%, #b58a1c 100%); }
+  .btn:hover { --halo: rgba(232, 196, 74, .45); background: var(--faceta), linear-gradient(180deg, #fff8d8 0%, #f8de85 30%, #dab23a 68%, #c29624 100%); }
+  .pieza-btn[aria-pressed="true"] { --g: 2px; transform: translateY(2px); color: #1a1405; }
+  .pieza-btn[aria-pressed="true"]:hover { --g: 3px; transform: translateY(1px); }
+  /* Cristal oscuro con canto dorado: secundarios */
+  .btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"]), .demo-reiniciar { border: 1.5px solid transparent; --canto: #6b5010; --canto2: #241a03; --luz: rgba(255, 255, 255, .24); --hondo: rgba(0, 0, 0, .42); --halo: rgba(232, 196, 74, 0);
+    background: var(--faceta-oscura) padding-box, linear-gradient(170deg, rgba(46, 55, 80, .94), rgba(11, 15, 27, .96)) padding-box, var(--metal) border-box; }
+  .btn.hueco:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:not([aria-pressed="true"]):hover, .demo-reiniciar:hover { --halo: rgba(232, 196, 74, .3);
+    background: var(--faceta-oscura) padding-box, linear-gradient(170deg, rgba(66, 72, 92, .96), rgba(20, 22, 30, .96)) padding-box, var(--metal) border-box; }
+  .btn.hueco:hover { color: #fbe9a8; }
+  .ficha-cerrar { color: #f4f6fa; }
+  .muelle .piezas { padding-bottom: 10px; }
+  html[data-tema="claro"] :is(.btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar) { --caida: rgba(90, 65, 10, .3); }
+  html[data-tema="claro"] :is(.btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"])) { color: #2a2005; --canto: #a37b16; --canto2: #5a4208; --luz: #fff; --hondo: rgba(120, 90, 20, .2);
+    background: var(--faceta) padding-box, linear-gradient(170deg, #fffdf6, #e9dcbd) padding-box, var(--metal) border-box; }
+  html[data-tema="claro"] :is(.btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"])):hover { color: #7a5a0c;
+    background: var(--faceta) padding-box, linear-gradient(170deg, #fffef9, #f1e6ca) padding-box, var(--metal) border-box; }
+  html[data-tema="claro"] .ficha-tipo { color: color-mix(in srgb, var(--c) 48%, #1a1405); }
+  @media (prefers-reduced-motion: reduce) { .btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar { transition: none; } .btn:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover { transform: none; } }
+

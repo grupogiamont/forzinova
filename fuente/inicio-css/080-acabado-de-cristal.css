@@ -1,0 +1,105 @@
+  /* =====================================================================
+     ACABADO DE CRISTAL · vidrio esmerilado sobre el panal de luz.
+     Bloque independiente: borrarlo devuelve el estilo anterior.
+     ===================================================================== */
+  :root {
+    --display: 'Sora', system-ui, sans-serif;
+    --vidrio: rgba(255, 255, 255, .055);
+    --vidrio-2: rgba(255, 255, 255, .09);
+    --filo: rgba(255, 255, 255, .16);
+    --filo-luz: rgba(255, 255, 255, .42);
+    --desenfoque: blur(18px) saturate(150%);
+  }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.035em; }
+  .marca span:last-child, .pie .grande, .ficha-cerrar { font-family: 'Orbitron', system-ui, sans-serif; }
+
+  /* Fondo: la imagen del panal de luz, desenfocada y oscurecida, da algo que refractar */
+  .colmena::before { content: ''; position: absolute; inset: -40px; z-index: 0; pointer-events: none;
+    background: radial-gradient(60% 55% at 64% 44%, rgba(232, 196, 74, .10), transparent 70%), url(medios/portada.jpg) center / cover;
+    filter: blur(3px) brightness(.42) saturate(.75); }
+  .colmena::after { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgba(5, 10, 20, .82) 0%, rgba(5, 10, 20, .35) 45%, rgba(5, 10, 20, .1) 100%), linear-gradient(to top, rgba(5, 10, 20, .9), transparent 30%); }
+  .panal, .portada, .muelle { z-index: 1; }
+  .portada { z-index: 2; }
+  .portada h1, .portada .sub { text-shadow: none; }
+  .portada h1 em { color: #f1d77a; }
+
+  /* Celdas de cristal: filo de luz, cuerpo esmerilado, brillo especular */
+  .celda { background: linear-gradient(150deg, var(--filo-luz), rgba(255, 255, 255, .06) 38%, rgba(255, 255, 255, .02) 62%, color-mix(in srgb, var(--c) 55%, transparent)); }
+  .dentro { inset: 1.5px; background: color-mix(in srgb, var(--c) 7%, rgba(10, 18, 34, .42)); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .dentro::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, .05) 22%, transparent 40%), radial-gradient(120% 60% at 50% 120%, color-mix(in srgb, var(--c) 30%, transparent), transparent 60%); }
+  .dentro::after { background: linear-gradient(to bottom, transparent 40%, rgba(8, 14, 28, .72) 64%); }
+  .mini { opacity: .78; filter: saturate(.7); }
+  .celda-nombre { font-weight: 600; letter-spacing: -0.01em; color: #f4f7fb; }
+  .celda:hover .dentro { background: color-mix(in srgb, var(--c) 14%, rgba(14, 24, 44, .36)); }
+  .celda.luz .dentro { inset: 2px; background: color-mix(in srgb, var(--c) 20%, rgba(14, 24, 44, .38)); }
+  .celda.luz { background: linear-gradient(150deg, #fff, rgba(255, 255, 255, .2) 40%, var(--c)); }
+  .hueca { background: rgba(255, 255, 255, .07); }
+  .hueca::before { inset: 1px; background: rgba(6, 11, 22, .55); }
+  .hueca:hover { background: rgba(255, 255, 255, .5); }
+  .celda.tu { background: linear-gradient(150deg, #fff3c4, var(--oro) 45%, rgba(201, 162, 39, .35)); }
+  .celda.tu .dentro { background: rgba(8, 13, 26, .55); }
+
+  /* Botones: vidrio y oro pulido */
+  /* Botones de oro macizo y de cristal con canto dorado */
+  .btn { position: relative; overflow: hidden; isolation: isolate; border-radius: 999px; padding: 15px 28px; font-weight: 700; letter-spacing: .01em; color: #1a1405; text-shadow: 0 1px 0 rgba(255, 250, 220, .45);
+    background: linear-gradient(180deg, #fff1b8 0%, #f3d36b 28%, #d1a830 58%, #e8c44a 78%, #fbe59a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 0 rgba(120, 85, 10, .55), 0 0 0 1px rgba(120, 85, 10, .65), 0 10px 26px rgba(0, 0, 0, .45), 0 0 26px rgba(232, 196, 74, .22);
+    transition: transform .25s var(--suave), box-shadow .25s, background .25s, color .25s; }
+  .btn::before { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: -1; pointer-events: none; transform: skewX(-22deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); transition: left .7s var(--suave); }
+  .btn:hover { transform: translateY(-2px); background: linear-gradient(180deg, #fff6cf 0%, #f6dc80 28%, #ddb53a 58%, #f0cf5c 78%, #fff0b5 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -2px 0 rgba(120, 85, 10, .5), 0 0 0 1px rgba(120, 85, 10, .6), 0 16px 34px rgba(0, 0, 0, .5), 0 0 40px rgba(232, 196, 74, .4); }
+  .btn:hover::before { left: 120%; }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn.hueco { color: var(--tinta); text-shadow: none; border: 1px solid transparent;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(14, 17, 30, .6) 45%, rgba(14, 17, 30, .72)) padding-box,
+      linear-gradient(135deg, rgba(255, 240, 190, .8), rgba(232, 196, 74, .12) 42%, rgba(232, 196, 74, .12) 58%, rgba(232, 196, 74, .7)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 10px 24px rgba(0, 0, 0, .35); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .btn.hueco::before { background: linear-gradient(90deg, transparent, rgba(255, 240, 190, .22), transparent); }
+  .btn.hueco:hover { color: #fbe9a8;
+    background: linear-gradient(160deg, rgba(232, 196, 74, .16), rgba(14, 17, 30, .5) 45%, rgba(14, 17, 30, .65)) padding-box,
+      linear-gradient(135deg, #fff3c4, rgba(232, 196, 74, .35) 42%, rgba(232, 196, 74, .35) 58%, #e8c44a) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 14px 30px rgba(0, 0, 0, .45), 0 0 28px rgba(232, 196, 74, .25); }
+  .ficha-acciones .btn::after { content: '→'; display: inline-block; margin-left: 2px; transition: transform .25s var(--suave); }
+  .ficha-acciones .btn:hover::after { transform: translateX(4px); }
+  @media (prefers-reduced-motion: reduce) { .btn::before { display: none; } .btn:hover { transform: none; } }
+  .cab .btn { padding: 11px 20px; }
+  .cab nav { padding: 4px; border-radius: 999px; background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .cab nav a:not(.btn) { font-size: 16px; padding: 9px 14px; border-radius: 999px; }
+  .cab nav a:not(.btn):hover { background: var(--vidrio-2); color: var(--tinta); }
+
+  /* Muelle: panel de vidrio flotante */
+  .muelle { margin: 0 var(--margen) var(--margen); border-radius: 22px; background: rgba(12, 20, 38, .5);
+    box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .14), 0 20px 60px rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .pieza-btn { border-radius: 999px; background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); }
+  .pieza-btn:hover { background: var(--vidrio-2); }
+  .pieza-btn[aria-pressed="true"] { background: linear-gradient(180deg, #f3d873, var(--oro)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+
+  /* Fragmentos de interfaz: tarjetas de cristal */
+  .ui { background: rgba(14, 22, 40, .55); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .12); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .mini .ui { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; box-shadow: none; }
+
+  /* Ficha: el proyecto se abre sobre vidrio */
+  .ficha { background: radial-gradient(70% 60% at 75% 50%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), linear-gradient(rgba(5, 10, 20, .86), rgba(5, 10, 20, .94)), url(medios/portada.jpg) center / cover fixed; }
+  .ficha-hex { background: linear-gradient(150deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 45%, color-mix(in srgb, var(--c) 18%, transparent)); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .ficha-frag { box-shadow: 0 40px 80px rgba(0, 0, 0, .45); border-radius: 16px; }
+  .ficha-cerrar { border-radius: 999px; background: var(--vidrio-2); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--filo); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); font-size: 13px; }
+  .ficha-cerrar:hover { background: rgba(255, 255, 255, .18); }
+  .ficha-estado, .ficha-tipo { color: color-mix(in srgb, var(--c) 70%, #fff); }
+
+  /* Capacidades: el campo de oro pasa a franjas de vidrio sobre un resplandor cálido */
+  .capacidades { background: radial-gradient(80% 60% at 20% 0%, rgba(201, 162, 39, .22), transparent 60%), radial-gradient(70% 60% at 100% 100%, rgba(201, 162, 39, .12), transparent 60%), rgba(7, 12, 24, .35); color: var(--tinta); }
+  .capacidades :focus-visible { outline-color: var(--oro-claro); }
+  .cap-cab p { color: var(--tinta-2); font-weight: 500; }
+  .franja-in { background: var(--vidrio); box-shadow: inset 0 0 0 1px var(--filo); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .franja:hover .franja-in { background: var(--vidrio-2); }
+  .franja h3 { color: #f1d77a; }
+
+  /* Pie */
+  .pie { background: linear-gradient(to bottom, #070c18, #050a14); }
+  .pie .grande { background: linear-gradient(180deg, #f6e19a, #9c7a14); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+

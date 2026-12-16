@@ -1,0 +1,10 @@
+  /* ---------- Intro: botón de sonido (efectos de Runway) ---------- */
+  .in-sonido { position: absolute; left: var(--margen); bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border: 0; border-radius: 999px; color: var(--tinta); font: 600 16px/1 var(--texto); cursor: pointer;
+    background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px var(--filo);
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .in-sonido:hover { background: rgba(255, 255, 255, .16); }
+  .in-sonido svg { width: 18px; height: 18px; }
+  .in-sonido[aria-pressed="false"] .ondas { opacity: .25; }
+  .in-sonido[aria-pressed="true"] { color: #f6e19a; box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .55), 0 0 18px rgba(232, 196, 74, .25); }
+  @media (max-width: 760px) { .in-sonido { bottom: 34px; } }

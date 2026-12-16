@@ -1,0 +1,68 @@
+  /* ---------- Método en cristal: tarjetas de vidrio sobre luces que flotan ---------- */
+  .metodo { position: relative; overflow: hidden; isolation: isolate; }
+  .orbes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+  .orbes i { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: flota 18s ease-in-out infinite alternate; }
+  .orbes i:nth-child(1) { width: 46vw; height: 46vw; left: -8vw; top: 18%; background: radial-gradient(circle, rgba(232, 196, 74, .55), transparent 65%); }
+  .orbes i:nth-child(2) { width: 38vw; height: 38vw; right: -6vw; top: 42%; background: radial-gradient(circle, rgba(90, 140, 255, .35), transparent 65%); animation-duration: 23s; animation-delay: -6s; }
+  .orbes i:nth-child(3) { width: 30vw; height: 30vw; left: 38%; bottom: -10%; background: radial-gradient(circle, rgba(201, 162, 39, .4), transparent 65%); animation-duration: 27s; animation-delay: -12s; }
+  .orbes b { position: absolute; width: 180px; aspect-ratio: 1 / 1.1547; clip-path: var(--hex); background: linear-gradient(150deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .02)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: deriva 30s linear infinite; }
+  .orbes b:nth-of-type(1) { right: 8%; top: 8%; }
+  .orbes b:nth-of-type(2) { left: 30%; top: 30%; width: 110px; animation-duration: 40s; animation-direction: reverse; }
+  @keyframes flota { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vw, -4vw) scale(1.15); } }
+  @keyframes deriva { from { transform: rotate(0) translateY(0); } 50% { transform: rotate(180deg) translateY(40px); } to { transform: rotate(360deg) translateY(0); } }
+
+  .salto { position: relative; padding: 30px 30px 34px; border-radius: 26px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .03) 45%, rgba(255, 255, 255, .06));
+    box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .25), 0 30px 70px rgba(0, 0, 0, .35);
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+    transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)); transition: transform .5s var(--suave), box-shadow .4s; }
+  .salto::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(260px circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .16), transparent 60%); transition: opacity .3s; }
+  .salto::after { content: ''; position: absolute; top: -50%; bottom: -50%; width: 40%; left: -60%; pointer-events: none; transform: rotate(20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); }
+  [data-entra].visto .salto::after { animation: barrido 1.6s var(--suave) both; animation-delay: calc(.4s + var(--k, 0) * .25s); }
+  .salto:hover::after { animation: barrido 1.1s var(--suave); }
+  @keyframes barrido { from { left: -60%; } to { left: 130%; } }
+  .salto:nth-child(1) { --k: 0; } .salto:nth-child(2) { --k: 1; } .salto:nth-child(3) { --k: 2; }
+  .salto:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .35), 0 40px 90px rgba(0, 0, 0, .45), 0 0 60px rgba(232, 196, 74, .10); }
+  .paso { position: absolute; top: 22px; right: 24px; padding: 6px 12px; border-radius: 999px; font-family: var(--display); font-weight: 600; font-size: 14px; color: #f1d77a; background: rgba(232, 196, 74, .10); box-shadow: inset 0 0 0 1px rgba(232, 196, 74, .35); }
+
+  /* El hexágono se vuelve un prisma de vidrio que se va llenando */
+  .prisma { position: relative; display: grid; place-items: center; }
+  .prisma svg { position: relative; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .55)) drop-shadow(0 0 18px rgba(232, 196, 74, .28)); }
+  .salto:nth-child(1) .prisma { width: clamp(90px, 8vw, 120px); }
+  .salto:nth-child(2) .prisma { width: clamp(130px, 13vw, 200px); }
+  .salto:nth-child(3) .prisma { width: clamp(170px, 19vw, 300px); }
+  .prisma svg { width: 100% !important; }
+  .prisma [stroke-dasharray] { animation: hormiga 3s linear infinite; }
+  .salto:nth-child(2) .prisma .gira { transform-origin: 50% 50%; transform-box: view-box; animation: prisma-gira 14s linear infinite reverse; }
+  .salto:nth-child(3) .prisma .gema { transform-origin: 50% 50%; transform-box: view-box; animation: late 2.8s ease-in-out infinite; }
+  @keyframes hormiga { to { stroke-dashoffset: -26; } }
+  @keyframes prisma-gira { to { transform: rotate(360deg); } }
+  @keyframes late { 0%, 100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.08); opacity: 1; filter: drop-shadow(0 0 18px #f1d77a); } }
+  .brillo { position: absolute; inset: 0; clip-path: var(--hex); pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .35) 48%, transparent 60%); background-size: 250% 100%; animation: reflejo 5s ease-in-out infinite; animation-delay: calc(var(--k, 0) * 1.2s); }
+  @keyframes reflejo { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+  /* Pie: la llamada final también en vidrio */
+  .pie-llamada { padding: clamp(28px, 4vw, 56px); border-radius: 28px; background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .02)); box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .2); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); }
+  .pie { position: relative; isolation: isolate; }
+  .pie::before { content: ''; position: absolute; z-index: -1; left: 10%; top: 40px; width: 50vw; height: 30vw; border-radius: 50%; background: radial-gradient(circle, rgba(232, 196, 74, .22), transparent 65%); filter: blur(50px); pointer-events: none; }
+
+  @media (max-width: 760px) {
+    .salto { padding: 22px 18px 24px; border-radius: 20px; }
+    .salto .prisma { grid-row: 1 / 3; }
+    .salto:nth-child(1) .prisma { width: 52px; justify-self: center; }
+    .salto:nth-child(2) .prisma { width: 74px; justify-self: center; }
+    .salto:nth-child(3) .prisma { width: 96px; }
+    .paso { top: 12px; right: 12px; font-size: 12px; padding: 4px 9px; }
+    .salto h3 { padding-right: 40px; }
+    .orbes i { filter: blur(40px); }
+    .orbes b { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orbes i, .orbes b, .prisma *, .brillo, .salto::after { animation: none !important; }
+    .salto { transform: none !important; }
+  }
+
+
+

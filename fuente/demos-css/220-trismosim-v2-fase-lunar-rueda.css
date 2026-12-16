@@ -1,0 +1,50 @@
+/* ---------- Trismosim v2: fase lunar, rueda con bandas, big three tocables, lectura por áreas ---------- */
+.demo-marco .ios .t-astro { gap: 7px; }
+.demo-marco .ios .t-astro .t-hoy { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 6px 10px; border-radius: 16px; background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .16); backdrop-filter: blur(10px); }
+.demo-marco .ios .t-astro .t-fase { width: 24px; height: 24px; border-radius: 50%; background: #f6ecc8; box-shadow: inset -8px 0 0 0 #2a1d5c, 0 0 12px rgba(246, 236, 200, .45); }
+.demo-marco .ios .t-astro .t-hoy b { display: block; font-size: 12.5px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .t-astro .t-hoy small { display: block; font-size: 10.5px; color: #b3a6dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .t-astro .t-chip { padding: 3px 8px; border-radius: 999px; background: rgba(246, 208, 122, .16); color: #f6d07a; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.demo-marco .ios .t-astro .t-rueda { position: relative; width: 166px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%; filter: drop-shadow(0 0 22px rgba(150, 110, 255, .5)); }
+.demo-marco .ios .t-astro .t-pl { transition: opacity .3s; }
+.demo-marco .ios .t-astro .t-pl.apagado { opacity: .2; }
+.demo-marco .ios .t-astro .t-halo { transform-box: fill-box; transform-origin: center; animation: tHalo 2.8s ease-in-out infinite; }
+.demo-marco .ios .t-astro .t-pl:not(.t-p-sol):not(.t-p-luna):not(.t-p-asc) .t-halo { animation: none; fill-opacity: .08; }
+@keyframes tHalo { 50% { transform: scale(1.3); fill-opacity: .05; } }
+.demo-marco .ios .t-astro .t-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.demo-marco .ios .ios-app .t-astro .t-tres button { display: block; min-width: 0; padding: 7px 4px 7px; border: 0; border-radius: 14px; text-align: center; background: rgba(255, 255, 255, .07); color: #fff !important; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .16); backdrop-filter: blur(8px); transition: transform .12s ease, background .25s, box-shadow .25s; }
+.demo-marco .ios .ios-app .t-astro .t-tres button:active { transform: scale(.95); }
+.demo-marco .ios .ios-app .t-astro .t-tres button.sel { background: rgba(246, 208, 122, .14); box-shadow: inset 0 0 0 1.2px #f6d07a; }
+.demo-marco .ios .t-astro .t-tres i { display: block; font-style: normal; font-size: 15px; font-weight: 700; line-height: 1.1; color: #ffd36b; }
+.demo-marco .ios .t-astro .t-tres button:nth-child(2) i { color: #e9ecff; }
+.demo-marco .ios .t-astro .t-tres button:nth-child(3) i { color: #ff9ecf; font-size: 11px; line-height: 16.5px; }
+.demo-marco .ios .t-astro .t-tres small { display: block; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: #b3a6dd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .t-astro .t-tres small span { color: #8f84b8; }
+.demo-marco .ios .t-astro .t-tres b { display: block; font-size: 13px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .t-astro .t-tres em { display: block; font-style: normal; font-size: 9.5px; color: #8f84b8; }
+.demo-marco .ios .t-astro .t-fecha input { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .22); color: #fff; color-scheme: dark; }
+.demo-marco .ios .t-astro .t-fecha input.vacia { box-shadow: inset 0 0 0 1.5px #ff6b8a; animation: ezNo .3s ease; }
+.demo-marco .ios .ios-app .t-astro .t-fecha button { background: linear-gradient(135deg, #f8dc8e, #e39a4b); color: #2a1600 !important; box-shadow: 0 6px 16px -8px rgba(246, 190, 100, .8); transition: transform .12s ease; }
+.demo-marco .ios .ios-app .t-astro .t-fecha button:active { transform: scale(.95); }
+.demo-marco .ios .ios-app .t-astro .t-fecha button.calcula { background: linear-gradient(110deg, #e39a4b 30%, #fff1c4 50%, #e39a4b 70%) 0 0 / 200% 100%; animation: itBrillo 1s linear infinite; }
+.demo-marco .ios .t-astro .t-lec { padding: 8px 10px 9px; border-radius: 16px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .14); }
+.demo-marco .ios .t-astro .t-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 10px; background: rgba(0, 0, 0, .25); }
+.demo-marco .ios .ios-app .t-astro .t-tabs button { padding: 4px 0; border: 0; border-radius: 8px; background: transparent; color: #b3a6dd !important; font-size: 11.5px; font-weight: 600; box-shadow: none; transition: background .25s, color .25s; }
+.demo-marco .ios .ios-app .t-astro .t-tabs button[aria-selected="true"] { background: rgba(255, 255, 255, .16); color: #fff !important; }
+.demo-marco .ios .t-astro .t-lectura { margin: 6px 0 5px; min-height: 34px; font-size: 12.5px; line-height: 1.38; color: #d9d0f5; }
+.demo-marco .ios .t-astro .t-lectura.lista { animation: tAparece .45s ease-out; }
+.demo-marco .ios .t-astro .t-lectura b { color: #ffd36b; }
+@keyframes tAparece { from { opacity: 0; transform: translateY(5px); } }
+.demo-marco .ios .t-astro .t-medidores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.demo-marco .ios .t-astro .t-medidores span { font-size: 9.5px; color: #8f84b8; letter-spacing: .03em; }
+.demo-marco .ios .t-astro .t-medidores i { display: block; height: 4px; margin-top: 3px; border-radius: 99px; background: linear-gradient(90deg, #c084fc, #f6d07a) 0 0 / calc(var(--v) * 1%) 100% no-repeat, rgba(255, 255, 255, .12); transition: background-size .6s cubic-bezier(.2, .8, .2, 1); }
+.demo-marco .ios .t-astro .t-consulta { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 9px; padding: 8px 8px 8px 10px; border-radius: 16px; background: linear-gradient(135deg, rgba(139, 92, 246, .35), rgba(217, 70, 239, .25)); box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .2); }
+.demo-marco .ios .t-astro .t-ava { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #f8dc8e, #d946ef); color: #2a1040; font-weight: 800; font-size: 14px; box-shadow: 0 0 0 2px rgba(255, 255, 255, .3); }
+.demo-marco .ios .t-astro .t-consulta b { display: block; font-size: 12.5px; color: #fff; }
+.demo-marco .ios .t-astro .t-consulta small { display: block; font-size: 10.5px; color: #d6c8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .ios-app .t-astro .t-consulta .d-consulta { width: auto; padding: 8px 14px; border: 0; border-radius: 999px; background: #fff; color: #5b21b6 !important; font-size: 12.5px; font-weight: 700; box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4); transition: transform .12s ease; white-space: nowrap; }
+.demo-marco .ios .ios-app .t-astro .t-consulta .d-consulta:active { transform: scale(.94); }
+.demo-marco .ios .ios-app .t-astro .t-consulta .d-consulta:disabled { background: #34c759; color: #fff !important; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .t-astro :is(.t-halo, .t-fecha button.calcula, .t-fecha input.vacia) { animation: none !important; } }
+@media (prefers-reduced-transparency: reduce) { .demo-marco .ios .t-astro :is(.t-hoy, .t-tres button) { backdrop-filter: none; background: #241a4a; } }
+

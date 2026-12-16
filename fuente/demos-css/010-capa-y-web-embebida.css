@@ -1,0 +1,39 @@
+/* Mini demos de las fichas de proyecto (ver demos.js). Se abren en una capa sobre la ficha. --c es el color del proyecto. */
+.demo-capa { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; overflow: auto; padding: 24px 16px; animation: demo-velo .3s ease-out; }
+.demo-velo { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--c) 16%, rgba(5, 9, 18, .82)), rgba(3, 6, 12, .9)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.demo-marco { position: relative; width: min(100%, 460px); animation: demo-sube .45s cubic-bezier(.2, .9, .25, 1.1) both; }
+@media (min-width: 900px) and (min-height: 820px) { .demo-marco { zoom: 1.25; } }
+@keyframes demo-velo { from { opacity: 0; } }
+@keyframes demo-sube { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+.demo-botones { display: inline-flex; gap: 8px; }
+/* Web real embebida (ShercoIT): marco ancho tipo navegador */
+.demo-marco.ancho { width: min(100%, 1180px); zoom: 1; }
+.demo a.demo-reiniciar { display: inline-flex; align-items: center; text-decoration: none; }
+.demo .demo-web { padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; height: min(74vh, 760px); }
+.demo-nav { display: flex; align-items: center; gap: 7px; padding: 9px 14px; background: rgba(5, 9, 18, .7); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .1); }
+.demo-nav i { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(160deg, #f6dc80, #9c7412); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+.demo-nav span { margin-left: 10px; flex: 1; padding: 4px 12px; border-radius: 999px; font-size: 13px; color: #c9d4e6; background: #0a1120; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .08); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco-web { position: relative; background: #0b1220; min-height: 0; }
+.demo-marco-web iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .4s; background: #fff; }
+.demo-marco-web iframe.lista { opacity: 1; }
+.demo-cargando { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #9fb0c9; font-size: 15px; animation: demo-pulso 1.4s ease-in-out infinite; }
+.demo-cargando[hidden] { display: none; }
+@media (max-width: 760px) { .demo .demo-web { height: 68vh; } .demo-botones a.demo-reiniciar { display: none; } }
+.demo .demo-cta { justify-self: center; margin-top: 6px; padding: 11px 22px; font-size: 14px; animation: demo-entra .4s ease-out; }
+.demo .demo-cta[hidden] { display: none; }
+.demo .demo-cta::after { content: '→'; margin-left: 2px; }
+.demo { display: grid; gap: 10px; }
+.demo button { font: inherit; color: inherit; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.demo button:focus-visible, .demo input:focus-visible { outline: 2px solid color-mix(in srgb, var(--c) 70%, #fff); outline-offset: 2px; }
+.demo button:disabled { cursor: default; }
+
+.demo-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.demo-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: .02em;
+  color: color-mix(in srgb, var(--c) 70%, #fff); background: rgba(9, 14, 26, .94); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent); }
+.demo-tag i { width: 9px; height: 10.4px; clip-path: var(--hex); background: var(--c); animation: demo-pulso 1.8s ease-in-out infinite; }
+.demo .demo-reiniciar { --g: 3px !important; padding: 4px 12px; min-height: 28px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #f1d77a !important; }
+.demo .demo-reiniciar:active { --g: 1px !important; }
+.demo-pista { margin: 0; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; line-height: 1.35; text-align: center; color: #dfe7f3; background: rgba(9, 14, 26, .94); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14), 0 8px 18px rgba(0, 0, 0, .4); }
+@keyframes demo-pulso { 50% { opacity: .35; } }
+
+

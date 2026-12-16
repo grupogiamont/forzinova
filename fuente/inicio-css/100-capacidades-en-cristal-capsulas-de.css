@@ -1,0 +1,45 @@
+  /* ---------- Capacidades en cristal: cápsulas de vidrio sobre luces que flotan ---------- */
+  .capacidades { position: relative; isolation: isolate; }
+  .capacidades .orbes i:nth-child(1) { left: auto; right: -10vw; top: 6%; }
+  .capacidades .orbes i:nth-child(2) { right: auto; left: -8vw; top: 48%; }
+  .capacidades .orbes b:nth-of-type(1) { right: auto; left: 6%; top: 4%; }
+  .capacidades .orbes b:nth-of-type(2) { left: auto; right: 12%; top: 62%; }
+  .franjas { gap: 14px; padding: 0 var(--margen); }
+  .franja { opacity: 0; transform: translateY(30px); transition: opacity .8s var(--suave), transform .8s var(--suave); transition-delay: calc(var(--k) * 70ms); }
+  .franja.visto, .sin-js .franja { opacity: 1; transform: none; }
+  .franja-in, .franja:nth-child(odd) .franja-in, .franja:nth-child(even) .franja-in {
+    position: relative; overflow: hidden; clip-path: none; border-radius: 30px; margin: 0; padding: 26px clamp(24px, 3vw, 44px);
+    background: linear-gradient(160deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .025) 45%, rgba(255, 255, 255, .06));
+    box-shadow: inset 0 0 0 1px var(--filo), inset 0 1px 0 rgba(255, 255, 255, .25), 0 24px 60px rgba(0, 0, 0, .3);
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+    transition: transform .5s var(--suave), box-shadow .4s, background .3s; }
+  .franja:nth-child(odd) .franja-in { margin-right: 8vw; }
+  .franja:nth-child(even) .franja-in { margin-left: 8vw; }
+  .franja-in::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(340px circle at var(--gx, 20%) var(--gy, 0%), rgba(255, 255, 255, .15), transparent 60%); }
+  .franja-in::after { content: ''; position: absolute; top: -60%; bottom: -60%; width: 22%; left: -30%; pointer-events: none; transform: rotate(18deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); }
+  .franja.visto .franja-in::after { animation: barrido-ancho 1.8s var(--suave) both; animation-delay: calc(.3s + var(--k) * .12s); }
+  .franja:hover .franja-in::after { animation: barrido-ancho 1.2s var(--suave); }
+  @keyframes barrido-ancho { from { left: -30%; } to { left: 120%; } }
+  .franja:hover .franja-in { background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .04) 45%, rgba(232, 196, 74, .08));
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .35), 0 30px 80px rgba(0, 0, 0, .4), 0 0 50px rgba(232, 196, 74, .08); }
+  .franja h3 { display: flex; align-items: center; gap: 16px; }
+  .cap-hex { position: relative; flex: none; display: grid; place-items: center; width: 54px; aspect-ratio: 1 / 1.1547; isolation: isolate;
+    font-size: 16px; font-weight: 700; color: #fff3c4; text-shadow: 0 1px 0 rgba(0, 0, 0, .7), 0 0 10px rgba(232, 196, 74, .8); }
+  .cap-hex .brillo { inset: 5px; z-index: 0; }
+  .cap-hex .brillo { animation-delay: calc(var(--k) * .7s); }
+  .usan button { border-radius: 999px; padding: 6px 14px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); margin: 3px 2px; transition: background .2s, box-shadow .2s; }
+  .usan button:hover { background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); color: var(--tinta); }
+  @media (max-width: 760px) {
+    .franjas { gap: 12px; }
+    .franja-in, .franja:nth-child(odd) .franja-in, .franja:nth-child(even) .franja-in { clip-path: none; border-radius: 22px; margin: 0; padding: 22px 20px; }
+    .franja h3 { gap: 12px; }
+    .cap-hex { width: 40px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .franja { opacity: 1; transform: none; transition: none; }
+    .franja-in::after, .cap-hex .brillo { animation: none !important; }
+  }
+
+

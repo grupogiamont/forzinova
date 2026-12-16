@@ -1,0 +1,15 @@
+  /* ---------- Método: tres saltos, el hexágono se va llenando ---------- */
+  .metodo { padding: 170px var(--margen) 190px; }
+  .metodo h2 { font-size: clamp(34px, 6.4vw, 112px); letter-spacing: -0.035em; line-height: .96; }
+  .metodo h2 em { font-style: normal; color: var(--oro-claro); }
+  .saltos { list-style: none; margin: 80px 0 0; padding: 0; display: grid; grid-template-columns: 3fr 4fr 5fr; gap: clamp(24px, 4vw, 70px); align-items: start; }
+  .salto { display: grid; gap: 18px; justify-items: start; }
+  .salto:nth-child(2) { margin-top: 110px; }
+  .salto:nth-child(3) { margin-top: 220px; }
+  .salto svg { color: var(--oro); display: block; }
+  .salto:nth-child(1) svg { width: clamp(90px, 8vw, 120px); }
+  .salto:nth-child(2) svg { width: clamp(130px, 13vw, 200px); }
+  .salto:nth-child(3) svg { width: clamp(170px, 19vw, 300px); }
+  .salto h3 { font-size: clamp(24px, 2.4vw, 38px); line-height: 1.05; margin-top: 8px; }
+  .salto p { font-size: 20px; max-width: 30ch; color: var(--tinta-2); }
+

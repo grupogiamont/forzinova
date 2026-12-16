@@ -1,0 +1,42 @@
+/* ---------- Print3D: cámara de impresión y configurador ---------- */
+.demo-marco .ios .p3 { gap: 9px; }
+.demo-marco .ios .p3 .p3-visor { height: 200px; background: radial-gradient(80% 60% at 50% 78%, color-mix(in srgb, var(--tinta) 28%, transparent), transparent 70%), linear-gradient(180deg, #24252b 0%, #121317 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 26px -14px rgba(0, 0, 0, .6); }
+.demo-marco .ios .p3 .p3-visor::before { content: ''; position: absolute; left: 18%; right: 18%; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, #fff8e6, transparent); box-shadow: 0 0 18px 6px rgba(255, 244, 214, .35); z-index: 1; }
+.demo-marco .ios .p3 .p3-visor::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .09) 0 18%, transparent 18% 30%, rgba(255, 255, 255, .04) 30% 34%, transparent 34%); }
+.demo-marco .ios .p3 .p3-cama { background: repeating-linear-gradient(0deg, transparent 0 15px, rgba(255, 255, 255, .08) 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(255, 255, 255, .08) 15px 16px), linear-gradient(135deg, #3a3c45, #24262d); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .12), 0 0 0 4px #15161a, 0 0 40px color-mix(in srgb, var(--tinta) 35%, transparent); }
+.demo-marco .ios .p3 .p3-chip { left: 10px; top: 12px; z-index: 2; background: rgba(255, 255, 255, .12); color: #fff; box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .2); }
+.demo-marco .ios .p3 .p3-hud { position: absolute; right: 10px; top: 12px; z-index: 2; display: grid; gap: 4px; justify-items: end; }
+.demo-marco .ios .p3 .p3-hud span { padding: 2px 8px; border-radius: 8px; background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 10px; color: rgba(255, 255, 255, .65); }
+.demo-marco .ios .p3 .p3-hud b { color: #fff; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .p3 .p3-girar { position: absolute; left: 10px; bottom: 10px; z-index: 2; font-size: 10.5px; color: rgba(255, 255, 255, .55); transition: opacity .4s; }
+.demo-marco .ios .p3 .p3-visor.tocado .p3-girar, .demo-marco .ios .p3.p3-ocupado .p3-girar { opacity: 0; }
+.demo-marco .ios .p3 .p3-barra { z-index: 2; background: rgba(255, 255, 255, .15); }
+.demo-marco .ios .p3 .p3-barra i { box-shadow: 0 0 8px var(--tinta); }
+/* Producto */
+.demo-marco .ios .p3 .p3-producto { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; }
+.demo-marco .ios .p3 .p3-producto span { min-width: 0; line-height: 1.2; }
+.demo-marco .ios .p3 .p3-nom { display: block; font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: #111114; }
+.demo-marco .ios .p3 .p3-sub { font-size: 11.5px; color: #8e8e93; white-space: nowrap; }
+.demo-marco .ios .p3 .p3-producto > b { font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: #111114; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Modelos */
+.demo-marco .ios .p3 .p3-modelos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.demo-marco .ios .ios-app .p3 .p3-modelos button { display: grid; justify-items: center; gap: 2px; padding: 7px 4px 6px; border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; font-size: 12px; font-weight: 600; color: #3c3c43 !important; transition: box-shadow .2s, transform .1s, background .2s; }
+.demo-marco .ios .ios-app .p3 .p3-modelos button:active { transform: scale(.96); }
+.demo-marco .ios .ios-app .p3 .p3-modelos button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--tinta, #9b7bff), 0 6px 14px -10px var(--tinta, #9b7bff); color: #111114 !important; }
+.demo-marco .ios .p3 .p3-modelos svg { width: 24px; height: 24px; fill: color-mix(in srgb, var(--col-mod, #9b7bff) 22%, #fff); stroke: #6e6e73; stroke-width: 1.6; stroke-linejoin: round; }
+.demo-marco .ios .p3 .p3-modelos button[aria-pressed="true"] svg { stroke: #111114; }
+/* Material */
+.demo-marco .ios .p3 .p3-mat { margin: 0; }
+.demo-marco .ios .p3 .p3-mat button { display: grid; line-height: 1.15; padding: 5px 4px; }
+.demo-marco .ios .p3 .p3-mat small { font-size: 9.5px; font-weight: 500; color: #8e8e93; }
+.demo-marco .ios .p3 .p3-colores { margin: 0 4px; }
+/* Ficha */
+.demo-marco .ios .p3 .p3-specs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 8px 4px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.demo-marco .ios .p3 .p3-specs div { text-align: center; line-height: 1.2; } .demo-marco .ios .p3 .p3-specs div + div { border-left: .5px solid var(--linea); }
+.demo-marco .ios .p3 .p3-specs dt { font-size: 10px; color: #8e8e93; } .demo-marco .ios .p3 .p3-specs dd { margin: 1px 0 0; font-size: 13px; font-weight: 700; color: #111114; font-variant-numeric: tabular-nums; }
+/* Botón: negro tipo pago rápido; rojo suave al cancelar */
+.demo-marco .ios .ios-app .p3 .p3-pedir { margin: 0; background: #111114; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .7); transition: background .25s, transform .1s; }
+.demo-marco .ios .ios-app .p3 .p3-pedir:active { transform: scale(.98); }
+.demo-marco .ios .ios-app .p3 .p3-pedir.cancelar { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; color: #d70015 !important; }
+.demo-marco .ios .p3.p3-ocupado :is(.p3-modelos, .p3-mat, .p3-colores) { opacity: .5; pointer-events: none; }
+

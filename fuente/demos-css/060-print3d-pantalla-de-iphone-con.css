@@ -1,0 +1,67 @@
+/* ---------- Print3D: pantalla de iPhone con la pieza imprimiéndose en 3D ---------- */
+.demo .ios { width: min(100%, 312px); margin: 2px auto 4px; padding: 10px; border-radius: 50px; position: relative;
+  background: linear-gradient(145deg, #5b606b, #1d2027 38%, #0b0c10 62%, #3d414a);
+  box-shadow: 0 0 0 1px #6d7280, inset 0 0 0 1.5px #08090c, inset 0 0 0 3px #2a2d35, 0 28px 50px -18px rgba(0, 0, 0, .75), 0 8px 16px -6px rgba(0, 0, 0, .5); }
+.demo .ios::before, .demo .ios::after { content: ''; position: absolute; left: -3px; width: 3px; border-radius: 2px 0 0 2px; background: linear-gradient(90deg, #2b2e36, #6d7280); }
+.demo .ios::before { top: 118px; height: 46px; } .demo .ios::after { top: 172px; height: 46px; }
+.demo .ios-pantalla { position: relative; overflow: hidden; border-radius: 40px; background: #f2f2f7; color: #111114; padding: 0 14px 22px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif; font-size: 13px; letter-spacing: -.01em; text-align: left; }
+.demo .ios-estado { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 10px 0 16px; font-weight: 600; font-size: 14px; }
+.demo .ios-isla { position: absolute; left: 50%; top: 10px; width: 92px; height: 26px; margin-left: -46px; border-radius: 20px; background: #000; }
+.demo .ios-iconos { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+.demo .ios-iconos b { width: 3px; background: #111; border-radius: 1px; } .demo .ios-iconos b:nth-child(1) { height: 4px; } .demo .ios-iconos b:nth-child(2) { height: 6px; } .demo .ios-iconos b:nth-child(3) { height: 8px; }
+.demo .ios-iconos b:nth-child(4) { width: 20px; height: 10px; margin-left: 5px; border-radius: 3px; background: linear-gradient(90deg, #111 78%, transparent 78%); box-shadow: inset 0 0 0 1px #111; }
+.demo .ios-cab { margin: 2px 2px 8px; } .demo .ios-cab small { display: block; color: #8a8a8e; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
+.demo .ios-cab h4 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.03em; color: #111114; font-family: inherit; }
+
+.demo .p3-visor { --tinta: #9b7bff; --inc: 62deg; --giro-u: 0deg; position: relative; height: 196px; border-radius: 18px; overflow: hidden; cursor: grab; touch-action: none; user-select: none;
+  background: radial-gradient(120% 90% at 50% 18%, #ffffff 0%, #eceaf2 55%, #d9d6e2 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 6px 18px -8px rgba(40, 30, 80, .25); }
+.demo .p3-visor.arrastra { cursor: grabbing; }
+.demo .p3-escena { position: absolute; inset: 0; perspective: 640px; perspective-origin: 50% 20%; }
+.demo .p3-inclina { position: absolute; left: 50%; top: 72%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(var(--inc)); }
+.demo .p3-gira { position: absolute; transform-style: preserve-3d; transform: rotateZ(var(--giro-u)); }
+.demo .p3-gira > .p3-cama, .demo .p3-gira > .p3-pieza { transform-style: preserve-3d; animation: p3-gira 14s linear infinite; }
+.demo .p3-visor.arrastra .p3-gira > * { animation-play-state: paused; }
+@keyframes p3-gira { to { transform: rotateZ(360deg); } }
+.demo .p3-cama { position: absolute; left: -74px; top: -74px; width: 148px; height: 148px; border-radius: 22px;
+  background: repeating-linear-gradient(0deg, transparent 0 15px, rgba(70, 60, 110, .13) 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, rgba(70, 60, 110, .13) 15px 16px), linear-gradient(135deg, #c9c5d6, #a9a4bb);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55), 0 0 0 4px #8d88a1; }
+.demo .p3-pieza { position: absolute; left: 0; top: 0; }
+.demo .p3-pieza i { position: absolute; left: calc(var(--w) / -2); top: calc(var(--d) / -2); width: var(--w); height: var(--d);
+  transform: translateZ(var(--z)) rotateZ(var(--r));
+  background: color-mix(in srgb, var(--tinta) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 55%, transparent);
+  transition: background .25s, filter .25s; }
+.demo .p3-pieza i:nth-child(odd) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tinta) 35%, transparent); }
+.demo .p3-pieza.imprimiendo i { opacity: 0; }
+.demo .p3-pieza.imprimiendo i.puesta, .demo .p3-pieza.impresa i { opacity: 1;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tinta) 70%, #fff), var(--tinta) 55%, color-mix(in srgb, var(--tinta) 70%, #000));
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .18); filter: brightness(var(--luz)); }
+.demo .p3-pieza.imprimiendo i.puesta:last-of-type, .demo .p3-pieza.imprimiendo i.puesta:has(+ i:not(.puesta)) { filter: brightness(1.25) saturate(1.2); box-shadow: 0 0 10px color-mix(in srgb, var(--tinta) 80%, #fff), inset 0 0 0 1px #fff; }
+.demo .p3-boquilla { position: absolute; transform-style: preserve-3d; transform: translateZ(var(--z, 24px)); transition: transform .1s linear; }
+.demo .p3-boquilla i { position: absolute; left: -10px; top: -32px; width: 20px; height: 32px; transform: rotateX(calc(-1 * var(--inc))); transform-origin: 50% 100%; animation: p3-va 0.9s ease-in-out infinite alternate;
+  background: linear-gradient(180deg, #d8d9de 0 42%, #8e919b 42% 70%, transparent 70%), linear-gradient(180deg, transparent 70%, #ffb547 70%); clip-path: polygon(0 0, 100% 0, 100% 42%, 72% 42%, 72% 70%, 56% 100%, 44% 100%, 28% 70%, 28% 42%, 0 42%); }
+@keyframes p3-va { from { translate: -34px 0; } to { translate: 34px 0; } }
+.demo .p3-chip { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 600; color: #3a3a40;
+  background: rgba(255, 255, 255, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.demo .p3-barra { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 4px; border-radius: 4px; background: rgba(60, 60, 67, .16); overflow: hidden; }
+.demo .p3-barra i { display: block; height: 100%; width: var(--p, 0%); border-radius: inherit; background: var(--tinta); transition: width .1s linear; }
+
+.demo .p3-seg { display: flex; margin-top: 10px; padding: 2px; border-radius: 9px; background: rgba(118, 118, 128, .14); }
+.demo .p3-seg button { flex: 1; padding: 6px 4px; border-radius: 7px; font-size: 12.5px; font-weight: 600; color: #111114; transition: background .2s, box-shadow .2s; }
+.demo .p3-seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 1px 1px rgba(0, 0, 0, .06); }
+.demo .p3-colores { display: flex; align-items: center; gap: 12px; margin: 12px 4px 0; }
+.demo .p3-colores button { width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--col) 60%, #fff), var(--col) 60%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 1px 2px rgba(0, 0, 0, .15); transition: box-shadow .2s, transform .15s; }
+.demo .p3-colores button[aria-pressed="true"] { box-shadow: 0 0 0 2px #f2f2f7, 0 0 0 4px var(--col), 0 1px 2px rgba(0, 0, 0, .15); }
+.demo .p3-col-n { margin-left: auto; color: #8a8a8e; font-weight: 600; }
+.demo .p3-lista { margin: 12px 0 0; border-radius: 12px; background: #fff; }
+.demo .p3-lista div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; }
+.demo .p3-lista div + div { border-top: .5px solid rgba(60, 60, 67, .2); }
+.demo .p3-lista dt { color: #111114; } .demo .p3-lista dd { margin: 0; color: #8a8a8e; text-align: right; }
+.demo .p3-pedir { display: block; width: 100%; margin-top: 12px; padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 700; color: #fff !important;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c, #8b6cff) 82%, #fff), var(--c, #8b6cff)); box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--c, #8b6cff) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.demo .p3-pedir:disabled { filter: saturate(.4) brightness(1.1); }
+.demo .p3-ocupado .p3-seg, .demo .p3-ocupado .p3-colores { opacity: .5; pointer-events: none; }
+.demo .ios-home { display: block; width: 120px; height: 5px; margin: 14px auto -10px; border-radius: 3px; background: #111114; }
+@media (prefers-reduced-motion: reduce) { .demo .p3-gira > *, .demo .p3-boquilla i { animation: none; } }
+

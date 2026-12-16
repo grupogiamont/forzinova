@@ -1,0 +1,27 @@
+  /* ---------- Ficha de proyecto: la celda se abre hasta llenar la pantalla ---------- */
+  .ficha { position: fixed; inset: 0; z-index: 50; background: var(--fondo); overflow-y: auto; transform-origin: 0 0; overscroll-behavior: contain; }
+  .ficha[hidden] { display: none; }
+  .ficha-velo { position: absolute; inset: 0; z-index: 3; background: var(--c); opacity: 0; pointer-events: none; }
+  .ficha-cerrar { position: fixed; top: 18px; right: var(--margen); z-index: 4; min-height: 48px; padding: 0 20px; background: var(--tinta); color: var(--fondo); border: 0; font-family: var(--display); font-weight: 700; font-size: 14px; }
+  .ficha-cerrar:hover { background: var(--c); }
+  .ficha-cuerpo { min-height: 100%; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: 'cab ui' 'resto ui'; align-content: center; column-gap: clamp(30px, 5vw, 90px); padding: 96px var(--margen) 60px; }
+  .ficha-cab { grid-area: cab; }
+  .ficha-resto { grid-area: resto; }
+  .ficha-estado { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; color: var(--c); }
+  .ficha-estado i { width: 14px; height: 16px; clip-path: var(--hex); background: var(--c); }
+  .ficha h2 { margin-top: 14px; font-size: clamp(38px, 5.6vw, 96px); letter-spacing: -0.03em; overflow-wrap: normal; }
+  .ficha-tipo { margin-top: 14px; font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; color: var(--c); }
+  .ficha-frase { margin-top: 20px; font-size: clamp(20px, 1.6vw, 24px); max-width: 34ch; }
+  .ficha-puntos { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 9px; font-size: 19px; max-width: 46ch; }
+  .ficha-puntos li { position: relative; padding-left: 26px; }
+  .ficha-puntos li::before { content: ''; position: absolute; left: 0; top: .42em; width: 12px; height: 13.8px; clip-path: var(--hex); background: var(--c); }
+  .ficha-piezas { margin-top: 22px; font-size: 18px; color: var(--tinta-2); }
+  .ficha-piezas b { color: var(--tinta); font-weight: 600; }
+  .ficha-acciones { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .ficha-ui { grid-area: ui; position: relative; display: grid; place-items: center; min-height: min(72vh, 660px); perspective: 1400px; }
+  .ficha-hex { position: absolute; left: 50%; top: 50%; width: min(100%, 78vh, 640px); aspect-ratio: 1 / 1.1547; transform: translate(-50%, -50%); clip-path: var(--hex); background: color-mix(in srgb, var(--c) 22%, #0b1424); }
+  .ficha-frag { position: relative; width: min(100%, 440px); zoom: 1.22; transform: rotateY(-11deg) rotateX(5deg); box-shadow: 30px 40px 0 rgba(0, 0, 0, .35); border-radius: 10px; }
+  .ficha-cab > *, .ficha-resto > *, .ficha-ui { animation: entra-ficha .7s var(--suave) both; animation-delay: calc(.28s + var(--o, 0) * 60ms); }
+  @keyframes entra-ficha { from { opacity: 0; transform: translateY(22px); } }
+  body.con-ficha { overflow: hidden; }
+

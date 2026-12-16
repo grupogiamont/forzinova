@@ -1,0 +1,16 @@
+/* ---------- GM Bar ---------- */
+.d-bar .plano button { aspect-ratio: 1; display: grid; place-items: center; padding: 0; border-radius: 6px; font-size: 13px; color: #9fb0c9; transition: filter .2s, color .25s, transform .12s; }
+.d-bar .plano button:hover { filter: brightness(1.2); transform: translateY(-1px); }
+.d-bar .plano button.ocupada { color: #052230; font-weight: 700; }
+.d-bar .plano button.pide { color: #2a1600; font-weight: 700; animation: latido 1.2s infinite; }
+.d-bar .plano button.d-sel { outline: 2px solid #ffb35c; outline-offset: 3px; }
+.d-ticket { min-height: 74px; margin-top: 10px; padding: 9px 11px; border-radius: 8px; background: rgba(255, 255, 255, .05); display: grid; gap: 8px; align-content: center; font-size: 14px; }
+.d-ticket p { margin: 0; }
+.d-ticket b { color: #fff; }
+.d-tenue { color: #9fb0c9; }
+.d-hecho { color: #7cf29a; animation: demo-entra .35s ease-out; }
+.d-hecho b { color: #7cf29a; }
+.demo .d-cobrar { padding: 9px 12px; border-radius: 8px; color: #052230 !important; font-weight: 700; font-size: 14px; transition: transform .12s, filter .2s; }
+.d-cobrar:hover { filter: brightness(1.1); }
+.d-bar .ui-fila b { font-variant-numeric: tabular-nums; }
+

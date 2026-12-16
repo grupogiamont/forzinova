@@ -1,0 +1,7 @@
+/* ---------- Ventas: WhatsApp Business con CRM ---------- */
+/* Chat */
+@keyframes vtEntra { from { opacity: 0; transform: translateY(6px) scale(.96); } }
+@keyframes vtPunto { 30% { transform: translateY(-3px); opacity: .5; } }
+/* Lead */
+/* Embudo */
+

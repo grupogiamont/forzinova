@@ -1,0 +1,16 @@
+
+  /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
+  :root { --hex: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: clip; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .cab { position: absolute; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 18px var(--margen); }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--oro); }
+  .marca svg { width: 30px; display: block; }
+  .marca span:last-child { font-family: var(--display); font-weight: 900; font-style: italic; font-size: 19px; color: var(--tinta); letter-spacing: .04em; }
+  .cab nav { display: flex; align-items: center; gap: 6px; }
+  .cab nav a:not(.btn) { text-decoration: none; font-weight: 600; font-size: 18px; padding: 10px 14px; }
+  .cab nav a:not(.btn):hover { color: var(--oro-claro); }
+  .cab .btn { padding: 12px 20px; font-size: 14px; margin-left: 10px; }
+

@@ -1,0 +1,9 @@
+  /* ---------- Revisión 16-12: cabecera móvil sin desborde y zona táctil del tema ---------- */
+  @media (max-width: 760px) {
+    .cab { gap: 8px; }
+    .cab nav { flex: none; gap: 2px; }
+    .cab .btn { padding: 10px 14px; }
+    .tema-btn::after { content: ''; position: absolute; inset: -7px -2px; }
+  }
+  @media (max-width: 430px) { .marca { gap: 7px; } .marca span:last-child { font-size: 16px; } }
+

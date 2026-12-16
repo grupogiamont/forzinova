@@ -1,0 +1,8 @@
+  /* ---------- Clips de Runway como fondo (portada e intro); la imagen queda de póster y de respaldo ---------- */
+  .fondo-vid { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; z-index: 0; pointer-events: none;
+    filter: blur(2px) brightness(.5) saturate(.8); }
+  .colmena > .fondo-vid { z-index: 0; }
+  .colmena::after { z-index: 0; }
+  #intro > video.fondo-vid { inset: 0; width: 100%; height: 100%; filter: brightness(.55) saturate(.9); z-index: 0; }
+  @media (prefers-reduced-motion: reduce) { .fondo-vid { display: none; } }
+  @media (prefers-reduced-data: reduce) { .fondo-vid { display: none; } }

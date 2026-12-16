@@ -1,0 +1,19 @@
+  /* ---------- FORZINOVA del pie: halo de luz que sigue al cursor ---------- */
+  @property --hx { syntax: '<percentage>'; inherits: false; initial-value: -30%; }
+  @property --hy { syntax: '<percentage>'; inherits: false; initial-value: 50%; }
+  @property --ha { syntax: '<number>'; inherits: false; initial-value: 0; }
+  .pie .grande { position: relative; cursor: default;
+    background:
+      radial-gradient(calc(9vw + 120px) circle at var(--hx) var(--hy), rgba(255, 255, 255, calc(var(--ha) * 1)) 0%, rgba(255, 243, 196, calc(var(--ha) * .9)) 22%, transparent 55%),
+      linear-gradient(180deg, #f6e19a, #9c7a14);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 calc(var(--ha) * 26px) rgba(255, 226, 140, calc(var(--ha) * .45)));
+    transition: --hx .25s ease-out, --hy .25s ease-out, --ha .45s ease; }
+  .pie .grande.halo { --ha: 1; }
+  @media (hover: none) {
+    .pie .grande { animation: halo-auto 6s ease-in-out infinite; }
+  }
+  @keyframes halo-auto { 0% { --hx: -30%; --ha: 0; } 15% { --ha: 1; } 55% { --hx: 130%; --ha: 1; } 65%, 100% { --hx: 130%; --ha: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pie .grande { animation: none; transition: none; } }
+
+

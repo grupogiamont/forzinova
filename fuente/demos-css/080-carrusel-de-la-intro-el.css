@@ -1,0 +1,22 @@
+/* ---------- Carrusel de la intro: el mismo iPhone de las demos ---------- */
+.demo-marco.demo-escaparate { width: auto; animation: none; zoom: 1; pointer-events: none; }
+.in-reel-ui .demo-marco.demo-escaparate { zoom: .8; }
+.in-reel-ui:has(.demo-escaparate)::after, .in-reel-ui:has(.demo-escaparate)::before { display: none; }
+.demo-escaparate .ios { margin: 0 auto; box-shadow: 0 0 0 1px #6d7280, inset 0 0 0 1.5px #08090c, inset 0 0 0 3px #2a2d35, 0 30px 60px -24px rgba(0, 0, 0, .8); }
+.in-reel-txt b { text-wrap: balance; overflow-wrap: break-word; }
+@media (min-width: 761px) {
+  .in-reel:has(.demo-escaparate) { grid-template-columns: minmax(0, 300px) minmax(0, 560px); }
+  .in-reel:has(.demo-escaparate) .in-reel-txt b { font-size: clamp(34px, 4.4vw, 66px); }
+}
+@media (max-height: 820px) { .in-reel-ui .demo-marco.demo-escaparate { zoom: .66; } }
+@media (max-width: 760px) {
+  .in-reel-ui .demo-marco.demo-escaparate { zoom: .56; }
+  .in-reel:has(.demo-escaparate) { gap: 18px; }
+}
+/* Webs reales en el carrusel: marco de navegador con la miniatura */
+.web-mini { width: 100%; border-radius: 14px; overflow: hidden; background: #0b1220; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 40px 80px -24px rgba(0, 0, 0, .85); }
+.web-mini img { display: block; width: 100%; height: auto; }
+.in-reel-ui:has(.web-mini)::after, .in-reel-ui:has(.web-mini)::before { display: none; }
+@media (min-width: 761px) { .in-reel:has(.web-mini) { grid-template-columns: minmax(0, 560px) minmax(0, 440px); } .in-reel:has(.web-mini) .in-reel-txt b { font-size: clamp(34px, 4.4vw, 66px); } }
+
+

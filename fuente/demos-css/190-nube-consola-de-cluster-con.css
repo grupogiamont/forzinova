@@ -1,0 +1,46 @@
+/* ---------- Nube: consola de clúster con topología ---------- */
+.demo-marco .ios .nb { gap: 9px; }
+.demo-marco .ios .nb .nb-topo { position: relative; height: 172px; padding: 9px 10px; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); background-image: radial-gradient(rgba(0, 0, 0, .06) 1px, transparent 1.2px); background-size: 12px 12px; }
+.demo-marco .ios .nb .nb-topo header { display: flex; justify-content: space-between; align-items: center; }
+.demo-marco .ios .nb .nb-estado { display: flex; align-items: center; gap: 6px; padding: 2px 9px 2px 7px; border-radius: 99px; background: #e3f7ea; font-size: 11px; color: #1f8a43; transition: background .3s, color .3s; }
+.demo-marco .ios .nb .nb-estado i { width: 7px; height: 7px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgba(52, 199, 89, .25); }
+.demo-marco .ios .nb .nb-estado.degradado { background: #fff4d6; color: #8a5a00; } .demo-marco .ios .nb .nb-estado.degradado i { background: #ff9f0a; box-shadow: 0 0 0 3px rgba(255, 159, 10, .25); }
+.demo-marco .ios .nb .nb-topo header small { font-size: 10.5px; color: #8e8e93; }
+.demo-marco .ios .nb .nb-lineas { position: absolute; left: 10px; right: 10px; top: 36px; width: calc(100% - 20px); height: 72px; overflow: visible; }
+.demo-marco .ios .nb .nb-lineas path { fill: none; stroke: var(--tint); stroke-width: 2; stroke-dasharray: 5 5; animation: nbFlujo .8s linear infinite; opacity: .7; }
+.demo-marco .ios .nb .nb-lineas path.cortada { stroke: #ff3b30; stroke-dasharray: 2 6; animation: none; opacity: .5; }
+@keyframes nbFlujo { to { stroke-dashoffset: -10; } }
+.demo-marco .ios .nb .nb-lb { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); padding: 4px 11px; border-radius: 9px; background: var(--tint); box-shadow: 0 6px 14px -6px var(--tint); font-size: 11px; font-weight: 700; color: #fff; }
+.demo-marco .ios .nb .nb-nodos { position: absolute; left: 8px; right: 8px; bottom: 9px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.demo-marco .ios .nb .nb-nodo { display: grid; justify-items: center; gap: 1px; padding: 6px 2px 5px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #e5e5ea, 0 4px 10px -6px rgba(0, 0, 0, .2); line-height: 1.2; transition: box-shadow .3s, background .3s; }
+.demo-marco .ios .nb .nb-nodo svg { width: 30px; height: 30px; margin-bottom: 2px; }
+.demo-marco .ios .nb .nb-aro { stroke: #34c759; transition: stroke-dashoffset .7s cubic-bezier(.2, .9, .25, 1), stroke .3s; }
+.demo-marco .ios .nb .nb-nodo b { font-size: 11.5px; color: #111114; }
+.demo-marco .ios .nb .nb-nodo small { font-size: 9.5px; color: #8e8e93; white-space: nowrap; }
+.demo-marco .ios .nb .nb-nodo.actualiza { box-shadow: 0 0 0 1.5px var(--tint), 0 6px 14px -8px var(--tint); }
+.demo-marco .ios .nb .nb-nodo.actualiza svg { animation: agGira 1s linear infinite; }
+.demo-marco .ios .nb .nb-nodo.actualiza .nb-aro { stroke: var(--tint); stroke-dashoffset: 55 !important; }
+.demo-marco .ios .nb .nb-nodo.actualiza small { color: var(--tint); }
+.demo-marco .ios .nb .nb-nodo.caido { background: #fff0ef; box-shadow: 0 0 0 1.5px #ff3b30; }
+.demo-marco .ios .nb .nb-nodo.caido b, .demo-marco .ios .nb .nb-nodo.caido small { color: #d70015; }
+.demo-marco .ios .nb .nb-metricas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.demo-marco .ios .nb .nb-metricas > div { padding: 7px 9px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); line-height: 1.2; }
+.demo-marco .ios .nb .nb-metricas small { display: block; font-size: 10px; color: #8e8e93; white-space: nowrap; }
+.demo-marco .ios .nb .nb-metricas b { font-size: 16px; letter-spacing: -.02em; color: #111114; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .nb .nb-acciones { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
+.demo-marco .ios .ios-app .nb .nb-acciones button { padding: 10px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 700; box-shadow: none; transition: transform .1s, background .3s; }
+.demo-marco .ios .ios-app .nb .nb-acciones button:not(:disabled):active { transform: scale(.97); }
+.demo-marco .ios .ios-app .nb .nb-desplegar { background: var(--tint); color: #fff !important; box-shadow: 0 8px 16px -10px var(--tint); }
+.demo-marco .ios .ios-app .nb .nb-desplegar:disabled { filter: none; opacity: .8; }
+.demo-marco .ios .ios-app .nb .nb-desplegar.ok { background: #34c759; opacity: 1; }
+.demo-marco .ios .ios-app .nb .nb-caida { background: #fff; box-shadow: inset 0 0 0 1px #e5e5ea; color: #d70015 !important; }
+.demo-marco .ios .nb .nb-log { margin: 0; padding: 4px 12px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); list-style: none; font-size: 12px; color: #3c3c43; }
+.demo-marco .ios .nb .nb-log li { display: flex; gap: 8px; padding: 5px 0; border-top: .5px solid var(--linea); }
+.demo-marco .ios .nb .nb-log li:first-child { border-top: 0; }
+.demo-marco .ios .nb .nb-log li.nuevo { animation: itEntra .45s cubic-bezier(.2, .9, .25, 1) both; }
+.demo-marco .ios .nb .nb-log li.ok::before, .demo-marco .ios .nb .nb-log li.mal::before { content: ''; flex: none; width: 6px; height: 6px; margin-top: 5px; border-radius: 50%; background: #34c759; }
+.demo-marco .ios .nb .nb-log li.mal::before { background: #ff3b30; }
+.demo-marco .ios .nb .nb-log time { color: #8e8e93; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .nb :is(.nb-lineas path, .nb-nodo svg, .nb-log li) { animation: none !important; } }
+.demo-marco .ios .ios-app .nb .nb-acciones button { white-space: nowrap; }
+

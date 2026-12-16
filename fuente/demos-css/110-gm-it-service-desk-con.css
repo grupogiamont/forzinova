@@ -1,0 +1,93 @@
+/* ---------- GM IT: service desk con copiloto IA ---------- */
+.demo-marco .ios .it { gap: 8px; }
+.demo-marco .ios .it .it-kpis { display: grid; grid-template-columns: .8fr 1.25fr .8fr .95fr; gap: 5px; }
+.demo-marco .ios .it .it-kpis > div { padding: 6px 7px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); line-height: 1.2; }
+.demo-marco .ios .it .it-kpis small { display: block; font-size: 9px; letter-spacing: .05em; text-transform: uppercase; color: #8e8e93; }
+.demo-marco .ios .it .it-kpis b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; color: #111114; white-space: nowrap; }
+.demo-marco .ios .it .it-anillo { display: flex; align-items: center; gap: 5px; }
+.demo-marco .ios .it .it-anillo svg { flex: none; width: 30px; height: 30px; }
+.demo-marco .ios .it .it-aro { transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1); }
+.demo-marco .ios .it .d-chips { flex-wrap: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.demo-marco .ios .it .d-chips button { flex: none; white-space: nowrap; }
+/* Panel del copiloto */
+.demo-marco .ios .it .it-ia { position: relative; padding: 9px 10px 10px; border-radius: 16px; background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #5e5ce6, #bf5af2, #ff6fb5) border-box; border: 1.5px solid transparent; box-shadow: 0 6px 18px -10px rgba(94, 92, 230, .55); }
+.demo-marco .ios .it .it-ia header { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.demo-marco .ios .it .it-ia header b { font-size: 13px; color: #111114; }
+.demo-marco .ios .it .it-ia header span { margin-left: auto; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; color: #8e8e93; }
+.demo-marco .ios .it .it-chispa { width: 16px; height: 16px; background: linear-gradient(135deg, #5e5ce6, #bf5af2); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l2.6 7.4L22 11l-7.4 2.6L12 21l-2.6-7.4L2 11l7.4-2.6zM19 15l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.demo-marco .ios .it .it-pasos { display: grid; grid-template-columns: 1.25fr .8fr 1.2fr; gap: 5px; margin: 0 0 7px; padding: 0; list-style: none; }
+.demo-marco .ios .it .it-pasos li { position: relative; padding: 5px 7px; border-radius: 9px; background: #f4f3fb; line-height: 1.25; overflow: hidden; }
+.demo-marco .ios .it .it-pasos small { display: block; font-size: 9.5px; color: #8e8e93; }
+.demo-marco .ios .it .it-pasos b { display: block; font-size: 12px; color: #111114; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .it :is(.it-pasos li, .it-sol) > * { transition: opacity .35s; }
+.demo-marco .ios .it :is(.it-pasos li, .it-sol):not(.listo) > * { opacity: 0; }
+.demo-marco .ios .it :is(.it-pasos li, .it-sol):not(.listo)::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, #efeef8 20%, #e2e0f5 50%, #efeef8 80%) 0 0 / 200% 100%; animation: itBrillo 1s linear infinite; }
+@keyframes itBrillo { to { background-position: -200% 0; } }
+.demo-marco .ios .it .it-sol { position: relative; min-height: 2.8em; margin: 0 0 8px; border-radius: 6px; font-size: 12px; line-height: 1.4; color: #3c3c43; }
+.demo-marco .ios .it .it-sol em { display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px; background: #eeeefc; font-style: normal; font-size: 10.5px; font-weight: 700; color: #5e5ce6; }
+.demo-marco .ios .ios-app .it .it-aplicar { width: 100%; padding: 8px; border-radius: 11px; background: linear-gradient(135deg, #5e5ce6, #bf5af2); box-shadow: 0 6px 14px -8px rgba(94, 92, 230, .9); color: #fff !important; font-size: 13.5px; font-weight: 700; transition: filter .2s, background .3s; }
+.demo-marco .ios .ios-app .it .it-aplicar:disabled { filter: saturate(.3) brightness(1.15); }
+.demo-marco .ios .ios-app .it .it-aplicar.aplicando { filter: none; animation: itLatido .9s ease-in-out infinite; }
+@keyframes itLatido { 50% { filter: brightness(1.2); } }
+.demo-marco .ios .ios-app .it .it-aplicar.ok { background: #34c759; box-shadow: none; filter: none; }
+.demo-marco .ios .ios-app .it .it-aplicar.ok::before { content: '✓ '; }
+/* Prioridades */
+.demo-marco .ios .it .it-p { display: inline-block; padding: 0 6px; border-radius: 5px; font-style: normal; font-size: 11px; color: #fff; }
+.demo-marco .ios .it :is(.it-p, .it-prio).p1 { background: #ff3b30; } .demo-marco .ios .it :is(.it-p, .it-prio).p2 { background: #ff9500; }
+.demo-marco .ios .it :is(.it-p, .it-prio).p3 { background: #0a84ff; } .demo-marco .ios .it :is(.it-p, .it-prio).p4 { background: #8e8e93; }
+/* Lista de tickets */
+.demo-marco .ios .it .it-lista { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.demo-marco .ios .ios-app .it .it-t { position: relative; display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 9px 7px 13px; border-radius: 12px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); text-align: left; color: #111114; overflow: hidden; transition: box-shadow .2s, transform .12s; }
+.demo-marco .ios .ios-app .it .it-t:active { transform: scale(.98); }
+.demo-marco .ios .ios-app .it .it-t.sel { box-shadow: 0 0 0 1.5px #5e5ce6, 0 4px 10px -6px rgba(94, 92, 230, .6); }
+.demo-marco .ios .it .it-prio { position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.demo-marco .ios .it .it-cuerpo { flex: 1; min-width: 0; line-height: 1.25; }
+.demo-marco .ios .it .it-cuerpo b { display: block; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .it .it-t.resuelta .it-cuerpo b { color: #8e8e93; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .25); }
+.demo-marco .ios .it .it-cuerpo small { font-size: 10.5px; color: #8e8e93; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .it .it-cat { display: inline-block; margin-right: 3px; padding: 0 5px; border-radius: 4px; font-style: normal; font-weight: 600; background: #f2f2f7; color: #6e6e73; }
+.demo-marco .ios .it .it-cat.red { background: #e5f1ff; color: #0a6cd6; } .demo-marco .ios .it .it-cat.acc { background: #f1e9ff; color: #8944d6; }
+.demo-marco .ios .it .it-cat.hw { background: #fff1e0; color: #c26a00; } .demo-marco .ios .it .it-cat.mail { background: #e3f7ea; color: #1f8a43; }
+.demo-marco .ios .it .it-cat.sw { background: #e8f6fa; color: #19809b; }
+.demo-marco .ios .it .it-t.pensando .it-cat { color: #5e5ce6; animation: itLatido .9s infinite; }
+.demo-marco .ios .it .it-lado { flex: none; display: grid; grid-template-columns: auto auto; align-items: center; gap: 2px 5px; width: 64px; justify-items: end; }
+.demo-marco .ios .it .it-av { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #5e5ce6, #64d2ff); font-size: 8px; font-weight: 800; color: #fff; }
+.demo-marco .ios .it .it-lado small { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; color: #3c3c43; white-space: nowrap; }
+.demo-marco .ios .it .it-barra { grid-column: 1 / 3; width: 100%; height: 4px; border-radius: 99px; background: #e5e5ea; overflow: hidden; }
+.demo-marco .ios .it .it-barra i { display: block; height: 100%; border-radius: inherit; background: #34c759; transition: width .6s; }
+.demo-marco .ios .it .it-barra.medio i { background: #ff9f0a; } .demo-marco .ios .it .it-barra.mal i { background: #ff3b30; }
+.demo-marco .ios .it .it-hecho { grid-column: 1 / 3; padding: 2px 7px; border-radius: 99px; background: #e3f7ea; font-style: normal; font-size: 10.5px; font-weight: 700; color: #1f8a43; }
+/* Pestañas */
+.demo-marco .ios .it .it-tabs { display: flex; justify-content: space-around; margin: auto -14px -8px; padding: 7px 0 2px; border-top: .5px solid rgba(0, 0, 0, .12); background: rgba(249, 249, 251, .9); backdrop-filter: blur(12px); }
+.demo-marco .ios .it .it-tabs span { display: grid; justify-items: center; gap: 2px; font-size: 9.5px; font-weight: 600; color: #8e8e93; }
+.demo-marco .ios .it .it-tabs span.on { color: #5e5ce6; }
+.demo-marco .ios .it .it-tabs i { width: 18px; height: 18px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.demo-marco .ios .it .it-tabs span:nth-child(1) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a3 3 0 0 0 0 6v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a3 3 0 0 0 0-6z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .it .it-tabs span:nth-child(2) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 4h20v12H2zM8 18h8v2H8z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .it .it-tabs span:nth-child(3) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 3h11l5 5v13H4zM8 11h8v2H8zm0 4h8v2H8z'/%3E%3C/svg%3E"); }
+.demo-marco .ios .it .it-tabs span:nth-child(4) i { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 21V11h4v10zM10 21V3h4v18zM17 21v-7h4v7z'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .it :is(.it-pasos li, .it-sol)::after, .demo-marco .ios .it .it-aplicar.aplicando, .demo-marco .ios .it .it-t.pensando .it-cat { animation: none !important; } }
+.demo-marco .ios .it .it-lista { grid-template-columns: minmax(0, 1fr); }
+.demo-marco .ios .it .it-lista li { min-width: 0; }
+.demo-marco .ios .it .it-pasos { grid-template-columns: 1.3fr .75fr 1fr; }
+.demo-marco .ios .ios-app .it .d-nueva button { background: #5e5ce6; }
+.demo-marco .ios .ios-app .it .d-chips button { color: #5e5ce6; }
+/* GM IT · pulido apple-design: respuesta al pulsar, ejemplos deslizables, entrada con sentido espacial */
+.demo-marco .ios .ios-app .it .d-chips { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; padding: 1px; }
+.demo-marco .ios .ios-app .it .d-chips::-webkit-scrollbar { display: none; }
+.demo-marco .ios .ios-app .it .d-chips button { scroll-snap-align: start; color: #5e5ce6 !important; box-shadow: inset 0 0 0 1px rgba(94, 92, 230, .28); }
+.demo-marco .ios .ios-app .it :is(button, .d-chips button):not(:disabled):active { transform: scale(.97); transition: transform 100ms ease-out; }
+.demo-marco .ios .ios-app .it .it-t:not(:disabled):active { transform: scale(.985); }
+.demo-marco .ios .it .d-nueva input:focus { outline: none; box-shadow: 0 0 0 2px rgba(94, 92, 230, .45); background: #fff; }
+.demo-marco .ios .it .d-nueva.vacia input { box-shadow: 0 0 0 2px rgba(255, 59, 48, .45); }
+.demo-marco .ios .it .d-nueva.vacia input::placeholder { color: #d70015; }
+.demo-marco .ios .it .it-kpis b { letter-spacing: -.01em; }
+.demo-marco .ios .it .it-ia header b { letter-spacing: -.01em; }
+.demo-marco .ios .ios-app .it .it-t.entra { animation: itEntra .45s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes itEntra { from { opacity: 0; transform: translateY(-14px) scale(.98); } }
+.demo-marco .ios .it .it-tabs { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7); background: rgba(249, 249, 251, .78); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+@media (prefers-reduced-transparency: reduce) { .demo-marco .ios .it .it-tabs { background: #f9f9fb; backdrop-filter: none; } }
+@media (prefers-contrast: more) { .demo-marco .ios .it :is(.it-kpis > div, .it-t, .it-pasos li) { box-shadow: inset 0 0 0 1px #8e8e93; } .demo-marco .ios .it .it-cuerpo small, .demo-marco .ios .it .it-kpis small { color: #3c3c43; } }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .ios-app .it .it-t.entra { animation: itFunde .2s ease both; } @keyframes itFunde { from { opacity: 0; } } }
+.demo-marco .ios .ios-app .it .d-chips { width: 0; min-width: 100%; }
+

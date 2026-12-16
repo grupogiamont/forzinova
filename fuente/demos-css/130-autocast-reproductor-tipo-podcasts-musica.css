@@ -1,0 +1,7 @@
+/* ---------- Autocast: reproductor tipo Podcasts/Música, tema oscuro ---------- */
+.demo-marco .ios .ios-pantalla:has(.ac) { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 55%, #1a1410) 0%, color-mix(in srgb, var(--c) 18%, #0e0b09) 55%, #0b0908 100%); }
+.demo-marco .ios .ios-pantalla:has(.ac) .ios-estado { color: #fff; }
+.demo-marco .ios .ios-pantalla:has(.ac) .ios-home { background: rgba(255, 255, 255, .7); }
+.demo-marco .ios .ios-pantalla:has(.ac) :is(.ios-app, .ui) { background: transparent; }
+.demo-marco .ios .ios-app .ac button:active { transform: scale(.95); }
+

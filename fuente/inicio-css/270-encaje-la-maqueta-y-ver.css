@@ -1,0 +1,8 @@
+  /* ---------- Encaje: la maqueta y «Ver app» caben siempre dentro del hexágono (lo calcula encajarFicha) ---------- */
+  @media (min-width: 761px) {
+    .ficha-frag, .ficha-frag.con-demo { zoom: 1; transform-origin: 50% 50%;
+      transform: translateY(var(--sube, 0px)) scale(var(--esc, 1)) rotateY(calc(-11deg + var(--fx, 0deg))) rotateX(calc(5deg + var(--fy, 0deg))); }
+    .ver-app-caja { position: absolute; left: 0; right: 0; top: var(--boton-y, 80%); }
+    .ficha-ui { row-gap: 0; }
+  }
+
