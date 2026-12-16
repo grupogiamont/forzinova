@@ -20,54 +20,81 @@
   const DEMOS = {
     /* ---------- GM Bar: el plano del local en directo ---------- */
     gmbar: {
-      pista: 'Toca una mesa: libre, ocupada o la que está pidiendo.',
+      pista: 'Toca una mesa del plano: las naranjas están pidiendo.',
       pintar(c, x) {
-        const PEDIDOS = [['3 mojitos', 27], ['2 gin-tonics y 1 agua', 25], ['1 botella de ron y 4 refrescos', 90], ['2 cervezas y nachos', 16], ['1 botella de cava', 45]];
-        const mesas = Array.from({ length: 18 }, (_, i) => ({ n: i + 1, e: [2, 5, 6, 9, 13, 16].includes(i) ? 'ocupada' : 'libre', ped: null }));
-        mesas[11].e = 'pide'; mesas[11].ped = PEDIDOS[0];
-        let aforo = 312, caja = 8940, cashless = 71, sel = mesas[11];
+        const CARTA = [[['Mojito', 3, 9]], [['Gin-tonic premium', 2, 12], ['Agua', 1, 3]], [['Botella de ron', 1, 90], ['Refrescos', 4, 0]], [['Cerveza', 2, 5], ['Nachos', 1, 8]], [['Cava brut', 1, 45]], [['Margarita', 2, 10], ['Chupitos', 4, 3]]];
+        const total = (p) => p.reduce((s, [, q, pr]) => s + q * pr, 0);
+        /* Mesas: id, x %, y %, tipo (vip = reservado, r = redonda) */
+        const mesas = [['V1', 9, 20, 'vip'], ['V2', 9, 50, 'vip'], ['V3', 9, 80, 'vip'], ['1', 27, 20, 'r'], ['2', 27, 50, 'r'], ['3', 27, 80, 'r'],
+          ['4', 73, 20, 'r'], ['5', 73, 50, 'r'], ['6', 73, 80, 'r'], ['7', 91, 20, 'r'], ['8', 91, 50, 'r'], ['9', 91, 80, 'r']]
+          .map(([n, l, t, tipo]) => ({ n, l, t, tipo, e: ['V1', '2', '4', '5', '8'].includes(n) ? 'ocupada' : 'libre', ped: null, min: 0 }));
+        const v2 = mesas[1]; v2.e = 'pide'; v2.ped = CARTA[2]; v2.min = 2;
+        const m7 = mesas[9]; m7.e = 'pide'; m7.ped = CARTA[0]; m7.min = 1;
+        let aforo = 312, caja = 8940, cashless = 71, sel = v2, min = 24;
+        const hora = () => `01:${String(min).padStart(2, '0')}`;
+        const feed = [['01:22', 'Mesa 4 cobrada · 24 €'], ['01:23', 'Entra grupo de 6 · VIP 1']];
         const NOMBRE = { libre: 'libre', ocupada: 'ocupada', pide: 'pidiendo' };
-        c.innerHTML = `<div class="ui ui-gmbar d-bar">
-          <div class="ui-barra"><b>GM Bar</b><span>Sábado · 01:24 · aforo <span class="d-aforo">312</span> / 400</span></div>
-          <div class="plano" role="group" aria-label="Plano de mesas">${mesas.map(m => `<button type="button" data-n="${m.n}"></button>`).join('')}<em class="barra-plano">Barra</em></div>
-          <div class="d-ticket" aria-live="polite"></div>
-          <div class="ui-fila"><span>Caja</span><b class="d-caja">8.940 €</b><span>Cashless</span><b class="d-cash">71 %</b><span>Pendientes</span><b class="d-pend">1</b></div>
+        const R = 15.9, CIRC = 2 * Math.PI * R;
+        c.innerHTML = `<div class="ui gb">
+          <div class="ui-barra"><b>Sala principal</b><span><i class="gb-vivo"></i>GM Bar · sábado <span class="gb-hora">${hora()}</span></span></div>
+          <div class="gb-kpis">
+            <div><small>Caja</small><b class="d-caja">8.940 €</b><svg viewBox="0 0 60 16" aria-hidden="true"><path d="M0 14 L8 12 L16 13 L24 9 L32 10 L40 6 L48 7 L60 2" fill="none" stroke="#30d158" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="gb-aforo"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3.2"/><circle class="gb-aro" cx="18" cy="18" r="${R}" fill="none" stroke="#ff375f" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="${CIRC.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><div><small>Aforo</small><b><span class="d-aforo">312</span><em>/400</em></b></div></div>
+            <div><small>Cashless</small><b class="d-cash">71 %</b><i class="gb-barra"><i></i></i></div>
+          </div>
+          <div class="gb-plano" role="group" aria-label="Plano de la sala">
+            <span class="gb-dj">DJ</span><span class="gb-pista" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="gb-barra-sala">Barra</span>
+            ${mesas.map(m => `<button type="button" class="gb-mesa ${m.tipo}" data-n="${m.n}" style="left:${m.l}%;top:${m.t}%">${m.n}</button>`).join('')}
+          </div>
+          <div class="gb-hoja" aria-live="polite"></div>
+          <ul class="gb-feed"></ul>
+          <nav class="gb-tabs" aria-hidden="true"><span class="on"><i></i>Sala</span><span><i></i>Pedidos</span><span><i></i>Caja</span><span><i></i>Equipo</span></nav>
         </div>`;
-        const ticket = c.querySelector('.d-ticket'), botones = [...c.querySelectorAll('.plano button')];
+        const hoja = c.querySelector('.gb-hoja'), botones = [...c.querySelectorAll('.gb-mesa')];
         function pinta() {
-          mesas.forEach((m, i) => { const b = botones[i]; b.className = m.e === 'libre' ? '' : m.e; b.textContent = m.n; b.setAttribute('aria-label', `Mesa ${m.n}, ${NOMBRE[m.e]}`); b.classList.toggle('d-sel', m === sel && m.e === 'pide'); });
+          mesas.forEach((m, i) => { const b = botones[i]; b.className = `gb-mesa ${m.tipo} ${m.e}`; b.classList.toggle('sel', m === sel); b.setAttribute('aria-label', `Mesa ${m.n}, ${NOMBRE[m.e]}`); });
           c.querySelector('.d-aforo').textContent = aforo;
+          c.querySelector('.gb-aro').style.strokeDashoffset = (CIRC * (1 - aforo / 400)).toFixed(1);
           c.querySelector('.d-cash').textContent = cashless + ' %';
-          c.querySelector('.d-pend').textContent = mesas.filter(m => m.e === 'pide').length;
+          c.querySelector('.gb-barra i').style.width = cashless + '%';
+          c.querySelector('.gb-hora').textContent = hora();
+          c.querySelector('.gb-feed').innerHTML = feed.slice(-2).reverse().map(([h, t], i) => `<li${i ? '' : ' class="nuevo"'}><time>${h}</time>${t}</li>`).join('');
         }
-        function pintaTicket() {
+        function pintaHoja() {
           if (sel && sel.e === 'pide') {
-            ticket.innerHTML = `<p><b>Mesa ${sel.n}</b> pide ${sel.ped[0]}</p><button type="button" class="d-cobrar">Cobrar ${sel.ped[1]} € con pulsera</button>`;
-          } else if (!ticket.querySelector('.d-hecho')) ticket.innerHTML = '<p class="d-tenue">Sin pedidos pendientes. Toca una mesa ocupada para que pida.</p>';
+            hoja.innerHTML = `<header><b>Mesa ${sel.n}</b><span>${sel.tipo === 'vip' ? 'Reservado VIP' : 'Mesa redonda'}</span><em>Pidiendo · ${sel.min} min</em></header>
+              <ul>${sel.ped.map(([que, q, pr]) => `<li><span>${q}×</span>${que}<b>${pr ? q * pr + ' €' : 'incl.'}</b></li>`).join('')}</ul>
+              <button type="button" class="d-cobrar gb-cobrar"><span>Cobrar ${total(sel.ped)} € con pulsera</span></button>`;
+          } else hoja.innerHTML = '<p class="gb-vacia">Sin pedidos pendientes. Toca una mesa azul para que pida o una libre para sentar a un grupo.</p>';
         }
-        c.querySelector('.plano').addEventListener('click', (e) => {
-          const b = e.target.closest('button'); if (!b) return;
-          const m = mesas[Number(b.dataset.n) - 1];
+        c.querySelector('.gb-plano').addEventListener('click', (e) => {
+          const b = e.target.closest('.gb-mesa'); if (!b) return;
+          const m = mesas.find(z => z.n === b.dataset.n); min++;
           if (m.e === 'libre') {
-            if (aforo + 4 > 400) { ticket.innerHTML = '<p class="d-tenue">Aforo completo: no entra nadie más.</p>'; return; }
-            m.e = 'ocupada'; aforo += 4;
-            ticket.innerHTML = `<p class="d-hecho"><b>Mesa ${m.n}</b>: entra un grupo de 4. Aforo ${aforo} / 400.</p>`;
+            const g = m.tipo === 'vip' ? 6 : 4;
+            if (aforo + g > 400) { feed.push([hora(), 'Aforo completo: puerta cerrada']); pinta(); return; }
+            m.e = 'ocupada'; aforo += g; feed.push([hora(), `Entra grupo de ${g} · mesa ${m.n}`]);
           } else if (m.e === 'ocupada') {
-            m.e = 'pide'; m.ped = azar(PEDIDOS); sel = m; ticket.innerHTML = ''; pintaTicket();
-          } else { sel = m; ticket.innerHTML = ''; pintaTicket(); }
-          pinta();
+            m.e = 'pide'; m.ped = azar(CARTA); m.min = 0; sel = m; feed.push([hora(), `Mesa ${m.n} pide desde la app`]);
+          } else sel = m;
+          pinta(); pintaHoja();
         });
-        ticket.addEventListener('click', (e) => {
-          if (!e.target.closest('.d-cobrar') || !sel) return;
-          const [que, importe] = sel.ped, n = sel.n;
-          sel.e = 'ocupada'; sel.ped = null;
-          contar(c.querySelector('.d-caja'), caja, caja + importe, v => miles(v) + ' €'); caja += importe;
-          cashless = Math.min(79, cashless + 1);
-          ticket.innerHTML = `<p class="d-hecho"><b>Mesa ${n}</b>: ${que}, cobrado. +${importe} € en caja.</p>`;
-          sel = mesas.find(m => m.e === 'pide') || null;
-          pinta(); x.pista('El plano, la caja y el aforo se mueven a la vez. Sigue tocando mesas.'); x.hecho();
+        hoja.addEventListener('click', (e) => {
+          const b = e.target.closest('.gb-cobrar'); if (!b || !sel || b.disabled) return;
+          const m = sel, importe = total(m.ped);
+          b.disabled = true; b.classList.add('nfc'); b.querySelector('span').textContent = 'Acerca la pulsera…';
+          setTimeout(() => {
+            if (!x.vivo()) return;
+            b.classList.replace('nfc', 'ok'); b.querySelector('span').textContent = `Cobrado · ${importe} €`;
+            contar(c.querySelector('.d-caja'), caja, caja + importe, v => miles(v) + ' €'); caja += importe;
+            cashless = Math.min(84, cashless + 1); min++;
+            m.e = 'ocupada'; m.ped = null; feed.push([hora(), `Mesa ${m.n} cobrada · ${importe} €`]);
+            sel = mesas.find(z => z.e === 'pide') || null;
+            pinta(); x.pista('El plano, la caja y el aforo se mueven a la vez. Sigue tocando mesas.'); x.hecho();
+            setTimeout(() => { if (x.vivo()) pintaHoja(); }, 1100);
+          }, 950);
         });
-        pinta(); pintaTicket();
+        pinta(); pintaHoja();
       },
     },
 
@@ -118,6 +145,10 @@
     /* ---------- Forzinova Automation: un agente responde por el canal que esté encendido ---------- */
     agentes: {
       pista: 'Enciende o apaga canales y elige un mensaje de cliente.',
+      escaparate(c) {
+        c.querySelector('.d-chat').innerHTML = '<p class="burbuja"><small>Instagram</small>¿Tenéis hueco esta semana?</p><p class="burbuja yo"><small>Agente «Citas»</small>Sí: el jueves a las 17:00. ¿Te lo reservo?</p>';
+        c.querySelector('.d-pie').textContent = 'Agente «Citas» · respondió en 3,4 s por Instagram';
+      },
       pintar(c, x) {
         const CANALES = ['Instagram', 'WhatsApp', 'Facebook', 'TikTok'];
         const on = new Set(CANALES);
@@ -169,30 +200,54 @@
       pista: 'Elige una fecha de nacimiento y calcula la carta.',
       pintar(c, x) {
         const SIG = ['Aries', 'Tauro', 'Géminis', 'Cáncer', 'Leo', 'Virgo', 'Libra', 'Escorpio', 'Sagitario', 'Capricornio', 'Acuario', 'Piscis'];
+        const GLIFO = ['♈', '♉', '♊', '♋', '♌', '♍', '♎', '♏', '♐', '♑', '♒', '♓'].map(g => g + '︎');
         const INI = [[3, 21], [4, 20], [5, 21], [6, 21], [7, 23], [8, 23], [9, 23], [10, 23], [11, 22], [12, 22], [1, 20], [2, 19]];
         const ELEM = { fuego: 'Energía para empezar cosas: este mes conviene lanzar, no esperar.', tierra: 'Buen momento para ordenar finanzas y rutinas.', aire: 'Conversaciones que abren puertas: di que sí a esa reunión.', agua: 'Intuición alta: escucha lo que sientes antes de decidir.' };
+        const COL = { fuego: '#ff9b6b', tierra: '#a8d98a', aire: '#9ccbff', agua: '#c3a6ff' };
         const elemento = (i) => ['fuego', 'tierra', 'aire', 'agua'][i % 4];
         const solDe = (m, d) => { for (let i = 11; i >= 0; i--) { const [im, id] = INI[i]; if (m === im && d >= id) return i; } return (INI.findIndex(([im]) => im === m) + 11) % 12; };
-        const rueda = (s, l, a) => {
-          const p = (i, r) => { const ang = (i * 30 + 15 - 90) * Math.PI / 180; return [(100 + r * Math.cos(ang)).toFixed(1), (100 + r * Math.sin(ang)).toFixed(1)]; };
-          const lin = Array.from({ length: 12 }, (_, i) => { const ang = i * Math.PI / 6 - Math.PI / 2; return `<line x1="${100 + 64 * Math.cos(ang)}" y1="${100 + 64 * Math.sin(ang)}" x2="${100 + 92 * Math.cos(ang)}" y2="${100 + 92 * Math.sin(ang)}" stroke="currentColor" stroke-width="1.5"/>`; }).join('');
-          const [sx, sy] = p(s, 78), [lx, ly] = p(l, 78), [ax, ay] = p(a, 78);
-          return `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="64" fill="none" stroke="currentColor" stroke-width="1.5"/>${lin}
-            <polygon class="d-tri" points="${sx},${sy} ${lx},${ly} ${ax},${ay}" fill="rgba(255,158,207,.12)" stroke="#ff9ecf" stroke-width="2"/>
-            <circle cx="${sx}" cy="${sy}" r="7" fill="#f6dc80"/><circle cx="${lx}" cy="${ly}" r="6" fill="#dfe7f3"/><circle cx="${ax}" cy="${ay}" r="6" fill="#ff9ecf"/></svg>`;
+        const P = (deg, r) => { const a = (180 - deg) * Math.PI / 180; return [+(100 + r * Math.cos(a)).toFixed(1), +(100 - r * Math.sin(a)).toFixed(1)]; };
+        /* Carta: anillo de signos, casas, planetas (Sol, Luna, Asc. y tres de adorno) y aspectos entre ellos */
+        const rueda = (s, l, a, h) => {
+          const pl = [['☉', s * 30 + 12, '#ffd36b'], ['☽', l * 30 + 18, '#e9ecff'], ['AC', a * 30 + 6, '#ff9ecf'],
+            ['☿', ((s + (h % 3) - 1 + 12) % 12) * 30 + 22, '#9ccbff'], ['♀', ((s + (h % 5) - 2 + 12) % 12) * 30 + 9, '#a8d98a'], ['♂', ((h * 7) % 12) * 30 + 15, '#ff9b6b']];
+          let sec = '', glif = '', casas = '';
+          for (let i = 0; i < 12; i++) {
+            const [x1, y1] = P(i * 30, 96), [x2, y2] = P(i * 30, 76), [gx, gy] = P(i * 30 + 15, 86);
+            sec += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(255,255,255,.28)" stroke-width=".8"/>`;
+            glif += `<text x="${gx}" y="${gy}" fill="${COL[elemento(i)]}" font-size="10" text-anchor="middle" dominant-baseline="central">${GLIFO[i]}</text>`;
+            const [c1, d1] = P(i * 30 + a * 7, 36), [c2, d2] = P(i * 30 + a * 7, 76);
+            casas += `<line x1="${c1}" y1="${d1}" x2="${c2}" y2="${d2}" stroke="rgba(255,255,255,${i % 3 ? .1 : .22})" stroke-width="${i % 3 ? .6 : 1}"/>`;
+          }
+          let asp = '';
+          for (let i = 0; i < pl.length; i++) for (let j = i + 1; j < pl.length; j++) {
+            let d = Math.abs(pl[i][1] - pl[j][1]) % 360; if (d > 180) d = 360 - d;
+            const tipo = [[120, '#7fb8ff'], [60, '#8fe0a8'], [90, '#ff8a8a'], [180, '#ff8a8a']].find(([g]) => Math.abs(d - g) <= 14);
+            if (!tipo) continue;
+            const [x1, y1] = P(pl[i][1], 34), [x2, y2] = P(pl[j][1], 34);
+            asp += `<line class="t-asp" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${tipo[1]}" stroke-width="1" stroke-opacity=".85"/>`;
+          }
+          const pts = pl.map(([g, deg, col]) => { const [x, y] = P(deg, 62), [tx, ty] = P(deg, 34);
+            return `<line x1="${tx}" y1="${ty}" x2="${x}" y2="${y}" stroke="${col}" stroke-opacity=".25" stroke-width=".6"/><circle cx="${x}" cy="${y}" r="7.4" fill="#1b1238" stroke="${col}" stroke-width="1"/><text x="${x}" y="${y}" fill="${col}" font-size="${g.length > 1 ? 5.6 : 8.5}" font-weight="700" text-anchor="middle" dominant-baseline="central">${g}</text>`; }).join('');
+          return `<svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="98" fill="#1d1242"/><g class="t-giro">
+            <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(246,220,128,.55)" stroke-width="1.2"/><circle cx="100" cy="100" r="76" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>
+            ${sec}${glif}${casas}<circle cx="100" cy="100" r="36" fill="rgba(10,6,24,.6)" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>${asp}${pts}</g></svg>`;
         };
-        c.innerHTML = `<div class="ui ui-carta d-carta"><div class="ui-barra"><b>Trismosim</b><span>Astrología · carta natal</span></div><div class="d-rueda">${rueda(4, 11, 7)}</div>
-          <div><b>Carta natal</b><form class="d-nueva d-fecha"><input type="date" value="1990-08-12" min="1930-01-01" max="2025-12-31" aria-label="Fecha de nacimiento"><button type="submit">Calcular</button></form>
-          <p class="d-res">Sol en Leo · Luna en Piscis · Ascendente Escorpio</p><p class="d-lectura d-tenue">Elige tu fecha y pulsa calcular.</p>
-          <button type="button" class="movil-btn d-consulta">Reservar consulta · 60 €</button></div></div>`;
+        c.innerHTML = `<div class="ui t-astro"><div class="ui-barra"><b>Tu carta natal</b><span>Trismosim · astrología</span></div>
+          <div class="t-rueda">${rueda(4, 11, 7, 3)}</div>
+          <div class="t-tres"><div><i>☉</i><small>Sol</small><b class="t-sol">Leo</b></div><div><i>☽</i><small>Luna</small><b class="t-luna">Piscis</b></div><div><i>AC</i><small>Ascendente</small><b class="t-asc">Escorpio</b></div></div>
+          <form class="d-nueva t-fecha"><input type="date" value="1990-08-12" min="1930-01-01" max="2025-12-31" aria-label="Fecha de nacimiento"><button type="submit">Calcular</button></form>
+          <p class="t-lectura">Elige tu fecha de nacimiento y pulsa calcular.</p>
+          <button type="button" class="movil-btn d-consulta">Reservar consulta · 60 €</button></div>`;
         c.querySelector('form').addEventListener('submit', (e) => {
           e.preventDefault();
           const v = c.querySelector('input').value; if (!v) return;
           const [y, m, d] = v.split('-').map(Number), s = solDe(m, d), h = (y * 31 + m * 17 + d * 7) % 144;
           const l = h % 12, a = (h * 5 + 3) % 12;
-          c.querySelector('.d-rueda').innerHTML = rueda(s, l, a);
-          c.querySelector('.d-res').innerHTML = `Sol en <b>${SIG[s]}</b> · Luna en <b>${SIG[l]}</b> · Ascendente <b>${SIG[a]}</b>`;
-          const lec = c.querySelector('.d-lectura'); lec.classList.remove('d-tenue'); lec.textContent = `${SIG[s]}, signo de ${elemento(s)}. ${ELEM[elemento(s)]}`;
+          const r = c.querySelector('.t-rueda'); r.innerHTML = rueda(s, l, a, h); r.classList.remove('gira'); void r.offsetWidth; r.classList.add('gira');
+          c.querySelector('.t-sol').textContent = SIG[s]; c.querySelector('.t-luna').textContent = SIG[l]; c.querySelector('.t-asc').textContent = SIG[a];
+          const lec = c.querySelector('.t-lectura'); lec.classList.add('lista'); lec.innerHTML = `<b>${SIG[s]}, signo de ${elemento(s)}.</b> ${ELEM[elemento(s)]}`;
           x.pista('Lectura de ejemplo: en la app real la carta la interpreta la astróloga.'); x.hecho();
         });
         c.querySelector('.d-consulta').addEventListener('click', (e) => { e.currentTarget.textContent = 'Reservada: martes 18:00 (ficticio)'; e.currentTarget.disabled = true; x.hecho(); });
@@ -433,34 +488,62 @@
 
     /* ---------- Digitaliza tu hogar: luces, clima y rutinas con consumo en directo ---------- */
     hogar: {
-      pista: 'Enciende luces, ajusta la temperatura o lanza una rutina.',
+      pista: 'Toca una estancia del plano o un dispositivo, ajusta el clima o lanza una escena.',
       pintar(c, x) {
         const est = { 'Salón': true, 'Cocina': false, 'Terraza': true, 'Alarma': false };
         let temp = 21.5;
-        c.innerHTML = `<div class="ui ui-hogar"><div class="ui-barra"><b>Casa</b><span><span class="d-t">21,5</span> °C · <span class="d-kw">1,2</span> kW ahora</span></div>
-          <div class="interruptores" role="group" aria-label="Dispositivos">${Object.keys(est).map(n => `<button type="button" data-n="${n}"></button>`).join('')}</div>
-          <div class="d-termo"><span>Termostato</span><div class="d-otra"><button type="button" data-d="-0.5" aria-label="Bajar medio grado">−</button><output aria-live="polite">21,5 °C</output><button type="button" data-d="0.5" aria-label="Subir medio grado">+</button></div></div>
-          <div class="d-ops"><button type="button" class="d-op" data-r="sale">Salgo de casa</button><button type="button" class="d-op" data-r="llega">Llego a casa</button></div>
-          <p class="ui-ia" aria-live="polite">Toca un dispositivo o una rutina.</p></div>`;
-        const ia = c.querySelector('.ui-ia');
-        const pinta = () => {
-          c.querySelectorAll('.interruptores button').forEach(b => { const n = b.dataset.n, on = est[n]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.textContent = n === 'Alarma' ? (on ? 'Alarma ✓' : 'Alarma') : n; });
+        const hist = [0.8, 0.7, 0.9, 1.3, 1.6, 1.1, 0.9, 1.0, 1.4, 1.7, 1.3, 1.2];
+        const ico = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const I = {
+          luz: ico('M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z'),
+          escudo: ico('M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6zM9 12l2 2 4-4'),
+          termo: ico('M10 13.5V5a2 2 0 1 1 4 0v8.5a4 4 0 1 1-4 0zM12 9v7'),
+          salir: ico('M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 16l-4-4 4-4M6 12h10'),
+          casa: ico('M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5'),
+        };
+        const DISP = [['Salón', 'luz', 'Lámpara de pie'], ['Cocina', 'luz', 'Plafón LED'], ['Terraza', 'luz', 'Guirnalda'], ['Alarma', 'escudo', 'Sensor de puerta']];
+        c.innerHTML = `<div class="ui h-casa"><div class="ui-barra"><b>Mi casa</b><span>4 dispositivos · 4 estancias</span></div>
+          <div class="h-resumen"><div><small>Dentro</small><b><span class="d-t">21,5</span> °C</b></div><div><small>Consumo</small><b><span class="d-kw">1,2</span> kW</b></div><div><small>Seguridad</small><b class="d-seg">Desarmada</b></div></div>
+          <div class="h-plano"><div class="h-mapa" role="group" aria-label="Plano de la casa">
+            <div class="h-sala h-salon" data-z="Salón" style="left:0;top:0;width:60%;height:60%"><em>Salón</em><span class="h-temp"><span class="d-t">21,5</span>°</span></div>
+            <div class="h-sala h-cocina" data-z="Cocina" style="left:60%;top:0;width:40%;height:60%"><em>Cocina</em></div>
+            <div class="h-sala h-entrada" data-z="Alarma" style="left:0;top:60%;width:36%;height:40%"><em>Entrada</em></div>
+            <div class="h-sala h-terraza" data-z="Terraza" style="left:36%;top:60%;width:64%;height:40%"><em>Terraza</em></div>
+            <button type="button" class="h-pin" data-n="Salón" style="left:30%;top:30%" aria-label="Luz del salón">${I.luz}</button>
+            <button type="button" class="h-pin" data-n="Cocina" style="left:80%;top:32%" aria-label="Luz de la cocina">${I.luz}</button>
+            <button type="button" class="h-pin" data-n="Terraza" style="left:68%;top:80%" aria-label="Luz de la terraza">${I.luz}</button>
+            <button type="button" class="h-pin h-pin-alarma" data-n="Alarma" style="left:18%;top:80%" aria-label="Alarma de la entrada">${I.escudo}</button>
+          </div></div>
+          <div class="h-disps">${DISP.map(([n, i, nombre]) => `<button type="button" class="h-disp" data-n="${n}"><span class="h-ico">${I[i]}</span><b>${n === 'Alarma' ? 'Entrada' : n}</b><small><span>${nombre}</span> · <span class="h-est"></span></small><i class="h-sw" aria-hidden="true"></i></button>`).join('')}</div>
+          <div class="h-clima d-termo"><span class="h-ico">${I.termo}</span><div><b>Climatización</b><small>Salón</small></div><div class="d-otra"><button type="button" data-d="-0.5" aria-label="Bajar medio grado">−</button><output aria-live="polite">21,5 °C</output><button type="button" data-d="0.5" aria-label="Subir medio grado">+</button></div></div>
+          <div class="h-escenas"><button type="button" data-r="sale"><span class="h-ico">${I.salir}</span><b>Salgo de casa</b><small>Apaga y arma</small></button><button type="button" data-r="llega"><span class="h-ico">${I.casa}</span><b>Llego a casa</b><small>Luz y 22 °C</small></button></div>
+          <div class="h-energia"><div><b>Energía</b><small>últimas horas</small></div><div class="h-barras">${hist.map(v => `<i style="--v:${v}"></i>`).join('')}</div></div>
+          <p class="ui-ia" aria-live="polite">Toca una estancia, un dispositivo o una escena.</p></div>`;
+        const ia = c.querySelector('.ui-ia'), barras = c.querySelector('.h-barras');
+        const coma = (n) => n.toFixed(1).replace('.', ',');
+        const pinta = (energia) => {
+          c.querySelectorAll('[data-n]').forEach(b => { const on = est[b.dataset.n]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+          c.querySelectorAll('.h-sala[data-z]').forEach(z => z.classList.toggle('on', !!est[z.dataset.z]));
+          c.querySelectorAll('.h-disp').forEach(b => { const n = b.dataset.n, on = est[n]; b.querySelector('.h-est').textContent = n === 'Alarma' ? (on ? 'Armada' : 'Desarmada') : (on ? 'Encendida' : 'Apagada'); });
           const luces = ['Salón', 'Cocina', 'Terraza'].filter(n => est[n]).length;
           const kw = 0.35 + luces * 0.28 + Math.max(0, temp - 19) * 0.12;
-          c.querySelector('.d-kw').textContent = kw.toFixed(1).replace('.', ',');
-          c.querySelector('.d-t').textContent = temp.toFixed(1).replace('.', ',');
-          c.querySelector('.d-termo output').textContent = temp.toFixed(1).replace('.', ',') + ' °C';
+          c.querySelectorAll('.d-kw').forEach(e => { e.textContent = coma(kw); });
+          c.querySelectorAll('.d-t').forEach(e => { e.textContent = coma(temp); });
+          c.querySelector('.d-termo output').textContent = coma(temp) + ' °C';
+          const seg = c.querySelector('.d-seg'); seg.textContent = est['Alarma'] ? 'Armada' : 'Desarmada'; seg.classList.toggle('armada', est['Alarma']);
+          if (energia) { hist.push(kw); hist.shift(); barras.innerHTML = hist.map((v, i) => `<i style="--v:${v.toFixed(2)}"${i === hist.length - 1 ? ' class="ahora"' : ''}></i>`).join(''); }
         };
         c.addEventListener('click', (e) => {
-          const s = e.target.closest('.interruptores button'), t = e.target.closest('.d-termo button'), r = e.target.closest('[data-r]');
-          if (s) { est[s.dataset.n] = !est[s.dataset.n]; ia.textContent = `${s.dataset.n}: ${est[s.dataset.n] ? 'encendido' : 'apagado'}.`; }
-          else if (t) { temp = Math.min(26, Math.max(16, temp + Number(t.dataset.d))); ia.textContent = `Calefacción a ${temp.toFixed(1).replace('.', ',')} °C.`; }
-          else if (r && r.dataset.r === 'sale') { est['Salón'] = est['Cocina'] = est['Terraza'] = false; est['Alarma'] = true; temp = 18; ia.textContent = 'Rutina «Salgo de casa»: luces apagadas, persianas bajadas, alarma armada.'; }
-          else if (r) { est['Salón'] = true; est['Alarma'] = false; temp = 22; ia.textContent = 'Rutina «Llego a casa»: alarma desarmada, luz del salón y 22 °C.'; }
+          const s = e.target.closest('[data-n]'), t = e.target.closest('.d-termo button'), r = e.target.closest('[data-r]');
+          if (s) { const n = s.dataset.n; est[n] = !est[n]; ia.textContent = n === 'Alarma' ? `Alarma ${est[n] ? 'armada: el sensor de la puerta vigila la entrada' : 'desarmada'}.` : `${n}: luz ${est[n] ? 'encendida' : 'apagada'}.`; }
+          else if (t) { temp = Math.min(26, Math.max(16, temp + Number(t.dataset.d))); ia.textContent = `Calefacción a ${coma(temp)} °C.`; }
+          else if (r && r.dataset.r === 'sale') { est['Salón'] = est['Cocina'] = est['Terraza'] = false; est['Alarma'] = true; temp = 18; ia.textContent = 'Escena «Salgo de casa»: luces apagadas, persianas bajadas, alarma armada.'; }
+          else if (r) { est['Salón'] = true; est['Alarma'] = false; temp = 22; ia.textContent = 'Escena «Llego a casa»: alarma desarmada, luz del salón y 22 °C.'; }
           else return;
-          pinta(); x.pista('El consumo cambia al momento con cada cosa que enciendes.'); x.hecho();
+          if (r) { r.classList.add('activa'); setTimeout(() => r.classList.remove('activa'), 900); }
+          pinta(true); x.pista('El plano, el consumo y la seguridad cambian al momento.'); x.hecho();
         });
-        pinta();
+        pinta(false);
       },
     },
 
@@ -541,12 +624,26 @@
 
   /* Proyectos que enseñan su web real, en directo, en lugar de una demo con datos ficticios */
   const WEBS = {
-    shercoit: { url: 'https://shercoit.com/inicio/', dominio: 'shercoit.com/inicio/' },
-    scan2tips: { url: 'https://www.scan2tips.com/', dominio: 'scan2tips.com' },
+    shercoit: { url: 'https://shercoit.com/inicio/', dominio: 'shercoit.com/inicio/', miniatura: 'medios/webs/shercoit.jpg' },
+    scan2tips: { url: 'https://www.scan2tips.com/', dominio: 'scan2tips.com', miniatura: 'medios/webs/scan2tips.jpg' },
   };
 
   /* La demo se abre superpuesta a la ficha, en su propia capa, desde el botón «Ver app». */
   let capa = null, origenCapa = null, apagados = [], turno = 0;
+  /* Pantalla inicial de una demo dentro del iPhone, como HTML estático (la usa el carrusel de la intro) */
+  window.pantallaDemo = function (id) {
+    const d = DEMOS[id]; if (!d) return '';
+    const caja = document.createElement('div');
+    caja.innerHTML = `<div class="demo-marco demo-escaparate" aria-hidden="true"><div class="demo"><div class="ios"><div class="ios-pantalla"><div class="ios-estado"><span>9:41</span><i class="ios-isla"></i><span class="ios-iconos"><b></b><b></b><b></b><b></b></span></div><div class="ios-app"></div><i class="ios-home"></i></div></div></div></div>`;
+    try { d.pintar(caja.querySelector('.ios-app'), { pista() {}, hecho() {}, vivo: () => false }); d.escaparate && d.escaparate(caja.querySelector('.ios-app')); } catch (e) { return ''; }
+    caja.querySelectorAll('button, input, a').forEach(b => b.setAttribute('tabindex', '-1'));
+    return caja.innerHTML;
+  };
+  /* Miniatura de una web real en su marco de navegador (carrusel de la intro) */
+  window.miniaturaWeb = function (id) {
+    const w = WEBS[id]; if (!w || !w.miniatura) return '';
+    return `<div class="web-mini" aria-hidden="true"><div class="demo-nav"><i></i><i></i><i></i><span>${w.dominio}</span></div><img src="${w.miniatura}" alt="" width="960" height="600" decoding="async"></div>`;
+  };
   window.hayDemo = (id) => Object.prototype.hasOwnProperty.call(DEMOS, id) || Object.prototype.hasOwnProperty.call(WEBS, id);
   window.cerrarDemo = function (sinFoco) {
     if (!capa) return;

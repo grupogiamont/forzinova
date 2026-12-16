@@ -166,7 +166,7 @@ const LOGO = `<img class="logo-fz" src="/medios/marca/forzinova-logo.svg" alt=""
 const ESCENAS = [
   { id: 'logo',  ms: 3200 },
   { id: 'idea',  ms: 3400 },
-  { id: 'reel',  ms: 16800 },
+  { id: 'reel',  ms: 19200 },
   { id: 'caps',  ms: 3600 },
   { id: 'final', ms: 0 },
 ];
@@ -174,12 +174,16 @@ function montarIntro({ onEscena, onFin, clave = 'fz-intro' } = {}) {
   const raiz = document.getElementById('intro');
   if (!raiz) return;
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const reel = PROYECTOS.filter(p => p.id !== 'nube').slice(0, 6);
+  /* El carrusel enseña la misma pantalla de iPhone que la demo «Ver app» de cada proyecto (si demos.js está cargado) */
+  const ESCAPARATE = ['agentes', 'gmbar', 'shercoit', 'print3d', 'scan2tips', 'gmit', 'hogar', 'trismosim'];
+  const vista = (id) => (window.pantallaDemo && pantallaDemo(id)) || (window.miniaturaWeb && miniaturaWeb(id)) || '';
+  const conIphone = window.pantallaDemo ? ESCAPARATE.map(id => PROYECTOS.find(p => p.id === id)).filter(p => p && vista(p.id)) : [];
+  const reel = conIphone.length ? conIphone : PROYECTOS.filter(p => p.id !== 'nube').slice(0, 6);
   raiz.querySelectorAll(':scope > :not(.in-fondo)').forEach(n => n.remove());
   raiz.insertAdjacentHTML('beforeend', `
     <div class="in-escena" data-e="logo"><div class="in-logo">${LOGO}</div><p class="in-marca">FORZINOVA</p></div>
     <div class="in-escena" data-e="idea"><p class="in-grande">Ideas que aún no existen.</p><p class="in-grande in-oro">Las construimos.</p></div>
-    <div class="in-escena" data-e="reel">${reel.map((p, i) => `<div class="in-reel" data-i="${i}" style="--c:${p.color}"><div class="in-reel-ui">${fragmento(p.id)}</div><div class="in-reel-txt"><b>${p.nombre}</b><span>${p.tipo}</span></div></div>`).join('')}</div>
+    <div class="in-escena" data-e="reel">${reel.map((p, i) => `<div class="in-reel" data-i="${i}" style="--c:${p.color}"><div class="in-reel-ui">${(conIphone.length && vista(p.id)) || fragmento(p.id)}</div><div class="in-reel-txt"><b>${p.nombre}</b><span>${p.tipo}</span></div></div>`).join('')}</div>
     <div class="in-escena" data-e="caps"><div class="in-caps">${Object.values(CAPACIDADES).map((c, i) => `<span style="--i:${i}">${c.nombre}</span>`).join('')}</div></div>
     <div class="in-escena" data-e="final"><div class="in-logo pequeño">${LOGO}</div><p class="in-grande">¿Qué construimos contigo?</p><button class="in-entrar" type="button">Entrar</button></div>
     <button class="in-saltar" type="button">Saltar intro</button>

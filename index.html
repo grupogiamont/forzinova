@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun.css?v=6">
-<link rel="stylesheet" href="demos.css?v=8">
+<link rel="stylesheet" href="demos.css?v=11">
 <link rel="stylesheet" href="historia-cine.css">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
@@ -710,7 +710,7 @@
   /* ---------- Intro en cristal ---------- */
   #intro { background: #03060d; }
   #intro::before { content: ''; position: absolute; inset: -6%; z-index: 0; pointer-events: none;
-    background: radial-gradient(50% 50% at 50% 50%, rgba(232, 196, 74, .12), transparent 70%), url(medios/intro.jpg) center / cover;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(232, 196, 74, .12), transparent 70%), url(medios/intro.jpg?v=2) center / cover;
     filter: blur(8px) brightness(.38) saturate(.8); animation: acerca 26s ease-in-out infinite alternate; }
   @keyframes acerca { from { transform: scale(1); } to { transform: scale(1.12) rotate(1.5deg); } }
   #intro canvas.in-fondo { z-index: 1; }
@@ -1041,9 +1041,9 @@
 <radialGradient id="fzFondoLuz" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#e8c44a" stop-opacity=".45"/><stop offset="1" stop-color="#e8c44a" stop-opacity="0"/></radialGradient>
 </defs></svg>
 
-<div id="intro" hidden><video class="in-fondo fondo-vid" autoplay muted loop playsinline preload="metadata" poster="medios/intro.jpg" aria-hidden="true" tabindex="-1">
-  <source src="medios/intro-movil.mp4" type="video/mp4" media="(max-aspect-ratio: 3/4)">
-  <source src="medios/intro.mp4" type="video/mp4">
+<div id="intro" hidden><video class="in-fondo fondo-vid" autoplay muted loop playsinline preload="metadata" poster="medios/intro.jpg?v=2" aria-hidden="true" tabindex="-1">
+  <source src="medios/intro-movil.mp4?v=2" type="video/mp4" media="(max-aspect-ratio: 3/4)">
+  <source src="medios/intro.mp4?v=2" type="video/mp4">
 </video><canvas class="in-fondo" id="introPanal" aria-hidden="true"></canvas></div>
 
 <header class="cab" id="cab">
@@ -1184,8 +1184,8 @@
   <div class="ficha-velo" id="fichaVelo" aria-hidden="true"></div>
 </div>
 
-<script src="comun.js?v=6"></script>
-<script src="demos.js?v=8"></script>
+<script src="comun.js?v=8"></script>
+<script src="demos.js?v=11"></script>
 <script src="historia-cine.js"></script>
 <script src="intro-sonido.js"></script>
 <script>
