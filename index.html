@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:ital,wght@0,700;0,900;1,900&family=Sora:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="comun.css">
+<link rel="stylesheet" href="demos.css">
 <link rel="stylesheet" href="historia-cine.css">
 <style>
   /* C · La colmena: el hexágono del logo es la navegación. Cada celda del panal es un proyecto. */
@@ -938,6 +939,74 @@
   /* Cabecera compacta en pantallas medianas, para que la navegación no pise el logo */
   @media (max-width: 1100px) and (min-width: 761px) { .cab nav a:not(.btn) { font-size: 14px; padding: 8px 9px; } .cab .btn { padding: 10px 16px; } .marca span:last-child { font-size: 16px; } }
   @media (max-width: 960px) and (min-width: 761px) { .cab nav a[href="#colmena"] { display: none; } }
+
+  /* ============ RELIEVE · botones con el acabado del logo: canto de metal dorado, cara facetada y grosor real ============
+     --g es el grosor del canto: sube al pasar el ratón y se hunde al pulsar. */
+  :root { --metal: linear-gradient(135deg, #fff6cf 0%, #f3d36b 22%, #9c7412 50%, #f6dc80 72%, #7a5a0c 100%);
+    --faceta: linear-gradient(112deg, rgba(255, 255, 255, .34) 0 34%, rgba(255, 255, 255, 0) 34.4% 66%, rgba(60, 40, 0, .16) 66.4%);
+    --faceta-oscura: linear-gradient(112deg, rgba(255, 255, 255, .11) 0 34%, rgba(255, 255, 255, 0) 34.4% 66%, rgba(0, 0, 0, .22) 66.4%); }
+  .btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar {
+    --g: 5px; --canto: #6b5010; --canto2: #241a03; --luz: rgba(255, 255, 255, .24); --hondo: rgba(0, 0, 0, .42); --caida: rgba(0, 0, 0, .5); --halo: rgba(232, 196, 74, 0);
+    --relieve: inset 0 1.5px 0 var(--luz), inset 0 -3px 5px var(--hondo), 0 var(--g) 0 var(--canto), 0 calc(var(--g) + 1.5px) 0 var(--canto2), 0 calc(var(--g) * 3) calc(var(--g) * 5) var(--caida), 0 0 32px var(--halo);
+    box-shadow: var(--relieve) !important; transition: transform .22s var(--suave), box-shadow .22s var(--suave), background .25s, color .25s, filter .25s; }
+  .btn:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover, .demo-reiniciar:hover { --g: 7px; transform: translateY(-2px); }
+  .btn:active, .ficha-cerrar:active, .panal-btn:active, .pieza-btn:active, .demo-reiniciar:active { --g: 1px; transform: translateY(4px); transition-duration: .07s; }
+  .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar { --g: 4px; }
+  .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover, .demo-reiniciar:hover { --g: 6px; --halo: rgba(232, 196, 74, .3); }
+  .ficha-cerrar:active, .panal-btn:active, .pieza-btn:active, .demo-reiniciar:active { --g: 1px; transform: translateY(3px); }
+  /* Oro macizo: el botón principal y la pieza elegida */
+  .btn, .pieza-btn[aria-pressed="true"] { --canto: #8a6612; --canto2: #4d3806; --luz: rgba(255, 255, 255, .95); --hondo: rgba(110, 78, 8, .5); --halo: rgba(232, 196, 74, .22);
+    background: var(--faceta), linear-gradient(180deg, #fff3c0 0%, #f3d36b 30%, #cfa52e 68%, #b58a1c 100%); }
+  .btn:hover { --halo: rgba(232, 196, 74, .45); background: var(--faceta), linear-gradient(180deg, #fff8d8 0%, #f8de85 30%, #dab23a 68%, #c29624 100%); }
+  .pieza-btn[aria-pressed="true"] { --g: 2px; transform: translateY(2px); color: #1a1405; }
+  .pieza-btn[aria-pressed="true"]:hover { --g: 3px; transform: translateY(1px); }
+  /* Cristal oscuro con canto dorado: secundarios */
+  .btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"]), .demo-reiniciar { border: 1.5px solid transparent; --canto: #6b5010; --canto2: #241a03; --luz: rgba(255, 255, 255, .24); --hondo: rgba(0, 0, 0, .42); --halo: rgba(232, 196, 74, 0);
+    background: var(--faceta-oscura) padding-box, linear-gradient(170deg, rgba(46, 55, 80, .94), rgba(11, 15, 27, .96)) padding-box, var(--metal) border-box; }
+  .btn.hueco:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:not([aria-pressed="true"]):hover, .demo-reiniciar:hover { --halo: rgba(232, 196, 74, .3);
+    background: var(--faceta-oscura) padding-box, linear-gradient(170deg, rgba(66, 72, 92, .96), rgba(20, 22, 30, .96)) padding-box, var(--metal) border-box; }
+  .btn.hueco:hover { color: #fbe9a8; }
+  .ficha-cerrar { color: #f4f6fa; }
+  .muelle .piezas { padding-bottom: 10px; }
+  html[data-tema="claro"] :is(.btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar) { --caida: rgba(90, 65, 10, .3); }
+  html[data-tema="claro"] :is(.btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"])) { color: #2a2005; --canto: #a37b16; --canto2: #5a4208; --luz: #fff; --hondo: rgba(120, 90, 20, .2);
+    background: var(--faceta) padding-box, linear-gradient(170deg, #fffdf6, #e9dcbd) padding-box, var(--metal) border-box; }
+  html[data-tema="claro"] :is(.btn.hueco, .ficha-cerrar, .panal-btn, .pieza-btn:not([aria-pressed="true"])):hover { color: #7a5a0c;
+    background: var(--faceta) padding-box, linear-gradient(170deg, #fffef9, #f1e6ca) padding-box, var(--metal) border-box; }
+  @media (prefers-reduced-motion: reduce) { .btn, .ficha-cerrar, .panal-btn, .pieza-btn, .demo-reiniciar { transition: none; } .btn:hover, .ficha-cerrar:hover, .panal-btn:hover, .pieza-btn:hover { transform: none; } }
+
+  /* ---------- Ficha con volumen: gema de fondo, pantalla con grosor y teclas en relieve ---------- */
+  @media (min-width: 761px) {
+    .ficha-hex { background: var(--metal); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .ficha-hex::before { content: ''; position: absolute; inset: 7px; clip-path: var(--hex);
+      background: conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, .11) 0 60deg, rgba(255, 255, 255, .03) 60deg 120deg, rgba(0, 0, 0, .26) 120deg 180deg, rgba(0, 0, 0, .4) 180deg 240deg, rgba(0, 0, 0, .2) 240deg 300deg, rgba(255, 255, 255, .06) 300deg),
+        radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--c) 34%, #101a30), #060a14 80%); }
+    .ficha-hex::after { inset: 7px; clip-path: var(--hex); }
+    .ficha-frag { box-shadow: none; }
+    .ficha-frag::after { display: none; }
+  }
+  @media (min-width: 1500px) { .ficha-frag { zoom: 1.5; } .ficha-frag.con-demo { zoom: 1.34; } }
+  .ficha-frag .ui { --lado: color-mix(in srgb, var(--c) 30%, #04070e); border: 1.5px solid transparent;
+    background: radial-gradient(120% 80% at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, .1), transparent 55%) padding-box, linear-gradient(165deg, rgba(34, 45, 70, .96), rgba(8, 12, 24, .97)) padding-box,
+      linear-gradient(135deg, #fff6cf, color-mix(in srgb, var(--c) 65%, #9c7412) 28%, #2a2208 52%, color-mix(in srgb, var(--c) 55%, #f6dc80) 76%, #7a5a0c) border-box;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -10px 24px rgba(0, 0, 0, .3),
+      1px 1.5px 0 var(--lado), 2px 3px 0 var(--lado), 3px 4.5px 0 var(--lado), 4px 6px 0 var(--lado), 5px 7.5px 0 var(--lado), 6px 9px 0 var(--lado), 7px 10.5px 0 #02040a,
+      26px 44px 70px rgba(0, 0, 0, .65), 0 0 70px color-mix(in srgb, var(--c) 24%, transparent); }
+  /* Teclas apagadas */
+  .ficha-frag :is(.interruptores span, .propinas > *, .plano i, .plano button, .d-otra button, .d-chips button, .burbuja) {
+    background: linear-gradient(180deg, #27385a, #121b31); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .17), inset 0 -2px 3px rgba(0, 0, 0, .35), 0 3px 0 #060a13, 0 7px 10px rgba(0, 0, 0, .35); }
+  .ficha-frag .burbuja.yo { background: linear-gradient(180deg, #2a8a7b, #175a50); }
+  /* Teclas encendidas: gema del color de la tecla (--k) */
+  .ficha-frag :where(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) { --k: #9ae66e; }
+  .ficha-frag .propinas .sel { --k: #7cf29a; } .ficha-frag .plano .ocupada, .ficha-frag .d-cobrar { --k: #5ee1ff; } .ficha-frag .plano .pide { --k: #ffb35c; }
+  .ficha-frag .movil-btn { --k: #f1f3f8; } .ficha-frag .d-nueva button { --k: var(--c); }
+  .ficha-frag :is(.interruptores .on, .propinas .sel, .plano .ocupada, .plano .pide, .movil-btn, .d-cobrar, .d-nueva button) {
+    background: var(--faceta), linear-gradient(180deg, color-mix(in srgb, var(--k) 55%, #fff), var(--k) 46%, color-mix(in srgb, var(--k) 70%, #000));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85), inset 0 -2px 3px rgba(0, 0, 0, .25), 0 3px 0 color-mix(in srgb, var(--k) 42%, #000), 0 8px 14px rgba(0, 0, 0, .4), 0 0 20px color-mix(in srgb, var(--k) 42%, transparent); }
+  .ficha-frag .demo button:not(:disabled):active { transform: translateY(2px); filter: brightness(.94); }
+  .ficha-frag :is(.ui-ia, .d-ticket) { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 0 rgba(255, 255, 255, .07); }
+  .ficha-frag .carga { box-shadow: inset 0 1px 3px rgba(0, 0, 0, .6); }
+  .ficha-frag .carga::after { background: linear-gradient(180deg, #fbe59a, var(--oro) 55%, #9c7412); border-radius: 4px; }
 </style>
 </head>
 <body>
@@ -1093,6 +1162,7 @@
 </div>
 
 <script src="comun.js"></script>
+<script src="demos.js"></script>
 <script src="historia-cine.js"></script>
 <script src="intro-sonido.js"></script>
 <script>
@@ -1251,6 +1321,7 @@ function pintarFicha(p) {
   if (p.equipo) return pintarMiembro(p);
   fichaCerrar.setAttribute('aria-label', 'Cerrar el proyecto y volver al panal');
   const asunto = enlaceCorreo(`Quiero algo como ${p.nombre} (${p.tipo}).`, p.caps);
+  const conDemo = typeof hayDemo === 'function' && hayDemo(p.id);
   fichaCuerpo.innerHTML = `
     <div class="ficha-cab">
       <p class="ficha-estado" style="--o:0"><i aria-hidden="true"></i>${p.estado}</p>
@@ -1258,7 +1329,7 @@ function pintarFicha(p) {
       <p class="ficha-tipo" style="--o:2">${p.tipo}</p>
       <p class="ficha-frase" style="--o:3">${p.frase}</p>
     </div>
-    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div><div class="ficha-frag" role="img" aria-label="Vista de la interfaz de ${p.nombre}">${fragmento(p.id)}</div></div>
+    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div>${conDemo ? `<div class="ficha-frag con-demo" role="group" aria-label="Demo interactiva de ${p.nombre}, con datos ficticios"></div>` : `<div class="ficha-frag" role="img" aria-label="Vista de la interfaz de ${p.nombre}">${fragmento(p.id)}</div>`}</div>
     <div class="ficha-resto">
       <ul class="ficha-puntos" style="--o:4">${p.puntos.map(x => `<li>${x}</li>`).join('')}</ul>
       <p class="ficha-piezas" style="--o:5">Piezas que usa: <b>${p.caps.map(c => CAPACIDADES[c].nombre).join(' · ')}</b></p>
@@ -1269,6 +1340,7 @@ function pintarFicha(p) {
     fichaOrigen = celdas.find(c => c.p === sig).el;
     pintarFicha(sig); ficha.scrollTop = 0; $('#fichaSig').focus();
   };
+  if (conDemo) montarDemo(p.id, fichaCuerpo.querySelector('.ficha-frag'));
   dosLineas($('#fichaNombre'));
 }
 function rectDe(el) {
