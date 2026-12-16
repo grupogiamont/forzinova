@@ -162,9 +162,12 @@
     },
   };
 
+  /* Proyectos que enseñan su web real, en directo, en lugar de una demo con datos ficticios */
+  const WEBS = { shercoit: { url: 'https://shercoit.com/inicio/', dominio: 'shercoit.com/inicio/' } };
+
   /* La demo se abre superpuesta a la ficha, en su propia capa, desde el botón «Ver app». */
   let capa = null, origenCapa = null, apagados = [], turno = 0;
-  window.hayDemo = (id) => Object.prototype.hasOwnProperty.call(DEMOS, id);
+  window.hayDemo = (id) => Object.prototype.hasOwnProperty.call(DEMOS, id) || Object.prototype.hasOwnProperty.call(WEBS, id);
   window.cerrarDemo = function (sinFoco) {
     if (!capa) return;
     turno++; capa.remove(); capa = null;
@@ -173,21 +176,29 @@
     origenCapa = null;
   };
   window.abrirDemo = function (p, origen) {
-    const d = DEMOS[p.id], ficha = document.getElementById('ficha'); if (!d || !ficha) return;
+    const d = DEMOS[p.id], web = WEBS[p.id], ficha = document.getElementById('ficha'); if ((!d && !web) || !ficha) return;
     window.cerrarDemo(true);
     origenCapa = origen || null;
     const cta = ficha.querySelector('.ficha-acciones a.btn');
     capa = document.createElement('div'); capa.className = 'demo-capa';
-    capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true'); capa.setAttribute('aria-label', `Demo de ${p.nombre}, con datos ficticios`);
-    capa.innerHTML = `<div class="demo-velo" data-cierra></div><div class="demo-marco"><div class="demo">
+    capa.setAttribute('role', 'dialog'); capa.setAttribute('aria-modal', 'true'); capa.setAttribute('aria-label', web ? `Web de ${p.nombre}, en directo` : `Demo de ${p.nombre}, con datos ficticios`);
+    if (web) capa.innerHTML = `<div class="demo-velo" data-cierra></div><div class="demo-marco ancho"><div class="demo">
+      <div class="demo-cab"><span class="demo-tag"><i aria-hidden="true"></i>Web real · en directo</span><span class="demo-botones"><a class="demo-reiniciar" href="${web.url}" target="_blank" rel="noopener">Abrir en pestaña nueva</a><button type="button" class="demo-reiniciar" data-cierra>Cerrar</button></span></div>
+      <div class="ui demo-web"><div class="demo-nav"><i></i><i></i><i></i><span>${web.dominio}</span></div>
+        <div class="demo-marco-web"><p class="demo-cargando">Cargando ${web.dominio}…</p><iframe src="${web.url}" title="Web de ${p.nombre}" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe></div></div>
+      <p class="demo-pista">Es la web de ${p.nombre} tal como la ven sus usuarios. Puedes navegar por ella.</p>
+      <a class="btn demo-cta">Quiero algo así</a></div></div>`;
+    else capa.innerHTML = `<div class="demo-velo" data-cierra></div><div class="demo-marco"><div class="demo">
       <div class="demo-cab"><span class="demo-tag"><i aria-hidden="true"></i>Demo · datos ficticios</span><span class="demo-botones"><button type="button" class="demo-reiniciar" data-reinicia>Reiniciar</button><button type="button" class="demo-reiniciar" data-cierra>Cerrar</button></span></div>
       <div class="demo-cuerpo"></div><p class="demo-pista" aria-live="polite"></p>
       <a class="btn demo-cta" hidden>Quiero algo así</a></div></div>`;
     const enlace = capa.querySelector('.demo-cta'); if (cta) enlace.href = cta.href;
     apagados = [...ficha.children].filter(e => !e.inert); apagados.forEach(e => { e.inert = true; });
     ficha.appendChild(capa);
+    if (web) { const m = capa.querySelector('iframe'); m.addEventListener('load', () => { capa.querySelector('.demo-cargando').hidden = true; m.classList.add('lista'); }); if (!cta) enlace.hidden = true; }
     const cuerpo = capa.querySelector('.demo-cuerpo'), pista = capa.querySelector('.demo-pista');
     function arrancar() {
+      if (web) return;
       const mio = ++turno;
       enlace.hidden = true; pista.textContent = d.pista;
       d.pintar(cuerpo, {
@@ -203,7 +214,7 @@
     capa.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab') return;
       e.stopPropagation();
-      const f = [...capa.querySelectorAll('a[href], button, input')].filter(x => !x.disabled && x.offsetParent !== null);
+      const f = [...capa.querySelectorAll('a[href], button, input, iframe')].filter(x => !x.disabled && x.offsetParent !== null);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
