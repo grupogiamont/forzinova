@@ -375,40 +375,49 @@
 
     /* ---------- easylink: emitir un token y verlo entrar en un bloque nuevo ---------- */
     easylink: {
-      pista: 'Emite tokens o haz una transferencia.',
+      pista: 'Envía, recibe, emite o cambia: cada operación se sella en un bloque nuevo.',
       pintar(c, x) {
-        let altura = 18204, saldo = 1250, ocupado = false;
-        const hex = () => '0x' + Array.from({ length: 6 }, () => Math.floor(Math.random() * 16).toString(16)).join('') + '…';
-        c.innerHTML = `<div class="ui ui-nodos"><div class="ui-barra"><b>easylink</b><span>Cadena · bloque <span class="d-alt">18.204</span></span></div>
-          <div class="bloques"></div>
-          <div class="ui-fila"><span>Saldo</span><b class="d-saldo">1.250 EZL</b><span>KYC</span><b>verificado</b></div>
-          <div class="d-ops"><button type="button" class="d-accion" data-a="emitir">Emitir 100 EZL</button><button type="button" class="d-op" data-a="enviar">Enviar 25 a Ana</button></div>
-          <p class="ui-ia" aria-live="polite">Cartera de prueba · red ficticia</p>
-          <div class="ez-movs"><b>Movimientos</b><ul></ul></div></div>`;
-        const bloques = c.querySelector('.bloques'), ia = c.querySelector('.ui-ia'), movs = c.querySelector('.ez-movs ul');
-        const historia = [['Recibido de Carlos', '+300', 18203], ['Pago en Café Luna', '−4,50', 18201], ['Emisión inicial', '+1.000', 18190]];
-        const pintaMovs = (nuevo) => { movs.innerHTML = historia.slice(0, 3).map(([t, v, blq], i) => `<li${nuevo && !i ? ' class="nuevo"' : ''}><i class="${v[0] === '+' ? 'mas' : 'menos'}">${v[0] === '+' ? '↓' : '↑'}</i><span>${t}<small>bloque #${blq}</small></span><b>${v} EZL</b></li>`).join(''); };
-        pintaMovs(false);
-        const lista = [[18201, '3 tx'], [18202, '5 tx'], [18203, '2 tx'], [18204, '4 tx']];
-        const pinta = (nuevo) => { bloques.innerHTML = lista.map(([n, t], i) => `<span${nuevo && i === lista.length - 1 ? ' class="nuevo"' : ''}>#${n}<em>${t}</em></span>`).join(''); };
-        c.querySelector('.d-ops').addEventListener('click', async (e) => {
-          const b = e.target.closest('button'); if (!b || ocupado) return;
-          const emitir = b.dataset.a === 'emitir';
-          if (!emitir && saldo < 25) { ia.textContent = 'Saldo insuficiente.'; return; }
-          ocupado = true;
-          const tx = hex();
-          ia.textContent = `Transacción ${tx} en espera de bloque…`;
-          await espera(1000); if (!x.vivo()) return;
-          altura++; lista.push([altura, '1 tx']); lista.shift(); pinta(true);
-          saldo += emitir ? 100 : -25;
-          historia.unshift(emitir ? ['Emisión de tokens', '+100', altura] : ['Enviado a Ana', '−25', altura]); pintaMovs(true);
+        let altura = 18204, saldo = 1250;
+        const hex = () => '0x' + Array.from({ length: 4 }, () => Math.floor(Math.random() * 16).toString(16)).join('') + '…' + Array.from({ length: 3 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
+        const euros = (v) => (v * 0.25).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        const OPS = { enviar: ['Enviado a Ana', -25], recibir: ['Recibido de Carlos', 40], emitir: ['Emisión de tokens', 100], cambiar: ['Cambio a euros', -50] };
+        const ICO = { enviar: 'M12 19V5M6 11l6-6 6 6', recibir: 'M12 5v14M6 13l6 6 6-6', emitir: 'M12 5v14M5 12h14', cambiar: 'M7 7h11l-3-3M17 17H6l3 3' };
+        const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+        const movs = [{ t: 'Recibido de Carlos', v: 300, b: 18203 }, { t: 'Pago en Café Luna', v: -4.5, b: 18201 }, { t: 'Emisión inicial', v: 1000, b: 18190 }];
+        const bloques = [[18201, 3], [18202, 5], [18203, 2], [18204, 4]];
+        let pendientes = 0;
+        c.innerHTML = `<div class="ui ez">
+          <div class="ui-barra"><b>Cartera</b><span>easylink · red de pruebas</span></div>
+          <div class="ez-tarjeta"><div class="ez-arriba"><small>Saldo disponible</small><span class="ez-kyc">✓ KYC</span></div>
+            <b class="ez-saldo"><span class="d-saldo">1.250</span> <em>EZL</em></b><span class="ez-eur">≈ <span class="d-eur">312,50</span> €</span>
+            <svg class="ez-linea" viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 L12 22 L24 25 L36 18 L48 19 L60 13 L72 15 L84 9 L96 11 L108 5 L120 6" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+            <div class="ez-pie"><span>0x7a3f…c91e</span><span>Red de pruebas</span></div></div>
+          <div class="ez-acciones" role="group" aria-label="Operaciones">${Object.keys(OPS).map(k => `<button type="button" data-a="${k}"><i>${svg(ICO[k])}</i>${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div>
+          <div class="ez-cadena"><header><b>Cadena</b><span>bloque <span class="d-alt">18.204</span></span></header><div class="ez-bloques"></div></div>
+          <div class="ez-movs"><b>Movimientos</b><ul aria-live="polite"></ul></div></div>`;
+        const ul = c.querySelector('.ez-movs ul'), cad = c.querySelector('.ez-bloques');
+        const fmt = (v) => (v > 0 ? '+' : '−') + miles(Math.abs(v)).replace('.5', ',50');
+        function pintaMovs() {
+          ul.innerHTML = movs.slice(0, 3).map(m => `<li class="${m.pend ? 'pend' : ''}${m.nuevo ? ' nuevo' : ''}"><i class="${m.v > 0 ? 'mas' : 'menos'}">${svg(ICO[m.v > 0 ? 'recibir' : 'enviar'])}</i><span>${m.t}<small>${m.pend ? `pendiente · ${m.tx}` : `bloque #${m.b}`}</small></span><b>${fmt(m.v)} EZL</b></li>`).join('');
+          movs.forEach(m => { m.nuevo = false; });
+        }
+        function pintaCadena(nuevo) {
+          cad.innerHTML = bloques.map(([n, t], k) => `<span class="${nuevo && k === bloques.length - 1 ? 'nuevo' : ''}"><b>#${n}</b><em>${t} tx</em></span>`).join('') + `<span class="ez-pool${pendientes ? ' con' : ''}"><b>${pendientes || '·'}</b><em>${pendientes ? 'en cola' : 'libre'}</em></span>`;
+        }
+        c.querySelector('.ez-acciones').addEventListener('click', async (e) => {
+          const b = e.target.closest('button'); if (!b) return;
+          const [t, v] = OPS[b.dataset.a];
+          if (saldo + v < 0) { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 400); return; }
+          saldo += v;
+          c.querySelector('.d-saldo').textContent = miles(saldo); c.querySelector('.d-eur').textContent = euros(saldo);
+          const m = { t, v, pend: true, nuevo: true, tx: hex() }; movs.unshift(m); pendientes++; pintaMovs(); pintaCadena(false);
+          await espera(1100); if (!x.vivo()) return;
+          altura++; bloques.push([altura, 1]); bloques.shift(); pendientes--;
+          m.pend = false; m.b = altura; pintaMovs(); pintaCadena(true);
           c.querySelector('.d-alt').textContent = miles(altura);
-          c.querySelector('.d-saldo').textContent = miles(saldo) + ' EZL';
-          ia.textContent = emitir ? `Emitidos 100 EZL · ${tx} confirmada en el bloque #${altura}` : `25 EZL enviados a Ana · ${tx} confirmada en el bloque #${altura}`;
-          ocupado = false;
-          x.pista('Cada operación queda sellada en un bloque nuevo e inalterable.'); x.hecho();
+          x.pista(`Operación ${m.tx} sellada en el bloque #${altura}: ya no se puede alterar.`); x.hecho();
         });
-        pinta(false);
+        pintaMovs(); pintaCadena(false);
       },
     },
 
@@ -507,40 +516,57 @@
 
     /* ---------- El Archivo de Ozain: narración con voz sintética ---------- */
     archivo: {
-      pista: 'Elige una voz y pulsa reproducir.',
+      pista: 'Elige una voz y pulsa reproducir. Toca la onda para saltar.',
       pintar(c, x) {
         const TXT = 'Aquella casa tenía un pasillo que nadie medía igual dos veces. Por la mañana eran doce pasos; por la noche, a veces, trece. Mi abuela decía que la casa respiraba, y que solo había que aprender a esperar.';
-        const pal = TXT.split(' ');
-        let voz = 'Lucía', sonando = false, i = 0;
-        c.innerHTML = `<div class="ui ui-audio d-audio"><div class="ui-barra"><b>Autocast</b><span class="d-est">Relato 07 · en pausa</span></div>
-          <div class="d-ops" role="group" aria-label="Voz"><button type="button" class="d-op sel" aria-pressed="true">Lucía</button><button type="button" class="d-op" aria-pressed="false">Mateo</button></div>
-          <div class="onda">${Array.from({ length: 48 }, (_, k) => `<i style="--h:${(Math.sin(k * 0.7) * 0.5 + 0.5) * 80 + 12}%"></i>`).join('')}</div>
-          <p class="d-texto" aria-live="off"></p>
-          <div class="d-progreso"><span class="carga" style="--c:0%"></span><em>0:00</em></div>
-          <button type="button" class="d-accion d-play">Reproducir</button>
-          <div class="lista-mini"><b>A continuación</b><ul><li><i>08</i><span>El faro de los martes<small>Mateo · 6 min</small></span></li><li><i>09</i><span>Cartas que nadie envió<small>Lucía · 9 min</small></span></li></ul></div></div>`;
-        const texto = c.querySelector('.d-texto'), play = c.querySelector('.d-play'), est = c.querySelector('.d-est'), aud = c.querySelector('.d-audio');
-        const pinta = () => {
-          texto.innerHTML = pal.map((p, k) => `<span class="${k < i ? 'leida' : ''}">${p}</span>`).join(' ');
-          c.querySelector('.d-progreso .carga').style.setProperty('--c', Math.round(i / pal.length * 100) + '%');
-          const s = Math.round(i * 0.42); c.querySelector('.d-progreso em').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-        };
-        c.querySelector('.d-ops').addEventListener('click', (e) => {
-          const b = e.target.closest('.d-op'); if (!b) return; voz = b.textContent;
-          c.querySelectorAll('.d-ops .d-op').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
-          aud.classList.toggle('grave', voz === 'Mateo'); if (sonando) est.textContent = `Relato 07 · narrando con ${voz}`;
+        const LINEAS = TXT.split(/(?<=[.;])\s+/).map(l => l.split(' '));
+        const N = LINEAS.flat().length, SEG = 0.42, BARRAS = 52;
+        let voz = 'Lucía', sonando = false, i = 0, turno = 0;
+        const alturas = (v) => Array.from({ length: BARRAS }, (_, k) => Math.round((Math.abs(Math.sin(k * (v === 'Mateo' ? 0.53 : 0.71)) * 0.6 + Math.abs(Math.sin(k * 1.9)) * 0.4)) * 78 + 18));
+        const reloj = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+        const ICO = { play: '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>', pausa: '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>' };
+        let k = 0;
+        c.innerHTML = `<div class="ui ac d-audio">
+          <div class="ac-cab"><div class="ac-portada" aria-hidden="true"><small>Relato</small><b>07</b></div>
+            <div class="ac-info"><b>La casa que respiraba</b><small class="d-est">Autocast · en pausa</small>
+              <div class="ac-voces" role="group" aria-label="Voz"><button type="button" class="sel" aria-pressed="true" data-v="Lucía"><i>L</i>Lucía</button><button type="button" aria-pressed="false" data-v="Mateo"><i>M</i>Mateo</button></div></div></div>
+          <div class="ac-letra" aria-live="off"><div class="ac-rollo">${LINEAS.map(l => `<p>${l.map(p => `<span data-k="${k++}">${p}</span>`).join(' ')}</p>`).join('')}</div></div>
+          <div class="ac-onda" role="slider" tabindex="0" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+          <div class="ac-tiempos"><em class="ac-t">0:00</em><em class="ac-r">−${reloj(N * SEG)}</em></div>
+          <div class="ac-mandos"><button type="button" class="ac-salto" data-s="-1" aria-label="Retroceder 15 segundos">15</button><button type="button" class="ac-play" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true">${ICO.play}</svg></button><button type="button" class="ac-salto" data-s="1" aria-label="Avanzar 30 segundos">30</button></div>
+          <div class="lista-mini ac-siguen"><b>A continuación</b><ul><li><i>08</i><span>El faro de los martes<small>Mateo · 6 min</small></span></li><li><i>09</i><span>Cartas que nadie envió<small>Lucía · 9 min</small></span></li></ul></div></div>`;
+        const onda = c.querySelector('.ac-onda'), rollo = c.querySelector('.ac-rollo'), est = c.querySelector('.d-est'), play = c.querySelector('.ac-play');
+        const palabras = [...rollo.querySelectorAll('span')], parrafos = [...rollo.querySelectorAll('p')];
+        const pintaOnda = () => { onda.innerHTML = alturas(voz).map(h => `<i style="--h:${h}%"></i>`).join(''); };
+        function pinta() {
+          palabras.forEach((w, n) => w.classList.toggle('leida', n < i));
+          let acum = 0, actual = 0;
+          LINEAS.forEach((l, n) => { if (i > acum) actual = n; acum += l.length; });
+          parrafos.forEach((p, n) => { p.classList.toggle('actual', n === actual); p.classList.toggle('pasada', n < actual); });
+          rollo.style.transform = `translateY(${-parrafos[actual].offsetTop}px)`;
+          const f = i / N, ya = Math.round(f * BARRAS);
+          [...onda.children].forEach((b, n) => b.classList.toggle('ya', n < ya));
+          onda.setAttribute('aria-valuenow', String(Math.round(f * 100)));
+          c.querySelector('.ac-t').textContent = reloj(i * SEG); c.querySelector('.ac-r').textContent = '−' + reloj((N - i) * SEG);
+        }
+        const estado = () => { est.textContent = sonando ? `Autocast · narra ${voz}` : (i >= N ? 'Autocast · terminado' : 'Autocast · en pausa'); c.querySelector('.ac').classList.toggle('sonando', sonando); play.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${sonando ? ICO.pausa : ICO.play}</svg>`; play.setAttribute('aria-label', sonando ? 'Pausa' : 'Reproducir'); };
+        async function reproducir() {
+          const mio = ++turno;
+          if (i >= N) i = 0;
+          while (sonando && mio === turno && i < N) { i++; pinta(); await espera(voz === 'Mateo' ? 260 : 210); if (!x.vivo()) return; }
+          if (mio === turno && i >= N) { sonando = false; estado(); x.pista('Texto, voz y montaje generados por IA y revisados a mano.'); x.hecho(); }
+        }
+        play.addEventListener('click', () => { sonando = !sonando; estado(); if (sonando) reproducir(); });
+        c.querySelector('.ac-voces').addEventListener('click', (e) => {
+          const b = e.target.closest('button'); if (!b) return; voz = b.dataset.v;
+          c.querySelectorAll('.ac-voces button').forEach(o => { o.classList.toggle('sel', o === b); o.setAttribute('aria-pressed', String(o === b)); });
+          c.querySelector('.ac').classList.toggle('grave', voz === 'Mateo'); pintaOnda(); pinta(); estado();
         });
-        play.addEventListener('click', async () => {
-          sonando = !sonando; aud.classList.toggle('sonando', sonando);
-          play.textContent = sonando ? 'Pausa' : 'Reproducir';
-          est.textContent = sonando ? `Relato 07 · narrando con ${voz}` : 'Relato 07 · en pausa';
-          while (sonando && i < pal.length) { i++; pinta(); await espera(voz === 'Mateo' ? 260 : 210); if (!x.vivo()) return; }
-          if (i >= pal.length) {
-            sonando = false; aud.classList.remove('sonando'); i = 0; play.textContent = 'Volver a escuchar'; est.textContent = 'Relato 07 · terminado';
-            x.pista('Texto, voz y montaje generados por IA y revisados a mano.'); x.hecho();
-          }
-        });
-        pinta();
+        const salta = (n) => { i = Math.max(0, Math.min(N, n)); pinta(); if (i >= N && sonando) { sonando = false; estado(); x.hecho(); } };
+        onda.addEventListener('pointerdown', (e) => { const r = onda.getBoundingClientRect(); salta(Math.round((e.clientX - r.left) / r.width * N)); });
+        onda.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') salta(i + 3); else if (e.key === 'ArrowLeft') salta(i - 3); });
+        c.querySelectorAll('.ac-salto').forEach(b => b.addEventListener('click', () => salta(i + (b.dataset.s === '1' ? 30 : -15) / SEG / 3)));
+        pintaOnda(); pinta();
       },
     },
 
