@@ -35,6 +35,10 @@
         const feed = [['01:22', 'Mesa 4 cobrada · 24 €'], ['01:23', 'Entra grupo de 6 · VIP 1']];
         const NOMBRE = { libre: 'libre', ocupada: 'ocupada', pide: 'pidiendo' };
         const R = 15.9, CIRC = 2 * Math.PI * R;
+        const svgI = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        const ICO = { copa: svgI('M5 4h14l-7 8zM12 12v7M8 20h8'), botella: svgI('M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z M8 13h8'), cana: svgI('M6 5h10v15a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM16 9h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 9h10'), plato: svgI('M3 13h18M5 13a7 7 0 0 1 14 0M12 6V4'), vaso: svgI('M6 4h12l-1.5 16h-9zM6.5 9h11') };
+        const tipoDe = (n) => /Mojito|Margarita|Gin/.test(n) ? 'copa' : /Botella|Cava/.test(n) ? 'botella' : /Cerveza/.test(n) ? 'cana' : /Nachos/.test(n) ? 'plato' : 'vaso';
+        const PULSERA = svgI('M7 7a7 7 0 0 1 10 0M4.5 4.5a10.5 10.5 0 0 1 15 0M8 12h8v8H8zM10 16h4');
         c.innerHTML = `<div class="ui gb">
           <div class="ui-barra"><b>Sala principal</b><span><i class="gb-vivo"></i>GM Bar · sábado <span class="gb-hora">${hora()}</span></span></div>
           <div class="gb-kpis">
@@ -43,9 +47,10 @@
             <div><small>Cashless</small><b class="d-cash">71 %</b><i class="gb-barra"><i></i></i></div>
           </div>
           <div class="gb-plano" role="group" aria-label="Plano de la sala">
-            <span class="gb-dj">DJ</span><span class="gb-pista" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="gb-barra-sala">Barra</span>
-            ${mesas.map(m => `<button type="button" class="gb-mesa ${m.tipo}" data-n="${m.n}" style="left:${m.l}%;top:${m.t}%">${m.n}</button>`).join('')}
+            <span class="gb-haces" aria-hidden="true"><i></i><i></i><i></i></span><span class="gb-dj"><i></i>DJ<i></i></span><span class="gb-pista" aria-hidden="true">${'<i></i>'.repeat(12)}</span><span class="gb-barra-sala"><em>Barra</em></span>
+            ${mesas.map(m => `<button type="button" class="gb-mesa ${m.tipo}" data-n="${m.n}" style="left:${m.l}%;top:${m.t}%"><span>${m.n}</span></button>`).join('')}
           </div>
+          <div class="gb-leyenda" aria-hidden="true"><span class="l-libre">Libre</span><span class="l-ocupada">Ocupada</span><span class="l-pide">Pidiendo</span><b class="gb-ocup"></b></div>
           <div class="gb-hoja" aria-live="polite"></div>
           <ul class="gb-feed"></ul>
           <nav class="gb-tabs" aria-hidden="true"><span class="on"><i></i>Sala</span><span><i></i>Pedidos</span><span><i></i>Caja</span><span><i></i>Equipo</span></nav>
@@ -58,13 +63,14 @@
           c.querySelector('.d-cash').textContent = cashless + ' %';
           c.querySelector('.gb-barra i').style.width = cashless + '%';
           c.querySelector('.gb-hora').textContent = hora();
+          c.querySelector('.gb-ocup').textContent = `${mesas.filter(m => m.e !== 'libre').length}/${mesas.length} mesas`;
           c.querySelector('.gb-feed').innerHTML = feed.slice(-2).reverse().map(([h, t], i) => `<li${i ? '' : ' class="nuevo"'}><time>${h}</time>${t}</li>`).join('');
         }
         function pintaHoja() {
           if (sel && sel.e === 'pide') {
-            hoja.innerHTML = `<header><b>Mesa ${sel.n}</b><span>${sel.tipo === 'vip' ? 'Reservado VIP' : 'Mesa redonda'}</span><em>Pidiendo · ${sel.min} min</em></header>
-              <ul>${sel.ped.map(([que, q, pr]) => `<li><span>${q}×</span>${que}<b>${pr ? q * pr + ' €' : 'incl.'}</b></li>`).join('')}</ul>
-              <button type="button" class="d-cobrar gb-cobrar"><span>Cobrar ${total(sel.ped)} € con pulsera</span></button>`;
+            hoja.innerHTML = `<header><b>Mesa ${sel.n}</b><span>${sel.tipo === 'vip' ? 'VIP · 6 pers.' : 'Redonda · 4 pers.'}</span><em>Pidiendo · ${sel.min} min</em></header>
+              <ul>${sel.ped.map(([que, q, pr]) => `<li><i class="gb-ico i-${tipoDe(que)}">${ICO[tipoDe(que)]}</i><span>${q}×</span>${que}<b>${pr ? q * pr + ' €' : 'incl.'}</b></li>`).join('')}</ul>
+              <button type="button" class="d-cobrar gb-cobrar">${PULSERA}<span>Cobrar ${total(sel.ped)} € con pulsera</span></button>`;
           } else hoja.innerHTML = '<p class="gb-vacia">Sin pedidos pendientes. Toca una mesa azul para que pida o una libre para sentar a un grupo.</p>';
         }
         c.querySelector('.gb-plano').addEventListener('click', (e) => {

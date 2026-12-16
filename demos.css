@@ -1195,3 +1195,50 @@
 .demo-marco .ios .ios-app .t-astro .t-consulta .d-consulta:disabled { background: #34c759; color: #fff !important; }
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .t-astro :is(.t-halo, .t-fecha button.calcula, .t-fecha input.vacia) { animation: none !important; } }
 @media (prefers-reduced-transparency: reduce) { .demo-marco .ios .t-astro :is(.t-hoy, .t-tres button) { backdrop-filter: none; background: #241a4a; } }
+
+/* ---------- GM Bar v2: sala con haces de luz, mesas con sillas, sofás VIP y barra con taburetes ---------- */
+.demo-marco .ios .gb .gb-plano { height: 172px; overflow: hidden; isolation: isolate; background: radial-gradient(60% 70% at 50% 45%, rgba(191, 90, 242, .16), transparent 70%), radial-gradient(40% 30% at 50% 100%, rgba(255, 179, 64, .12), transparent 80%), #0e0b16; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), inset 0 0 30px rgba(0, 0, 0, .6); }
+.demo-marco .ios .gb .gb-haces { position: absolute; left: 50%; top: 12%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+.demo-marco .ios .gb .gb-haces i { position: absolute; left: -120px; top: -2px; width: 240px; height: 190px; transform-origin: 50% 0; background: conic-gradient(from 168deg at 50% 0, transparent 0, rgba(191, 90, 242, .32) 6deg, rgba(191, 90, 242, .32) 18deg, transparent 24deg); mix-blend-mode: screen; filter: blur(2px); animation: gbBarre 5s ease-in-out infinite alternate; }
+.demo-marco .ios .gb .gb-haces i:nth-child(2) { background: conic-gradient(from 168deg at 50% 0, transparent 0, rgba(100, 210, 255, .28) 6deg, rgba(100, 210, 255, .28) 16deg, transparent 22deg); animation-duration: 6.5s; animation-delay: -2s; }
+.demo-marco .ios .gb .gb-haces i:nth-child(3) { background: conic-gradient(from 170deg at 50% 0, transparent 0, rgba(255, 55, 95, .24) 5deg, rgba(255, 55, 95, .24) 14deg, transparent 19deg); animation-duration: 4.2s; animation-delay: -1s; }
+@keyframes gbBarre { from { rotate: -38deg; } to { rotate: 38deg; } }
+.demo-marco .ios .gb .gb-dj { z-index: 1; display: flex; align-items: center; justify-content: center; gap: 5px; }
+.demo-marco .ios .gb .gb-dj i { width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle, #d8a6ff 0 20%, #2b1f3d 22% 60%, #d8a6ff 62% 70%, #2b1f3d 72%); animation: agGira 1.6s linear infinite; }
+.demo-marco .ios .gb .gb-pista { z-index: 1; box-shadow: 0 0 18px rgba(191, 90, 242, .35); }
+.demo-marco .ios .gb .gb-barra-sala { z-index: 1; overflow: visible; }
+.demo-marco .ios .gb .gb-barra-sala em { font-style: normal; }
+.demo-marco .ios .gb .gb-barra-sala::before { content: ''; position: absolute; left: 50%; top: -7px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #5a4630; box-shadow: -30px 2px 0 #5a4630, -15px 0 0 #5a4630, 15px 0 0 #5a4630, 30px 2px 0 #5a4630; }
+.demo-marco .ios .ios-app .gb .gb-mesa { --silla: rgba(255, 255, 255, .16); z-index: 2; width: 24px; height: 24px; margin: -12px 0 0 -12px; background: #1d1729; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .22), 0 3px 8px rgba(0, 0, 0, .5); overflow: visible; transition: background .3s, box-shadow .3s, transform .12s ease; }
+.demo-marco .ios .ios-app .gb .gb-mesa span { position: relative; z-index: 1; }
+.demo-marco .ios .ios-app .gb .gb-mesa::before { content: ''; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: transparent; box-shadow: 0 -17px 0 var(--silla), 0 17px 0 var(--silla), -17px 0 0 var(--silla), 17px 0 0 var(--silla); transition: box-shadow .3s; }
+.demo-marco .ios .ios-app .gb .gb-mesa.vip { width: 20px; height: 34px; margin: -17px 0 0 -10px; border-radius: 7px; }
+.demo-marco .ios .ios-app .gb .gb-mesa.vip::before { left: -7px; top: -6px; right: 4px; bottom: -6px; width: auto; height: auto; margin: 0; border: 3.5px solid var(--silla); border-right: 0; border-radius: 12px 3px 3px 12px; box-shadow: none; transition: border-color .3s; }
+.demo-marco .ios .ios-app .gb .gb-mesa.ocupada { --silla: rgba(10, 132, 255, .9); background: #0a84ff; box-shadow: 0 0 14px rgba(10, 132, 255, .6); }
+.demo-marco .ios .ios-app .gb .gb-mesa.pide { --silla: rgba(255, 159, 10, .95); background: #ff9f0a; }
+.demo-marco .ios .ios-app .gb .gb-mesa.sel { outline: 2px solid #fff; outline-offset: 3px; }
+.demo-marco .ios .gb .gb-leyenda { display: flex; align-items: center; gap: 10px; margin: -2px 2px 0; font-size: 10.5px; color: #8e8399; }
+.demo-marco .ios .gb .gb-leyenda span { display: inline-flex; align-items: center; gap: 4px; }
+.demo-marco .ios .gb .gb-leyenda span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .3); }
+.demo-marco .ios .gb .gb-leyenda .l-ocupada::before { background: #0a84ff; box-shadow: 0 0 6px #0a84ff; }
+.demo-marco .ios .gb .gb-leyenda .l-pide::before { background: #ff9f0a; box-shadow: 0 0 6px #ff9f0a; }
+.demo-marco .ios .gb .gb-leyenda b { margin-left: auto; color: #e6e0ee; font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo-marco .ios .gb .gb-hoja li { align-items: center; }
+.demo-marco .ios .gb .gb-hoja li .gb-ico { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: rgba(191, 90, 242, .18); color: #d8a6ff; }
+.demo-marco .ios .gb .gb-hoja li .gb-ico svg { width: 14px; height: 14px; }
+.demo-marco .ios .gb .gb-hoja li .i-botella { background: rgba(255, 196, 77, .16); color: #ffc44d; }
+.demo-marco .ios .gb .gb-hoja li .i-cana { background: rgba(255, 159, 10, .16); color: #ffb340; }
+.demo-marco .ios .gb .gb-hoja li .i-plato { background: rgba(48, 209, 88, .15); color: #4ade80; }
+.demo-marco .ios .gb .gb-hoja li .i-vaso { background: rgba(100, 210, 255, .15); color: #64d2ff; }
+.demo-marco .ios .ios-app .gb .gb-cobrar { display: flex; align-items: center; justify-content: center; gap: 7px; transition: transform .12s ease; }
+.demo-marco .ios .ios-app .gb .gb-cobrar:active { transform: scale(.97); }
+.demo-marco .ios .ios-app .gb .gb-cobrar svg { position: relative; width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .gb :is(.gb-haces i, .gb-dj i) { animation: none !important; } }
+.demo-marco .ios .gb .gb-plano { height: 152px; }
+.demo-marco .ios .gb .gb-hoja { min-height: 0; }
+.demo-marco .ios .gb .gb-hoja header span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.demo-marco .ios .gb .gb-hoja li { padding: 2px 0; }
+.demo-marco .ios .gb .gb-hoja ul { margin: 5px 0 7px; }
+.demo-marco .ios .gb .gb-hoja { min-height: 155px; display: flex; flex-direction: column; box-sizing: border-box; }
+.demo-marco .ios .ios-app .gb .gb-hoja .gb-cobrar { margin-top: auto; }
+.demo-marco .ios .gb .gb-hoja .gb-vacia { margin: auto 0; }
