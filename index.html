@@ -1547,7 +1547,7 @@ function pintarMiembro(m) {
       <p class="ficha-tipo" style="--o:2">${m.tipo}</p>
       <p class="ficha-frase" style="--o:3">${m.frase}</p>
     </div>
-    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div><div class="ficha-retrato">${HABLA[m.id] ? retratoHabla(m) : `${retrato(m)}<p>${m.ia ? 'Agente de IA de Forzinova' : 'Forzinova · Madrid'}</p>`}</div></div>
+    <div class="ficha-ui" style="--o:3"><div class="ficha-hex" aria-hidden="true"></div><div class="ficha-retrato">${HABLA[m.id] ? retratoHabla(m) : `${retrato(m)}<p>${m.ia ? 'Agente de IA de Forzinova' : 'Forzinova · San Antonio de los Altos, Venezuela'}</p>`}</div></div>
     <div class="ficha-resto">
       <ul class="ficha-puntos" style="--o:4">${m.puntos.map(x => `<li>${x}</li>`).join('')}</ul>
       ${m.piezas ? `<p class="ficha-piezas" style="--o:5">${m.piezas}</p>` : `<p class="ficha-piezas" style="--o:5">Vivirá en: <b>el homelab de Forzinova</b>, nuestra propia infraestructura.</p>`}
