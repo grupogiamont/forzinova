@@ -59,7 +59,7 @@ function trazar() {
     p3d.style.left = cx.toFixed(0) + 'px';
     panal.style.perspectiveOrigin = `${cx.toFixed(0)}px 44%`;
     /* y en alto: se proyecta el panal (rotateZ −7°, rotateX 33°, perspectiva 1300 px) y se ajustan tamaño y ancla
-       hasta que las 15 celdas quedan centradas entre la cabecera y la barra de piezas */
+       hasta que las 17 celdas (16 proyectos y «Tu proyecto») quedan centradas entre la cabecera y la barra de piezas */
     const rc = colmena.getBoundingClientRect(), rm = document.querySelector('.muelle').getBoundingClientRect();
     const arriba = document.getElementById('cab').offsetHeight + 8, abajo = rm.top - rc.top - 16, oy = panal.offsetHeight * .44;
     const sa = Math.sin(-7 * Math.PI / 180), ca = Math.cos(-7 * Math.PI / 180), sb = Math.sin(33 * Math.PI / 180), cb = Math.cos(33 * Math.PI / 180);

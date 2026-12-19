@@ -31,12 +31,12 @@
   const ORIGEN = lista('or', ['2011', 'OSGE Computer', 'el proyecto del que nace todo', '2011', 'OSGE Computer', 'idea', 'prototipo', 'servidor', 'red', 'código']);
   const CODIGO = lista('co', ['idea()', '{ código }', 'agente.run()', 'despliegue()', '=> prototipo', 'dato[ ]', 'red.on()', 'servidor', 'celda++', 'panal.map()', 'diseño', 'if (idea)', 'return código', '// 2011', 'const idea', '</>', 'async agente', 'new Celda()', 'nube.propia', '0x2017']);
   const NACE = lista('na', ['2017', 'Forzinova', 'nace Forzinova', 'panal', 'celda', 'colmena', 'hexágono', 'construir', '2017', 'Forzinova']);
-  const COLMENA = lista('cm', ['2026', 'la colmena completa', 'catorce proyectos', 'una colmena', '2026', 'colmena', 'panal', 'Forzinova', '2026', 'todas las celdas']);
+  const COLMENA = lista('cm', ['2026', 'la colmena completa', 'dieciséis proyectos', 'una colmena', '2026', 'colmena', 'panal', 'Forzinova', '2026', 'todas las celdas']);
   const CAPS = lista('ca', ['inteligencia artificial', 'agentes', 'automatización', 'pagos', 'móvil', 'impresión 3D', 'infraestructura propia', 'ciberseguridad']);
-  const PROY = lista('pr', ['GM IT', 'ShercoIT', 'GM Bar', 'Forzinova Automation', 'Scan2Tips', 'Trismosim', 'NovaLearn', 'Sell2Auto', 'easylink', 'Print3D', 'El Archivo de Ozain', 'MT5 Signal Bridge', 'Hogar', 'Nube propia']);
+  const PROY = lista('pr', ['GM IT', 'ShercoIT', 'GM Bar', 'Forzinova Automation', 'Scan2Tips', 'Trismosim', 'NovaLearn', 'Sell2Auto', 'easylink', 'Print3D', 'El Archivo de Ozain', 'MT5 Signal Bridge', 'Hogar', 'Nube propia', 'App Factory', 'Astra Studio']);
   const TIPOS = lista('ti', ['Gestión IT', 'ecosistema IT', 'hostelería', 'fábrica de agentes', 'pagos B2B', 'propinas por QR', 'astrología y coaching holístico', 'formación', 'automatización de ventas', 'blockchain y tokenización', 'marketplace de impresión 3D', 'domótica', 'nube propia']);
   const TU = lista('tu', ['EL CÓDIGO', 'ERES TÚ', 'FORZINOVA', 'DESPIERTA', 'IDEA', 'CÓDIGO', 'COLMENA', 'CONSTRUYE']);
-  const TU2 = lista('t2', ['el código eres tú', 'cada idea se vuelve código', 'sin miedo a construir', 'una colmena', 'catorce proyectos', 'despierta', 'todo empieza con una idea']);
+  const TU2 = lista('t2', ['el código eres tú', 'cada idea se vuelve código', 'sin miedo a construir', 'una colmena', 'dieciséis proyectos', 'despierta', 'todo empieza con una idea']);
 
   const COL = { oro: [201, 162, 39], claro: [232, 196, 74], palido: [246, 227, 161], blanco: [255, 244, 220], ambar: [226, 144, 42], brasa: [176, 92, 24], bronce: [128, 100, 38], noche: [44, 80, 146], azul: [104, 144, 210], cian: [111, 214, 232], tinta: [8, 14, 28] };
   const rgba = (k, al) => 'rgba(' + COL[k][0] + ',' + COL[k][1] + ',' + COL[k][2] + ',' + al + ')';
@@ -595,7 +595,7 @@
   }
 
   /* =====================================================================
-     7 · EL MANDALA — estallido de luz; 2026, la colmena completa: catorce proyectos
+     7 · EL MANDALA — estallido de luz; 2026, la colmena completa: dieciséis proyectos
      ===================================================================== */
   function mandala(lt, a, Z, M) {
     const rot = (M - 48) * 0.03, n = PROY.length, ap = sm(lt / 2.4);
@@ -621,7 +621,7 @@
     base(); ctx.globalAlpha = a * 0.8; ctx.strokeStyle = rgba('palido', 1); ctx.lineWidth = Math.max(1.5, Z * 0.008);
     ctx.beginPath(); ctx.arc(0, 0, Z * 0.26, 0, TAU); ctx.stroke();
     ctx.globalAlpha = a * 0.4; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(0, 0, Z * 1.02, 0, TAU); ctx.stroke(); hexPath(Z * 1.02, rot - PI / 2); ctx.stroke(); hexPath(Z * 1.02, rot); ctx.stroke();
-    // catorce medallones hexagonales y sus nombres
+    // dieciséis medallones hexagonales (uno por proyecto de PROY) y sus nombres
     ctx.globalCompositeOperation = 'source-over';
     const nom = SL(PROY, 'palido', 's'), nomB = SL(PROY, 'blanco', 's'), sz = Z * 0.058 * (mob ? 1.08 : 1), k = sz / BASE;
     for (let j = 0; j < n; j++) {
