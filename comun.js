@@ -69,6 +69,14 @@ const PROYECTOS = [
     frase: 'Clúster de tres servidores, copias verificadas, Git y despliegue continuo. Todo nuestro.',
     puntos: ['Clúster Proxmox de tres nodos', 'Copias diarias con Proxmox Backup Server', 'Git y CI propios', 'PostgreSQL y monitorización'],
     caps: ['nube'], color: '#c9a227' },
+  { id: 'appfactory', nombre: 'App Factory', tipo: 'Tu idea de app, de la conversación al presupuesto', estado: 'Próximamente',
+    frase: 'Cuéntanos tu idea por texto o por audio. Una persona la revisa, te citamos a una reunión y te enviamos una propuesta con presupuesto.',
+    puntos: ['Formulario público para describir la idea escribiendo o grabando audio', 'Seguimiento por un enlace privado, sin crear cuenta', 'Revisión por una persona antes de que la IA prepare el resumen', 'Reunión de 30 a 60 minutos y propuesta con precio'],
+    caps: ['ia', 'auto'], color: '#ffc857' },
+  { id: 'astra', nombre: 'Astra Studio', tipo: 'Plataforma para estudios de animación y producción audiovisual', estado: 'En desarrollo',
+    frase: 'Un solo lugar para llevar un estudio de animación: proyectos, biblioteca, entregas y renderizado.',
+    puntos: ['Proyectos, biblioteca y entregables de cada producción en un solo sitio', 'Trabajo de renderizado repartido entre equipos propios', 'Acceso protegido, solo para el equipo del estudio', 'Desarrollada y alojada en infraestructura propia'],
+    caps: ['cont', 'nube'], color: '#4de0cf' },
 ];
 
 const APPS_SHERCO = ['Tickets','Inventario','Personal','Guardias','Clientes','Hoteles','Agenda','Tareas','Compras','Agente IA','Remoto','Despliegue','Sentinel','Monitor','Dash','Brain','ID','Nube','Cibersec','Intranet','Auth'];
@@ -128,6 +136,14 @@ function fragmento(id) {
     nube: `<div class="ui ui-nodos" data-ui><div class="ui-barra"><b>Clúster</b><span>3 nodos · en línea</span></div>
       ${['nodo-a', 'nodo-b', 'nodo-c'].map((n, i) => `<div class="nodo"><b>${n}</b><span class="carga" style="--c:${[38, 61, 24][i]}%"></span><em>${[38, 61, 24][i]} %</em></div>`).join('')}
       <p class="ui-ia">Copia de las 03:00 verificada · último despliegue hace 12 min</p></div>`,
+    appfactory: `<div class="ui ui-af" data-ui><div class="ui-barra"><b>App Factory</b><span>Nueva idea · borrador</span></div>
+      <div class="af-tarjeta"><p class="af-t">Cuéntanos tu idea</p>
+        <p class="af-texto">Una app para que los socios de mi gimnasio reserven clases y reciban avisos…</p>
+        <div class="af-voz"><span class="af-mic"><i></i></span><span class="af-onda">${[5, 9, 14, 8, 12, 17, 10, 6, 13, 9, 15, 7, 11, 5].map(h => `<i style="--h:${h}px"></i>`).join('')}</span><em>0:42</em></div></div>
+      <ol class="af-pasos"><li class="hecho">Idea</li><li class="actual">Reunión</li><li>Propuesta</li></ol></div>`,
+    astra: `<div class="ui ui-astra" data-ui><div class="ui-barra"><b>Astra Studio</b><span>Corto «Faro» · secuencia 03</span></div>
+      <div class="as-tira">${['3A', '3B', '3C', '3D', '3E', '3F'].map((n, i) => `<span class="as-f${i === 2 ? ' sel' : ''}" style="--i:${i}"><i></i><em>${n}</em></span>`).join('')}</div>
+      <div class="as-render"><span>Render · plano 3C</span><span class="as-barra" style="--c:64%"></span><em>64 %</em></div></div>`,
   };
   return f[id] || '';
 }
