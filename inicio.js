@@ -499,4 +499,12 @@ function videoPortada() {
 }
 const opcionesIntro = { clave: 'fz-c', onEscena: (id) => { introPanal.escena(id); window.introSonido && introSonido.escena(id); }, onFin: () => { introPanal.parar(); window.introSonido && introSonido.parar(); videoPortada(); } };
 introSiToca(opcionesIntro);
-$('#verIntro').onclick = (e) => { e.preventDefault(); sessionStorage.removeItem('fz-c'); montarIntro(opcionesIntro); };
+/* «Ver intro» (cabecera) y «Ver la intro otra vez» (pie) comparten esta función; si la intro ya se muestra, no hace nada */
+function repetirIntro(e) {
+  e.preventDefault();
+  const intro = document.getElementById('intro');
+  if (!intro || !intro.hidden) return;
+  sessionStorage.removeItem('fz-c'); montarIntro(opcionesIntro);
+}
+$('#verIntro').onclick = repetirIntro;
+$('#verIntroCab').onclick = repetirIntro;

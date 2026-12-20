@@ -1,0 +1,40 @@
+  /* ============ Cabecera · botón «Ver intro» junto al logo: píldora de cristal con canto dorado y relieve ============ */
+  .ver-intro { --g: 3px; --canto: #6b5010; --canto2: #241a03; --luz: rgba(255, 255, 255, .24); --hondo: rgba(0, 0, 0, .42); --caida: rgba(0, 0, 0, .45); --halo: rgba(232, 196, 74, 0);
+    position: relative; display: inline-flex; align-items: center; gap: 7px; margin: 0 auto 0 14px; padding: 8px 15px 8px 12px; border: 1.5px solid transparent; border-radius: 999px; cursor: pointer;
+    font: 700 13px/1 var(--display, system-ui, sans-serif); letter-spacing: .02em; color: #f1d77a; white-space: nowrap; flex: none;
+    background: var(--faceta-oscura) padding-box, linear-gradient(170deg, rgba(46, 55, 80, .9), rgba(11, 15, 27, .94)) padding-box, var(--metal) border-box;
+    -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque);
+    box-shadow: inset 0 1.5px 0 var(--luz), inset 0 -2px 4px var(--hondo), 0 var(--g) 0 var(--canto), 0 calc(var(--g) + 1px) 0 var(--canto2), 0 calc(var(--g) * 3) calc(var(--g) * 4) var(--caida), 0 0 24px var(--halo);
+    transition: transform .22s var(--suave), box-shadow .22s var(--suave), color .25s, background .25s; }
+  .ver-intro svg { width: 11px; height: 11px; flex: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .5)); }
+  .ver-intro:hover { --g: 5px; --halo: rgba(232, 196, 74, .3); transform: translateY(-1px); color: #fbe9a8; }
+  .ver-intro:active { --g: 1px; transform: translateY(2px); transition-duration: .07s; }
+  .ver-intro:focus-visible { outline: 2px solid var(--oro-claro, #f3d36b); outline-offset: 3px; }
+  html[data-tema="claro"] .ver-intro { color: #2a2005; --canto: #a37b16; --canto2: #5a4208; --luz: #fff; --hondo: rgba(120, 90, 20, .2); --caida: rgba(90, 65, 10, .3);
+    background: linear-gradient(112deg, rgba(255, 255, 255, .5) 0 34%, rgba(255, 255, 255, 0) 34.4% 66%, rgba(120, 90, 20, .1) 66.4%) padding-box, linear-gradient(180deg, #fffaf0, #efe6d2) padding-box, var(--metal) border-box; }
+  html[data-tema="claro"] .ver-intro:hover { color: #7a5a0c; }
+  .ver-intro::after { content: ''; position: absolute; inset: -6px -2px; }
+  @media (max-width: 1000px) {
+    .ver-intro { margin-left: 10px; padding: 0; width: 34px; height: 34px; justify-content: center; }
+    .ver-intro span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .ver-intro svg { width: 13px; height: 13px; }
+  }
+  @media (max-width: 430px) {
+    .ver-intro { margin-left: 6px; width: 30px; height: 30px; }
+    .cab nav .tema-btn { margin: 0; width: 52px; }
+    .cab nav .tema-btn::before { width: 24px; height: 24px; }
+    html[data-tema="claro"] .cab nav .tema-btn::before { transform: translateX(22px); }
+    .cab .btn { padding: 10px 11px; }
+    .marca span:last-child { font-size: 14px; }
+    .marca { gap: 5px; }
+  }
+  @media (max-width: 380px) {
+    .cab { padding-left: 12px; padding-right: 12px; gap: 4px; }
+    .cab nav { padding: 3px; gap: 0; }
+    .cab .btn { padding: 10px 9px; font-size: 13px; }
+    .cab nav .tema-btn { width: 48px; }
+    .marca span:last-child { font-size: 13px; letter-spacing: .02em; }
+    .marca .logo-oro { width: 30px; }
+    .ver-intro { margin-left: 4px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ver-intro { transition: none; } .ver-intro:hover, .ver-intro:active { transform: none; } }
