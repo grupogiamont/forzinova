@@ -1,0 +1,142 @@
+{
+ "fz_portada_sub": {
+  "grupo": "Portada",
+  "etiqueta": "Subtítulo de la portada"
+ },
+ "fz_portada_boton": {
+  "grupo": "Portada",
+  "etiqueta": "Botón de la portada"
+ },
+ "fz_muelle_enviar": {
+  "grupo": "Portada",
+  "etiqueta": "Botón para enviar la colmena"
+ },
+ "fz_porque_intro": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Texto de introducción"
+ },
+ "fz_porque_1_titulo": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 1: título"
+ },
+ "fz_porque_1_texto": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 1: texto"
+ },
+ "fz_porque_2_titulo": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 2: título"
+ },
+ "fz_porque_2_texto": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 2: texto"
+ },
+ "fz_porque_3_titulo": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 3: título"
+ },
+ "fz_porque_3_texto": {
+  "grupo": "¿Por qué hexágonos?",
+  "etiqueta": "Razón 3: texto"
+ },
+ "fz_capacidades_intro": {
+  "grupo": "Capacidades",
+  "etiqueta": "Texto de introducción"
+ },
+ "fz_metodo_1_titulo": {
+  "grupo": "Método",
+  "etiqueta": "Paso 1: título"
+ },
+ "fz_metodo_1_texto": {
+  "grupo": "Método",
+  "etiqueta": "Paso 1: texto"
+ },
+ "fz_metodo_2_titulo": {
+  "grupo": "Método",
+  "etiqueta": "Paso 2: título"
+ },
+ "fz_metodo_2_texto": {
+  "grupo": "Método",
+  "etiqueta": "Paso 2: texto"
+ },
+ "fz_metodo_3_titulo": {
+  "grupo": "Método",
+  "etiqueta": "Paso 3: título"
+ },
+ "fz_metodo_3_texto": {
+  "grupo": "Método",
+  "etiqueta": "Paso 3: texto"
+ },
+ "fz_nosotros_lema": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "Lema bajo el titular"
+ },
+ "fz_estudio_titulo": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El estudio: título"
+ },
+ "fz_estudio_origen": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El estudio: de dónde venimos"
+ },
+ "fz_estudio_pequeno": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El estudio: estudio pequeño"
+ },
+ "fz_equipo_titulo": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El equipo: título"
+ },
+ "fz_equipo_intro": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El equipo: texto"
+ },
+ "fz_equipo_nota": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "El equipo: nota sobre los agentes"
+ },
+ "fz_mueve_titulo": {
+  "grupo": "Quiénes somos",
+  "etiqueta": "Lo que nos mueve: título"
+ },
+ "fz_valor_1_titulo": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 1: título"
+ },
+ "fz_valor_1_texto": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 1: texto"
+ },
+ "fz_valor_2_titulo": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 2: título"
+ },
+ "fz_valor_2_texto": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 2: texto"
+ },
+ "fz_valor_3_titulo": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 3: título"
+ },
+ "fz_valor_3_texto": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 3: texto"
+ },
+ "fz_valor_4_titulo": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 4: título"
+ },
+ "fz_valor_4_texto": {
+  "grupo": "Valores",
+  "etiqueta": "Valor 4: texto"
+ },
+ "fz_pie_boton": {
+  "grupo": "Pie",
+  "etiqueta": "Botón de la llamada final"
+ },
+ "fz_pie_ver_intro": {
+  "grupo": "Pie",
+  "etiqueta": "Enlace para repetir la intro"
+ }
+}

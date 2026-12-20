@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "idioma": "es",
+ "textos": [
+  {
+   "clave": "fz_portada_sub",
+   "grupo": "Portada",
+   "etiqueta": "Subtítulo de la portada",
+   "texto": "Forzinova es un estudio de software e inteligencia artificial. Cada celda de este panal es un proyecto nuestro: tócala y se abre."
+  },
+  {
+   "clave": "fz_portada_boton",
+   "grupo": "Portada",
+   "etiqueta": "Botón de la portada",
+   "texto": "Arma tu colmena"
+  },
+  {
+   "clave": "fz_muelle_enviar",
+   "grupo": "Portada",
+   "etiqueta": "Botón para enviar la colmena",
+   "texto": "Enviar mi colmena"
+  },
+  {
+   "clave": "fz_porque_intro",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Texto de introducción",
+   "texto": "Por las abejas: ninguna construye sola. Cada una aporta su celda y la colmena es de todas. Así trabajamos, contigo y con tu equipo."
+  },
+  {
+   "clave": "fz_porque_1_titulo",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 1: título",
+   "texto": "Nadie construye solo"
+  },
+  {
+   "clave": "fz_porque_1_texto",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 1: texto",
+   "texto": "Tu equipo y el nuestro levantan la misma obra, a la vista y desde el primer día. Las decisiones se toman juntos."
+  },
+  {
+   "clave": "fz_porque_2_titulo",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 2: título",
+   "texto": "Cada uno en lo suyo"
+  },
+  {
+   "clave": "fz_porque_2_texto",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 2: texto",
+   "texto": "En la colmena cada abeja tiene su oficio. En tu proyecto también: diseño, IA, pagos y nube, cada pieza en manos de quien mejor la domina."
+  },
+  {
+   "clave": "fz_porque_3_titulo",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 3: título",
+   "texto": "Crece celda a celda"
+  },
+  {
+   "clave": "fz_porque_3_texto",
+   "grupo": "¿Por qué hexágonos?",
+   "etiqueta": "Razón 3: texto",
+   "texto": "Una colmena se amplía sin derribar lo que ya funciona. Tu proyecto empieza pequeño y suma piezas cuando las necesita."
+  },
+  {
+   "clave": "fz_capacidades_intro",
+   "grupo": "Capacidades",
+   "etiqueta": "Texto de introducción",
+   "texto": "Cada franja es algo que ya hemos construido y puesto a funcionar. Al lado, los proyectos donde se puede ver."
+  },
+  {
+   "clave": "fz_metodo_1_titulo",
+   "grupo": "Método",
+   "etiqueta": "Paso 1: título",
+   "texto": "Taller de una hora"
+  },
+  {
+   "clave": "fz_metodo_1_texto",
+   "grupo": "Método",
+   "etiqueta": "Paso 1: texto",
+   "texto": "Nos cuentas la idea y la desmontamos en piezas: qué hace falta, qué sobra y por dónde se empieza."
+  },
+  {
+   "clave": "fz_metodo_2_titulo",
+   "grupo": "Método",
+   "etiqueta": "Paso 2: título",
+   "texto": "Prototipo navegable"
+  },
+  {
+   "clave": "fz_metodo_2_texto",
+   "grupo": "Método",
+   "etiqueta": "Paso 2: texto",
+   "texto": "Antes de construirlo entero te damos algo que se puede tocar, en el móvil y en el ordenador, para decidir sobre lo que se ve."
+  },
+  {
+   "clave": "fz_metodo_3_titulo",
+   "grupo": "Método",
+   "etiqueta": "Paso 3: título",
+   "texto": "Producto en nuestra nube"
+  },
+  {
+   "clave": "fz_metodo_3_texto",
+   "grupo": "Método",
+   "etiqueta": "Paso 3: texto",
+   "texto": "Lo desplegamos en infraestructura propia, con copias verificadas y despliegue continuo, y lo seguimos cuidando."
+  },
+  {
+   "clave": "fz_nosotros_lema",
+   "grupo": "Quiénes somos",
+   "etiqueta": "Lema bajo el titular",
+   "texto": "Un estudio pequeño, con quince años de oficio y una infraestructura propia."
+  },
+  {
+   "clave": "fz_estudio_titulo",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El estudio: título",
+   "texto": "El estudio"
+  },
+  {
+   "clave": "fz_estudio_origen",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El estudio: de dónde venimos",
+   "texto": "Venimos de la infraestructura. Empezamos en 2011 instalando redes, servidores y sistemas de seguridad, y desde entonces hemos trabajado para 67 clientes: empresas, administraciones públicas, centros educativos y de salud. Por eso, cuando el software está terminado, lo desplegamos en servidores que administramos nosotros y lo seguimos cuidando."
+  },
+  {
+   "clave": "fz_estudio_pequeno",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El estudio: estudio pequeño",
+   "texto": "Somos un estudio pequeño a propósito. Hablas con quien diseña y construye tu proyecto, ves un prototipo antes de decidir y cada pieza que ya hemos hecho se puede reutilizar en la tuya."
+  },
+  {
+   "clave": "fz_equipo_titulo",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El equipo: título",
+   "texto": "El equipo"
+  },
+  {
+   "clave": "fz_equipo_intro",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El equipo: texto",
+   "texto": "Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura."
+  },
+  {
+   "clave": "fz_equipo_nota",
+   "grupo": "Quiénes somos",
+   "etiqueta": "El equipo: nota sobre los agentes",
+   "texto": "Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA."
+  },
+  {
+   "clave": "fz_mueve_titulo",
+   "grupo": "Quiénes somos",
+   "etiqueta": "Lo que nos mueve: título",
+   "texto": "Lo que nos mueve"
+  },
+  {
+   "clave": "fz_valor_1_titulo",
+   "grupo": "Valores",
+   "etiqueta": "Valor 1: título",
+   "texto": "Lo tuyo, en casa"
+  },
+  {
+   "clave": "fz_valor_1_texto",
+   "grupo": "Valores",
+   "etiqueta": "Valor 1: texto",
+   "texto": "Desplegamos en servidores que administramos nosotros. Sabemos dónde están tus datos y quién puede tocarlos."
+  },
+  {
+   "clave": "fz_valor_2_titulo",
+   "grupo": "Valores",
+   "etiqueta": "Valor 2: título",
+   "texto": "Seguridad desde el primer día"
+  },
+  {
+   "clave": "fz_valor_2_texto",
+   "grupo": "Valores",
+   "etiqueta": "Valor 2: texto",
+   "texto": "No se añade al final: accesos mínimos, copias verificadas y actualizaciones desde el primer despliegue."
+  },
+  {
+   "clave": "fz_valor_3_titulo",
+   "grupo": "Valores",
+   "etiqueta": "Valor 3: título",
+   "texto": "IA que da la cara"
+  },
+  {
+   "clave": "fz_valor_3_texto",
+   "grupo": "Valores",
+   "etiqueta": "Valor 3: texto",
+   "texto": "Usamos inteligencia artificial donde ayuda y siempre lo decimos. Nuestros agentes se presentan como lo que son."
+  },
+  {
+   "clave": "fz_valor_4_titulo",
+   "grupo": "Valores",
+   "etiqueta": "Valor 4: título",
+   "texto": "Ver antes de decidir"
+  },
+  {
+   "clave": "fz_valor_4_texto",
+   "grupo": "Valores",
+   "etiqueta": "Valor 4: texto",
+   "texto": "Un prototipo que se puede tocar antes de construirlo entero. Decides sobre lo que ves, no sobre una promesa."
+  },
+  {
+   "clave": "fz_pie_boton",
+   "grupo": "Pie",
+   "etiqueta": "Botón de la llamada final",
+   "texto": "Cuéntanos tu idea"
+  },
+  {
+   "clave": "fz_pie_ver_intro",
+   "grupo": "Pie",
+   "etiqueta": "Enlace para repetir la intro",
+   "texto": "Ver la intro otra vez"
+  }
+ ]
+}

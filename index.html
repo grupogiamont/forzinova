@@ -52,8 +52,8 @@
 </video>
     <div class="portada">
       <h1>Construimos<br>en <em>hexágonos</em>.</h1>
-      <p class="sub">Forzinova es un estudio de software e inteligencia artificial. Cada celda de este panal es un proyecto nuestro: tócala y se abre.</p>
-      <a class="btn" href="#muelle" id="armar">Arma tu colmena</a>
+      <p data-texto="fz_portada_sub" class="sub">Forzinova es un estudio de software e inteligencia artificial. Cada celda de este panal es un proyecto nuestro: tócala y se abre.</p>
+      <a data-texto="fz_portada_boton" class="btn" href="#muelle" id="armar">Arma tu colmena</a>
     </div>
     <div class="panal" id="panal">
       <div class="panal3d" id="panal3d"><div class="deco" id="deco" aria-hidden="true"></div></div>
@@ -62,19 +62,19 @@
     <div class="muelle" id="muelle" role="group" aria-label="Arma tu colmena: elige las capacidades de tu proyecto">
       <p class="muelle-estado" id="estado" aria-live="polite"></p>
       <div class="piezas" id="piezas"></div>
-      <a class="btn" id="enviar" href="mailto:contacto@forzinova.com">Enviar mi colmena</a>
+      <a data-texto="fz_muelle_enviar" class="btn" id="enviar" href="mailto:contacto@forzinova.com">Enviar mi colmena</a>
     </div>
   </section>
 
   <section class="porque" id="porque" aria-labelledby="tPorque">
     <div class="cap-cab" data-entra>
       <h2 id="tPorque" data-dos>¿Por qué<br><em>hexágonos</em>?</h2>
-      <p>Por las abejas: ninguna construye sola. Cada una aporta su celda y la colmena es de todas. Así trabajamos, contigo y con tu equipo.</p>
+      <p data-texto="fz_porque_intro">Por las abejas: ninguna construye sola. Cada una aporta su celda y la colmena es de todas. Así trabajamos, contigo y con tu equipo.</p>
     </div>
     <ul class="razones" data-entra>
-      <li><span class="razon-hex" aria-hidden="true">1</span><h3>Nadie construye solo</h3><p>Tu equipo y el nuestro levantan la misma obra, a la vista y desde el primer día. Las decisiones se toman juntos.</p></li>
-      <li><span class="razon-hex" aria-hidden="true">2</span><h3>Cada uno en lo suyo</h3><p>En la colmena cada abeja tiene su oficio. En tu proyecto también: diseño, IA, pagos y nube, cada pieza en manos de quien mejor la domina.</p></li>
-      <li><span class="razon-hex" aria-hidden="true">3</span><h3>Crece celda a celda</h3><p>Una colmena se amplía sin derribar lo que ya funciona. Tu proyecto empieza pequeño y suma piezas cuando las necesita.</p></li>
+      <li><span class="razon-hex" aria-hidden="true">1</span><h3 data-texto="fz_porque_1_titulo">Nadie construye solo</h3><p data-texto="fz_porque_1_texto">Tu equipo y el nuestro levantan la misma obra, a la vista y desde el primer día. Las decisiones se toman juntos.</p></li>
+      <li><span class="razon-hex" aria-hidden="true">2</span><h3 data-texto="fz_porque_2_titulo">Cada uno en lo suyo</h3><p data-texto="fz_porque_2_texto">En la colmena cada abeja tiene su oficio. En tu proyecto también: diseño, IA, pagos y nube, cada pieza en manos de quien mejor la domina.</p></li>
+      <li><span class="razon-hex" aria-hidden="true">3</span><h3 data-texto="fz_porque_3_titulo">Crece celda a celda</h3><p data-texto="fz_porque_3_texto">Una colmena se amplía sin derribar lo que ya funciona. Tu proyecto empieza pequeño y suma piezas cuando las necesita.</p></li>
     </ul>
   </section>
 
@@ -82,7 +82,7 @@
     <div class="orbes" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
     <div class="cap-cab" data-entra>
       <h2 data-dos>Siete piezas.<br>Encajan todas.</h2>
-      <p>Cada franja es algo que ya hemos construido y puesto a funcionar. Al lado, los proyectos donde se puede ver.</p>
+      <p data-texto="fz_capacidades_intro">Cada franja es algo que ya hemos construido y puesto a funcionar. Al lado, los proyectos donde se puede ver.</p>
     </div>
     <ul class="franjas" id="franjas"></ul>
   </section>
@@ -98,8 +98,8 @@
 <linearGradient id="vid1" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
 <linearGradient id="refl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid1)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl1)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="4" transform="translate(0 1.4)" stroke-dasharray="6 6" stroke-linecap="round"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro1)" stroke-width="4" stroke-linejoin="round" stroke-dasharray="6 6" stroke-linecap="round"/><polygon points="50.00,7.28 87.00,28.64 87.00,71.36 50.00,92.72 13.00,71.36 13.00,28.64" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="6 6" stroke-linecap="round"/></svg><span class="brillo"></span></div>
-        <h3>Taller de una hora</h3>
-        <p>Nos cuentas la idea y la desmontamos en piezas: qué hace falta, qué sobra y por dónde se empieza.</p>
+        <h3 data-texto="fz_metodo_1_titulo">Taller de una hora</h3>
+        <p data-texto="fz_metodo_1_texto">Nos cuentas la idea y la desmontamos en piezas: qué hace falta, qué sobra y por dónde se empieza.</p>
       </li>
       <li class="salto">
         <span class="paso" aria-hidden="true">02</span>
@@ -108,8 +108,8 @@
 <linearGradient id="vid2" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
 <linearGradient id="refl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid2)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl2)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="5.5" transform="translate(0 1.4)"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro2)" stroke-width="5.5" stroke-linejoin="round"/><polygon points="50.00,7.76 86.58,28.88 86.58,71.12 50.00,92.24 13.42,71.12 13.42,28.88" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7"/><g class="gira"><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="3" transform="translate(0 1.4)" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="url(#oro2)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="5 4" stroke-linecap="round"/><polygon points="50.00,25.96 70.82,37.98 70.82,62.02 50.00,74.04 29.18,62.02 29.18,37.98" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7" stroke-dasharray="5 4" stroke-linecap="round"/></g></svg><span class="brillo"></span></div>
-        <h3>Prototipo navegable</h3>
-        <p>Antes de construirlo entero te damos algo que se puede tocar, en el móvil y en el ordenador, para decidir sobre lo que se ve.</p>
+        <h3 data-texto="fz_metodo_2_titulo">Prototipo navegable</h3>
+        <p data-texto="fz_metodo_2_texto">Antes de construirlo entero te damos algo que se puede tocar, en el móvil y en el ordenador, para decidir sobre lo que se ve.</p>
       </li>
       <li class="salto">
         <span class="paso" aria-hidden="true">03</span>
@@ -118,37 +118,37 @@
 <linearGradient id="vid3" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#e8c44a" stop-opacity=".18"/></linearGradient>
 <linearGradient id="refl3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 </defs><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="url(#vid3)"/><polygon points="50.00,6.00 11.89,28.00 11.89,72.00 25.80,52.20 50,34.60" fill="url(#refl3)" opacity=".55"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="7" transform="translate(0 1.4)"/><polygon points="50.00,6.00 88.11,28.00 88.11,72.00 50.00,94.00 11.89,72.00 11.89,28.00" fill="none" stroke="url(#oro3)" stroke-width="7" stroke-linejoin="round"/><polygon points="50.00,8.24 86.17,29.12 86.17,70.88 50.00,91.76 13.83,70.88 13.83,29.12" fill="none" stroke="#fff8dc" stroke-opacity=".55" stroke-width=".7"/><g class="gema"><polygon points="50,50 50.00,25.00 71.65,37.50" fill="#fff1b8"/><polygon points="50,50 71.65,37.50 71.65,62.50" fill="#f6d86e"/><polygon points="50,50 71.65,62.50 50.00,75.00" fill="#c99a22"/><polygon points="50,50 50.00,75.00 28.35,62.50" fill="#8f6a10"/><polygon points="50,50 28.35,62.50 28.35,37.50" fill="#b8891c"/><polygon points="50,50 28.35,37.50 50.00,25.00" fill="#f0cf5c"/><polygon points="50.00,39.50 59.09,44.75 59.09,55.25 50.00,60.50 40.91,55.25 40.91,44.75" fill="#f7dc7c" stroke="#fff6cf" stroke-opacity=".7" stroke-width=".6"/><polygon points="50.00,25.00 71.65,37.50 71.65,62.50 50.00,75.00 28.35,62.50 28.35,37.50" fill="none" stroke="#fff6cf" stroke-opacity=".6" stroke-width=".6"/></g></svg><span class="brillo"></span></div>
-        <h3>Producto en nuestra nube</h3>
-        <p>Lo desplegamos en infraestructura propia, con copias verificadas y despliegue continuo, y lo seguimos cuidando.</p>
+        <h3 data-texto="fz_metodo_3_titulo">Producto en nuestra nube</h3>
+        <p data-texto="fz_metodo_3_texto">Lo desplegamos en infraestructura propia, con copias verificadas y despliegue continuo, y lo seguimos cuidando.</p>
       </li>
     </ol>
   </section>
 
   <section class="nosotros" id="nosotros" aria-labelledby="tNosotros">
     <div class="orbes" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div>
-    <div class="nos-cab" data-entra><h2 id="tNosotros" data-dos>Quiénes <em>somos</em>.</h2><p class="nos-lema">Un estudio pequeño, con quince años de oficio y una infraestructura propia.</p></div>
+    <div class="nos-cab" data-entra><h2 id="tNosotros" data-dos>Quiénes <em>somos</em>.</h2><p data-texto="fz_nosotros_lema" class="nos-lema">Un estudio pequeño, con quince años de oficio y una infraestructura propia.</p></div>
     <div class="nos-grid" data-entra>
-      <article class="hueco-cristal ancho estudio" aria-labelledby="tEstudio"><h3 id="tEstudio">El estudio</h3>
+      <article class="hueco-cristal ancho estudio" aria-labelledby="tEstudio"><h3 data-texto="fz_estudio_titulo" id="tEstudio">El estudio</h3>
         <p class="estudio-intro"><strong>Forzinova es un estudio de software e inteligencia artificial con sede en San Antonio de los Altos, Venezuela.</strong> Diseñamos, construimos y mantenemos aplicaciones, automatizaciones y agentes de IA para negocios que necesitan algo hecho a su medida.</p>
         <div class="estudio-cols">
-          <p>Venimos de la infraestructura. Empezamos en 2011 instalando redes, servidores y sistemas de seguridad, y desde entonces hemos trabajado para 67 clientes: empresas, administraciones públicas, centros educativos y de salud. Por eso, cuando el software está terminado, lo desplegamos en servidores que administramos nosotros y lo seguimos cuidando.</p>
-          <p>Somos un estudio pequeño a propósito. Hablas con quien diseña y construye tu proyecto, ves un prototipo antes de decidir y cada pieza que ya hemos hecho se puede reutilizar en la tuya.</p>
+          <p data-texto="fz_estudio_origen">Venimos de la infraestructura. Empezamos en 2011 instalando redes, servidores y sistemas de seguridad, y desde entonces hemos trabajado para 67 clientes: empresas, administraciones públicas, centros educativos y de salud. Por eso, cuando el software está terminado, lo desplegamos en servidores que administramos nosotros y lo seguimos cuidando.</p>
+          <p data-texto="fz_estudio_pequeno">Somos un estudio pequeño a propósito. Hablas con quien diseña y construye tu proyecto, ves un prototipo antes de decidir y cada pieza que ya hemos hecho se puede reutilizar en la tuya.</p>
         </div>
         <ul class="cifras">
           <li><b>15</b><span>años de oficio</span></li>
           <li><b>67</b><span>clientes atendidos</span></li>
           <li><b>16</b><span>proyectos en el panal</span></li>
         </ul></article>
-      <article class="hueco-cristal ancho equipo" aria-labelledby="tEquipo"><h3 id="tEquipo">El equipo</h3><p>Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura.</p>
+      <article class="hueco-cristal ancho equipo" aria-labelledby="tEquipo"><h3 data-texto="fz_equipo_titulo" id="tEquipo">El equipo</h3><p data-texto="fz_equipo_intro">Una persona al frente y seis agentes de IA que trabajarán con ella desde nuestra propia infraestructura.</p>
         <ul class="equipo-lista" id="equipoLista"></ul>
-        <p class="eq-nota">Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA.</p></article>
-      <article class="hueco-cristal ancho mueve" aria-labelledby="tMueve"><h3 id="tMueve">Lo que nos mueve</h3>
+        <p data-texto="fz_equipo_nota" class="eq-nota">Los agentes están en preparación en el homelab de Forzinova. Cuando hables con uno, siempre sabrás que es una IA.</p></article>
+      <article class="hueco-cristal ancho mueve" aria-labelledby="tMueve"><h3 data-texto="fz_mueve_titulo" id="tMueve">Lo que nos mueve</h3>
         <p class="mueve-mision">Hacer el software y las automatizaciones que tu negocio necesita, y <em>mantenerlos en marcha</em> en una infraestructura que conocemos pieza a pieza.</p>
         <ul class="valores">
-          <li class="valor"><span class="valor-hex" aria-hidden="true">1</span><h4>Lo tuyo, en casa</h4><p>Desplegamos en servidores que administramos nosotros. Sabemos dónde están tus datos y quién puede tocarlos.</p></li>
-          <li class="valor"><span class="valor-hex" aria-hidden="true">2</span><h4>Seguridad desde el primer día</h4><p>No se añade al final: accesos mínimos, copias verificadas y actualizaciones desde el primer despliegue.</p></li>
-          <li class="valor"><span class="valor-hex" aria-hidden="true">3</span><h4>IA que da la cara</h4><p>Usamos inteligencia artificial donde ayuda y siempre lo decimos. Nuestros agentes se presentan como lo que son.</p></li>
-          <li class="valor"><span class="valor-hex" aria-hidden="true">4</span><h4>Ver antes de decidir</h4><p>Un prototipo que se puede tocar antes de construirlo entero. Decides sobre lo que ves, no sobre una promesa.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">1</span><h4 data-texto="fz_valor_1_titulo">Lo tuyo, en casa</h4><p data-texto="fz_valor_1_texto">Desplegamos en servidores que administramos nosotros. Sabemos dónde están tus datos y quién puede tocarlos.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">2</span><h4 data-texto="fz_valor_2_titulo">Seguridad desde el primer día</h4><p data-texto="fz_valor_2_texto">No se añade al final: accesos mínimos, copias verificadas y actualizaciones desde el primer despliegue.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">3</span><h4 data-texto="fz_valor_3_titulo">IA que da la cara</h4><p data-texto="fz_valor_3_texto">Usamos inteligencia artificial donde ayuda y siempre lo decimos. Nuestros agentes se presentan como lo que son.</p></li>
+          <li class="valor"><span class="valor-hex" aria-hidden="true">4</span><h4 data-texto="fz_valor_4_titulo">Ver antes de decidir</h4><p data-texto="fz_valor_4_texto">Un prototipo que se puede tocar antes de construirlo entero. Decides sobre lo que ves, no sobre una promesa.</p></li>
         </ul></article>
     </div>
   </section>
@@ -167,13 +167,13 @@
 <footer class="pie" id="pie">
   <div class="pie-llamada" data-entra>
     <h2 data-dos>¿Qué celda<br>le falta al panal?</h2>
-    <a class="btn" href="mailto:contacto@forzinova.com?subject=Quiero%20construir%20algo%20con%20Forzinova">Cuéntanos tu idea</a>
+    <a data-texto="fz_pie_boton" class="btn" href="mailto:contacto@forzinova.com?subject=Quiero%20construir%20algo%20con%20Forzinova">Cuéntanos tu idea</a>
   </div>
   <p class="grande" aria-hidden="true">FORZINOVA</p>
   <div class="filas">
     <a href="mailto:contacto@forzinova.com">contacto@forzinova.com</a>
     <nav aria-label="Redes"><a href="https://instagram.com/forzi_nova">Instagram</a><a href="https://facebook.com/forzi.nova">Facebook</a><a href="https://youtube.com/@forzinova">YouTube</a><a href="https://x.com/forzi_nova">X</a><a href="https://www.tiktok.com/@forzinova">TikTok</a></nav>
-    <a href="#intro" id="verIntro">Ver la intro otra vez</a>
+    <a data-texto="fz_pie_ver_intro" href="#intro" id="verIntro">Ver la intro otra vez</a>
   </div>
   <div class="legal"><span>© 2026 FORZI NOVA, C.A. · San Antonio de los Altos, Venezuela</span><nav aria-label="Legal"><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a></nav></div>
 </footer>
@@ -193,6 +193,7 @@
 <script src="historia-cine.js?v=2"></script>
 <script src="intro-sonido.js"></script>
 <script src="inicio.js?v=3"></script>
+<script src="textos-panel.js?v=1" defer></script>
 <script>
 /* Hexágonos de oro y cristal: mismo acabado en logo, números de capacidades, valores y botón de volver */
 (() => {
