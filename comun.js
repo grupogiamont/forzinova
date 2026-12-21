@@ -77,6 +77,10 @@ const PROYECTOS = [
     frase: 'Un solo lugar para llevar un estudio de animación: proyectos, biblioteca, entregas y renderizado.',
     puntos: ['Proyectos, biblioteca y entregables de cada producción en un solo sitio', 'Trabajo de renderizado repartido entre equipos propios', 'Acceso protegido, solo para el equipo del estudio', 'Desarrollada y alojada en infraestructura propia'],
     caps: ['cont', 'nube'], color: '#4de0cf' },
+  { id: 'clinico360', nombre: 'Clínico 360', tipo: 'Acompañamiento clínico con IA para la consulta', estado: 'En desarrollo',
+    frase: 'La consulta se escucha, la IA prepara la historia, el récipe y las órdenes, el médico los revisa y firma, y el paciente sigue su tratamiento desde el móvil.',
+    puntos: ['Borrador de historia, récipe y órdenes a partir de la consulta', 'El médico revisa y edita antes de firmar', 'Revisión del récipe contra alergias e interacciones', 'App del paciente: tratamiento, estudios, alergias y alarmas de cada toma'],
+    caps: ['ia', 'movil'], color: '#8ab4ff' },
 ];
 
 const APPS_SHERCO = ['Tickets','Inventario','Personal','Guardias','Clientes','Hoteles','Agenda','Tareas','Compras','Agente IA','Remoto','Despliegue','Sentinel','Monitor','Dash','Brain','ID','Nube','Cibersec','Intranet','Auth'];
@@ -144,6 +148,10 @@ function fragmento(id) {
     astra: `<div class="ui ui-astra" data-ui><div class="ui-barra"><b>Astra Studio</b><span>Corto «Faro» · secuencia 03</span></div>
       <div class="as-tira">${['3A', '3B', '3C', '3D', '3E', '3F'].map((n, i) => `<span class="as-f${i === 2 ? ' sel' : ''}" style="--i:${i}"><i></i><em>${n}</em></span>`).join('')}</div>
       <div class="as-render"><span>Render · plano 3C</span><span class="as-barra" style="--c:64%"></span><em>64 %</em></div></div>`,
+    clinico360: `<div class="ui ui-c360" data-ui><div class="ui-barra"><b>Clínico 360</b><span>Consulta · paciente demo</span></div>
+      <div class="c3-escucha"><span class="c3-punto"></span><em>Escuchando la consulta</em><span class="c3-onda">${[6, 12, 8, 16, 10, 5, 14, 9, 17, 7, 12, 6].map(h => `<i style="--h:${h}px"></i>`).join('')}</span></div>
+      <ul class="c3-lista"><li><b>Historia</b><span>borrador listo</span></li><li><b>Récipe</b><span>alergias revisadas ✓</span></li><li><b>Órdenes</b><span>2 por revisar</span></li></ul>
+      <div class="c3-firma"><span>Revisa y firma</span><span class="c3-gema">Firmar</span></div></div>`,
   };
   return f[id] || '';
 }
@@ -191,7 +199,7 @@ function montarIntro({ onEscena, onFin, clave = 'fz-intro' } = {}) {
   if (!raiz) return;
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* El carrusel enseña la misma pantalla de iPhone que la demo «Ver app» de cada proyecto (si demos.js está cargado) */
-  const ESCAPARATE = ['agentes', 'gmbar', 'shercoit', 'print3d', 'scan2tips', 'gmit', 'hogar', 'trismosim'];
+  const ESCAPARATE = ['agentes', 'gmbar', 'shercoit', 'print3d', 'scan2tips', 'gmit', 'hogar', 'trismosim', 'clinico360'];
   const vista = (id) => (window.pantallaDemo && pantallaDemo(id)) || (window.miniaturaWeb && miniaturaWeb(id)) || '';
   const conIphone = window.pantallaDemo ? ESCAPARATE.map(id => PROYECTOS.find(p => p.id === id)).filter(p => p && vista(p.id)) : [];
   const reel = conIphone.length ? conIphone : PROYECTOS.filter(p => p.id !== 'nube').slice(0, 6);

@@ -843,6 +843,36 @@
 @media (prefers-reduced-motion: reduce) { .demo-marco .ios .nb :is(.nb-lineas path, .nb-nodo svg, .nb-log li) { animation: none !important; } }
 .demo-marco .ios .ios-app .nb .nb-acciones button { white-space: nowrap; }
 
+/* ---------- Clínico 360: consulta, borrador de la IA y firma ---------- */
+.demo-marco .ios .c3d { gap: 9px; }
+.demo-marco .ios .c3d [hidden] { display: none !important; }
+.demo-marco .ios .c3d .c3d-escucha { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.demo-marco .ios .c3d .c3d-punto { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #c7c7cc; transition: background .3s, box-shadow .3s; }
+.demo-marco .ios .c3d .c3d-escucha[data-modo="escucha"] .c3d-punto { background: #ff3b30; box-shadow: 0 0 0 4px rgba(255, 59, 48, .22); animation: c3dLate 1s ease-in-out infinite; }
+.demo-marco .ios .c3d .c3d-escucha[data-modo="piensa"] .c3d-punto { background: #ff9f0a; box-shadow: 0 0 0 4px rgba(255, 159, 10, .22); animation: c3dLate 1s ease-in-out infinite; }
+.demo-marco .ios .c3d .c3d-escucha[data-modo="listo"] .c3d-punto, .demo-marco .ios .c3d .c3d-escucha[data-modo="firmado"] .c3d-punto { background: #34c759; box-shadow: 0 0 0 4px rgba(52, 199, 89, .22); }
+.demo-marco .ios .c3d .c3d-est { flex: none; font-size: 12.5px; font-weight: 700; color: #1c1c1e; }
+.demo-marco .ios .c3d .c3d-onda { flex: 1; display: flex; align-items: center; gap: 3px; height: 22px; min-width: 40px; }
+.demo-marco .ios .c3d .c3d-onda i { flex: 1; height: 4px; border-radius: 2px; background: #c7d6f5; transition: height .3s; }
+.demo-marco .ios .c3d .c3d-escucha[data-modo="escucha"] .c3d-onda i { height: var(--h); background: var(--tint, #4c7de0); animation: c3dOnda .9s ease-in-out infinite alternate; }
+.demo-marco .ios .c3d .c3d-escucha[data-modo="escucha"] .c3d-onda i:nth-child(odd) { animation-delay: .25s; }
+.demo-marco .ios .c3d .c3d-borrador { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.demo-marco .ios .c3d .c3d-borrador li { display: grid; grid-template-columns: 1fr auto; gap: 1px 8px; padding: 9px 12px; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .05); }
+.demo-marco .ios .c3d .c3d-borrador b { font-size: 13px; color: #1c1c1e; }
+.demo-marco .ios .c3d .c3d-borrador span { grid-column: 1; font-size: 11px; line-height: 1.3; color: #6c6c70; }
+.demo-marco .ios .c3d .c3d-borrador em { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; color: #8e8e93; background: #f2f2f7; transition: background .3s, color .3s; }
+.demo-marco .ios .c3d .c3d-borrador li.listo em { color: #1f8a43; background: #e3f7ea; }
+.demo-marco .ios .c3d .c3d-alergia { display: flex; align-items: center; gap: 7px; margin: 0; padding: 8px 12px; border-radius: 12px; font-size: 11px; line-height: 1.3; color: #1f6b3a; background: #e3f7ea; }
+.demo-marco .ios .c3d .c3d-alergia i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: #34c759; }
+.demo-marco .ios .c3d .c3d-btn { width: 100%; padding: 12px; border: 0; border-radius: 14px; font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: var(--tint, #4c7de0); cursor: pointer; }
+.demo-marco .ios .c3d .c3d-btn:disabled { opacity: .55; cursor: default; }
+.demo-marco .ios .c3d .c3d-movil { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 16px; background: rgba(255, 255, 255, .92); box-shadow: 0 6px 16px rgba(0, 0, 0, .12); animation: ios-entra .4s ease-out both; }
+.demo-marco .ios .c3d .c3d-movil i { flex: none; width: 24px; height: 24px; border-radius: 7px; background: var(--tint, #4c7de0); }
+.demo-marco .ios .c3d .c3d-movil span { font-size: 11.5px; line-height: 1.3; color: #3a3a3c; }
+.demo-marco .ios .c3d .c3d-movil b { display: block; font-size: 12px; color: #1c1c1e; }
+@keyframes c3dLate { 50% { transform: scale(1.35); } }
+@keyframes c3dOnda { to { transform: scaleY(.45); } }
+@media (prefers-reduced-motion: reduce) { .demo-marco .ios .c3d * { animation: none !important; } }
 /* ---------- Print3D: cámara de impresión y configurador ---------- */
 .demo-marco .ios .p3 { gap: 9px; }
 .demo-marco .ios .p3 .p3-visor { height: 200px; background: radial-gradient(80% 60% at 50% 78%, color-mix(in srgb, var(--tinta) 28%, transparent), transparent 70%), linear-gradient(180deg, #24252b 0%, #121317 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 14px 26px -14px rgba(0, 0, 0, .6); }

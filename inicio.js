@@ -59,11 +59,11 @@ function trazar() {
     p3d.style.left = cx.toFixed(0) + 'px';
     panal.style.perspectiveOrigin = `${cx.toFixed(0)}px 44%`;
     /* y en alto: se proyecta el panal (rotateZ −7°, rotateX 33°, perspectiva 1300 px) y se ajustan tamaño y ancla
-       hasta que las 17 celdas (16 proyectos y «Tu proyecto») quedan centradas entre la cabecera y la barra de piezas */
+       hasta que las 18 celdas (17 proyectos y «Tu proyecto») quedan centradas entre la cabecera y la barra de piezas */
     const rc = colmena.getBoundingClientRect(), rm = document.querySelector('.muelle').getBoundingClientRect();
     const arriba = document.getElementById('cab').offsetHeight + 8, abajo = rm.top - rc.top - 16, oy = panal.offsetHeight * .44;
     const sa = Math.sin(-7 * Math.PI / 180), ca = Math.cos(-7 * Math.PI / 180), sb = Math.sin(33 * Math.PI / 180), cb = Math.cos(33 * Math.PI / 180);
-    const POS = [[0, 0], [-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [1.5, -1], [2, 0], [1.5, 1], [1, 2], [-1.5, -1], [-2, 0], [-1.5, 1], [-1, 2], [0, -2], [1, -2]];
+    const POS = [[0, 0], [-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [1.5, -1], [2, 0], [1.5, 1], [1, 2], [-1.5, -1], [-2, 0], [-1.5, 1], [-1, 2], [0, -2], [1, -2], [0, 2]];
     const VERT = [[0, -.57735], [.5, -.28868], [.5, .28868], [0, .57735], [-.5, .28868], [-.5, -.28868]];
     const caja = (w, top) => {
       let mn = Infinity, mx = -Infinity;
@@ -90,8 +90,8 @@ function trazar() {
   const toma = (u, r) => { const i = slots.findIndex(s => s.u === u && s.r === r); return slots.splice(i, 1)[0]; };
   const centro = toma(0, 0);
   const orden = movil
-    ? [[-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [0, -2], [0, 2], [-1, -2], [1, 2], [1, -2], [-1, 2], [-.5, -3], [.5, 3], [.5, -3], [-.5, 3]]
-    : [[-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [1.5, -1], [2, 0], [1.5, 1], [1, 2], [-1.5, -1], [-2, 0], [-1.5, 1], [-1, 2], [0, -2], [1, -2]];
+    ? [[-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [0, -2], [0, 2], [-1, -2], [1, 2], [1, -2], [-1, 2], [-.5, -3], [.5, 3], [.5, -3], [-.5, 3], [2, 0]]
+    : [[-.5, -1], [.5, -1], [1, 0], [.5, 1], [-.5, 1], [-1, 0], [1.5, -1], [2, 0], [1.5, 1], [1, 2], [-1.5, -1], [-2, 0], [-1.5, 1], [-1, 2], [0, -2], [1, -2], [0, 2]];
   const sitio = (el, s) => { el.style.setProperty('--x', s.x.toFixed(1) + 'px'); el.style.setProperty('--y', s.y.toFixed(1) + 'px'); el.style.setProperty('--d', s.d.toFixed(2)); };
   celdas.forEach((c, i) => sitio(c.el, toma(...orden[i])));
   sitio(tu, centro);
